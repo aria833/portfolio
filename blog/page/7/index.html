@@ -355,11 +355,63 @@
         <div class="blog-posts">
             <!-- 統計文章數量 -->
             <div class="blog-toolbar">
-                <span>79 <span data-i18n="blog.countLabel">NOTES IN THE LAB</span></span>
+                <span>80 <span data-i18n="blog.countLabel">NOTES IN THE LAB</span></span>
                 <span class="muted p-1 rounded" data-i18n="lang-notice">筆記目前以繁體中文為主</span>
             </div>
             <!-- 文章列表 -->
             <div class="post-list">
+                
+                <article class="post-list-item">
+                    <div class="post-list-link">
+                    <!-- 文章編號與日期 -->
+                    <div class="post-list-meta">
+                        <span class="post-index">
+                        020
+                        </span>
+                        <time datetime="2026-10-01T16:43:44.000Z">
+                            2026.10.02
+                        </time>
+                    </div>
+                    <!-- 標題、摘要、Tag -->
+                    <div class="post-list-content">
+                        <h2>
+                            <a
+                            class="post-title-link"
+                            href="/2026/10/02/post-020/"
+                            >
+                            DAY 19｜任務管理（二）：自動狀態流轉邏輯
+                            </a>
+                        </h2>
+                        <p class="post-list-excerpt">
+                            接下來我們要處理任務的狀態（未開始、進行中、已完成）。
+使用者建立任務時，會自動分類成「未開始」；當該子任務有計時紀錄時，會自動轉為「進行中」；只有已完成是需要使用者自己勾選。
+所以這篇將實現透過使用者的 「計時行為」 與 「Modal 勾選」 ，讓任務狀態自動且精確地切換。
+
+狀態轉換規則1. 未…
+                        </p>
+
+                        
+                            <div class="post-list-tags d-flex flex-wrap gap-2">
+                            
+                                <a
+                                class="btn btn-outline-orange"
+                                href="/tags/iThome2026/"
+                                >
+                                iThome2026
+                                </a>
+                            
+                                <a
+                                class="btn btn-outline-orange"
+                                href="/tags/TaskTimer/"
+                                >
+                                TaskTimer
+                                </a>
+                            
+                            </div>
+                        
+                    </div>
+                </div>
+            </article>
                 
                 <article class="post-list-item">
                     <div class="post-list-link">
@@ -823,55 +875,6 @@ DOM 元素選取與狀態變數初始化
                 </div>
             </article>
                 
-                <article class="post-list-item">
-                    <div class="post-list-link">
-                    <!-- 文章編號與日期 -->
-                    <div class="post-list-meta">
-                        <span class="post-index">
-                        010
-                        </span>
-                        <time datetime="2026-09-21T16:43:08.000Z">
-                            2026.09.22
-                        </time>
-                    </div>
-                    <!-- 標題、摘要、Tag -->
-                    <div class="post-list-content">
-                        <h2>
-                            <a
-                            class="post-title-link"
-                            href="/2026/09/22/post-010/"
-                            >
-                            DAY 09｜切版實作：整合 Accordion、Progress 與 Badge 打造任務進度折疊清單
-                            </a>
-                        </h2>
-                        <p class="post-list-excerpt">
-                            在上一篇文章中，介紹了如何運用 Accordion（手風琴） 元件來製作常見 FAQ 的頁面。這個元件同樣非常適合延伸套用在「任務列表頁面」上，讓過長的內容可以自由折疊，維持介面的乾淨清爽。
-不過在任務列表的情境中，需要加上一些視覺變化來滿足實際的產品需求：在手風琴標題上直觀呈現任務進度與累積時數。…
-                        </p>
-
-                        
-                            <div class="post-list-tags d-flex flex-wrap gap-2">
-                            
-                                <a
-                                class="btn btn-outline-orange"
-                                href="/tags/iThome2026/"
-                                >
-                                iThome2026
-                                </a>
-                            
-                                <a
-                                class="btn btn-outline-orange"
-                                href="/tags/TaskTimer/"
-                                >
-                                TaskTimer
-                                </a>
-                            
-                            </div>
-                        
-                    </div>
-                </div>
-            </article>
-                
             </div>
             
             
@@ -987,7 +990,7 @@ DOM 元素選取與狀態變數初始化
                             >
                                 JavaScript
                                 <span class="tag-count">
-                                    22
+                                    23
                                 </span>
                             </a>
                         
@@ -999,7 +1002,7 @@ DOM 元素選取與狀態變數初始化
                             >
                                 JS語法筆記
                                 <span class="tag-count">
-                                    13
+                                    14
                                 </span>
                             </a>
                         
@@ -1041,6 +1044,18 @@ DOM 元素選取與狀態變數初始化
                         
                             <a
                                 class="archive-tag-link tag-search-item"
+                                href="/tags/CRUD/"
+                                data-tag-name="CRUD"
+                                
+                            >
+                                CRUD
+                                <span class="tag-count">
+                                    2
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
                                 href="/tags/%E6%99%82%E9%96%93%E6%88%B3/"
                                 data-tag-name="時間戳"
                                 
@@ -1058,18 +1073,6 @@ DOM 元素選取與狀態變數初始化
                                 
                             >
                                 Timestamp
-                                <span class="tag-count">
-                                    2
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/CRUD/"
-                                data-tag-name="CRUD"
-                                
-                            >
-                                CRUD
                                 <span class="tag-count">
                                     2
                                 </span>
@@ -1203,76 +1206,6 @@ DOM 元素選取與狀態變數初始化
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/%E7%89%88%E6%9C%AC%E8%99%9F/"
-                                data-tag-name="版本號"
-                                
-                                    hidden
-                                
-                            >
-                                版本號
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/%E6%B7%B1%E6%B7%BA%E8%89%B2%E6%A8%A1%E5%BC%8F/"
-                                data-tag-name="深淺色模式"
-                                
-                                    hidden
-                                
-                            >
-                                深淺色模式
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/data-i18n/"
-                                data-tag-name="data-i18n"
-                                
-                                    hidden
-                                
-                            >
-                                data-i18n
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/%E5%A4%9A%E8%AA%9E%E7%B3%BB%E5%88%87%E6%8F%9B/"
-                                data-tag-name="多語系切換"
-                                
-                                    hidden
-                                
-                            >
-                                多語系切換
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/CarrotLab/"
-                                data-tag-name="CarrotLab"
-                                
-                                    hidden
-                                
-                            >
-                                CarrotLab
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
                                 href="/tags/%E8%B3%87%E6%96%99%E6%A0%BC%E5%BC%8F/"
                                 data-tag-name="資料格式"
                                 
@@ -1343,13 +1276,13 @@ DOM 元素選取與狀態變數初始化
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/%E5%91%BD%E5%90%8D%E8%A6%8F%E7%AF%84/"
-                                data-tag-name="命名規範"
+                                href="/tags/data-i18n/"
+                                data-tag-name="data-i18n"
                                 
                                     hidden
                                 
                             >
-                                命名規範
+                                data-i18n
                                 <span class="tag-count">
                                     1
                                 </span>
@@ -1357,13 +1290,41 @@ DOM 元素選取與狀態變數初始化
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/ES6/"
-                                data-tag-name="ES6"
+                                href="/tags/%E5%A4%9A%E8%AA%9E%E7%B3%BB%E5%88%87%E6%8F%9B/"
+                                data-tag-name="多語系切換"
                                 
                                     hidden
                                 
                             >
-                                ES6
+                                多語系切換
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/CarrotLab/"
+                                data-tag-name="CarrotLab"
+                                
+                                    hidden
+                                
+                            >
+                                CarrotLab
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/%E7%89%88%E6%9C%AC%E8%99%9F/"
+                                data-tag-name="版本號"
+                                
+                                    hidden
+                                
+                            >
+                                版本號
                                 <span class="tag-count">
                                     1
                                 </span>
@@ -1434,6 +1395,34 @@ DOM 元素選取與狀態變數初始化
                                 
                             >
                                 河馬大怪獸
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/%E8%B3%87%E6%96%99%E6%93%8D%E4%BD%9C/"
+                                data-tag-name="資料操作"
+                                
+                                    hidden
+                                
+                            >
+                                資料操作
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/%E5%91%BD%E5%90%8D%E8%A6%8F%E7%AF%84/"
+                                data-tag-name="命名規範"
+                                
+                                    hidden
+                                
+                            >
+                                命名規範
                                 <span class="tag-count">
                                     1
                                 </span>
@@ -1539,41 +1528,13 @@ DOM 元素選取與狀態變數初始化
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/%E9%9D%9E%E5%90%8C%E6%AD%A5%E8%AB%8B%E6%B1%82/"
-                                data-tag-name="非同步請求"
+                                href="/tags/%E6%B7%B1%E6%B7%BA%E8%89%B2%E6%A8%A1%E5%BC%8F/"
+                                data-tag-name="深淺色模式"
                                 
                                     hidden
                                 
                             >
-                                非同步請求
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/Fetch/"
-                                data-tag-name="Fetch"
-                                
-                                    hidden
-                                
-                            >
-                                Fetch
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/Axios/"
-                                data-tag-name="Axios"
-                                
-                                    hidden
-                                
-                            >
-                                Axios
+                                深淺色模式
                                 <span class="tag-count">
                                     1
                                 </span>
@@ -1623,34 +1584,6 @@ DOM 元素選取與狀態變數初始化
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/NodeList/"
-                                data-tag-name="NodeList"
-                                
-                                    hidden
-                                
-                            >
-                                NodeList
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/HTMLCollection/"
-                                data-tag-name="HTMLCollection"
-                                
-                                    hidden
-                                
-                            >
-                                HTMLCollection
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
                                 href="/tags/%E5%90%8C%E6%AD%A5%EF%BC%88Synchronous%EF%BC%89/"
                                 data-tag-name="同步（Synchronous）"
                                 
@@ -1679,6 +1612,34 @@ DOM 元素選取與狀態變數初始化
                         
                             <a
                                 class="archive-tag-link tag-search-item"
+                                href="/tags/NodeList/"
+                                data-tag-name="NodeList"
+                                
+                                    hidden
+                                
+                            >
+                                NodeList
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/HTMLCollection/"
+                                data-tag-name="HTMLCollection"
+                                
+                                    hidden
+                                
+                            >
+                                HTMLCollection
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
                                 href="/tags/Array/"
                                 data-tag-name="Array"
                                 
@@ -1700,6 +1661,34 @@ DOM 元素選取與狀態變數初始化
                                 
                             >
                                 Array-like Object
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/%E8%AA%B2%E7%A8%8B%E5%BF%83%E5%BE%97/"
+                                data-tag-name="課程心得"
+                                
+                                    hidden
+                                
+                            >
+                                課程心得
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/%E5%85%AD%E8%A7%92%E5%AD%B8%E9%99%A2/"
+                                data-tag-name="六角學院"
+                                
+                                    hidden
+                                
+                            >
+                                六角學院
                                 <span class="tag-count">
                                     1
                                 </span>
@@ -1749,34 +1738,6 @@ DOM 元素選取與狀態變數初始化
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/%E8%AA%B2%E7%A8%8B%E5%BF%83%E5%BE%97/"
-                                data-tag-name="課程心得"
-                                
-                                    hidden
-                                
-                            >
-                                課程心得
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/%E5%85%AD%E8%A7%92%E5%AD%B8%E9%99%A2/"
-                                data-tag-name="六角學院"
-                                
-                                    hidden
-                                
-                            >
-                                六角學院
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
                                 href="/tags/Page-Visibility-API/"
                                 data-tag-name="Page Visibility API"
                                 
@@ -1791,13 +1752,83 @@ DOM 元素選取與狀態變數初始化
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/%E8%B3%87%E6%96%99%E6%93%8D%E4%BD%9C/"
-                                data-tag-name="資料操作"
+                                href="/tags/%E9%9D%9E%E5%90%8C%E6%AD%A5%E8%AB%8B%E6%B1%82/"
+                                data-tag-name="非同步請求"
                                 
                                     hidden
                                 
                             >
-                                資料操作
+                                非同步請求
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/Fetch/"
+                                data-tag-name="Fetch"
+                                
+                                    hidden
+                                
+                            >
+                                Fetch
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/Axios/"
+                                data-tag-name="Axios"
+                                
+                                    hidden
+                                
+                            >
+                                Axios
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/Background-Throttle/"
+                                data-tag-name="Background Throttle"
+                                
+                                    hidden
+                                
+                            >
+                                Background Throttle
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/MIDI%E9%8D%B5%E7%9B%A4/"
+                                data-tag-name="MIDI鍵盤"
+                                
+                                    hidden
+                                
+                            >
+                                MIDI鍵盤
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/Arturia-MiniLab-3/"
+                                data-tag-name="Arturia MiniLab 3"
+                                
+                                    hidden
+                                
+                            >
+                                Arturia MiniLab 3
                                 <span class="tag-count">
                                     1
                                 </span>
@@ -1812,6 +1843,34 @@ DOM 元素選取與狀態變數初始化
                                 
                             >
                                 GUID
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/ES6/"
+                                data-tag-name="ES6"
+                                
+                                    hidden
+                                
+                            >
+                                ES6
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/%E6%AD%A3%E8%A6%8F%E8%A1%A8%E7%A4%BA%E5%BC%8F/"
+                                data-tag-name="正規表示式"
+                                
+                                    hidden
+                                
+                            >
+                                正規表示式
                                 <span class="tag-count">
                                     1
                                 </span>
@@ -1847,139 +1906,13 @@ DOM 元素選取與狀態變數初始化
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/%E7%94%A2%E5%93%81%E9%AB%94%E9%A9%97/"
-                                data-tag-name="產品體驗"
+                                href="/tags/switch%E9%99%B3%E8%BF%B0%E5%BC%8F/"
+                                data-tag-name="switch陳述式"
                                 
                                     hidden
                                 
                             >
-                                產品體驗
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/%E6%95%B8%E4%BD%8D%E5%B0%8E%E8%A6%BD/"
-                                data-tag-name="數位導覽"
-                                
-                                    hidden
-                                
-                            >
-                                數位導覽
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/%E4%BA%92%E5%8B%95%E9%AB%94%E9%A9%97/"
-                                data-tag-name="互動體驗"
-                                
-                                    hidden
-                                
-                            >
-                                互動體驗
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/%E6%95%88%E8%83%BD%E5%84%AA%E5%8C%96/"
-                                data-tag-name="效能優化"
-                                
-                                    hidden
-                                
-                            >
-                                效能優化
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/%E7%B6%B2%E7%AB%99%E5%8A%A0%E9%80%9F/"
-                                data-tag-name="網站加速"
-                                
-                                    hidden
-                                
-                            >
-                                網站加速
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/toLowerCase/"
-                                data-tag-name="toLowerCase()"
-                                
-                                    hidden
-                                
-                            >
-                                toLowerCase()
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/toUpperCase/"
-                                data-tag-name="toUpperCase()"
-                                
-                                    hidden
-                                
-                            >
-                                toUpperCase()
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/trim/"
-                                data-tag-name="trim()"
-                                
-                                    hidden
-                                
-                            >
-                                trim()
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/split/"
-                                data-tag-name="split()"
-                                
-                                    hidden
-                                
-                            >
-                                split()
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/%E6%AD%A3%E8%A6%8F%E8%A1%A8%E7%A4%BA%E5%BC%8F/"
-                                data-tag-name="正規表示式"
-                                
-                                    hidden
-                                
-                            >
-                                正規表示式
+                                switch陳述式
                                 <span class="tag-count">
                                     1
                                 </span>
@@ -2029,6 +1962,118 @@ DOM 元素選取與狀態變數初始化
                         
                             <a
                                 class="archive-tag-link tag-search-item"
+                                href="/tags/toLowerCase/"
+                                data-tag-name="toLowerCase()"
+                                
+                                    hidden
+                                
+                            >
+                                toLowerCase()
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/toUpperCase/"
+                                data-tag-name="toUpperCase()"
+                                
+                                    hidden
+                                
+                            >
+                                toUpperCase()
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/Math-PI/"
+                                data-tag-name="Math.PI"
+                                
+                                    hidden
+                                
+                            >
+                                Math.PI
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/trim/"
+                                data-tag-name="trim()"
+                                
+                                    hidden
+                                
+                            >
+                                trim()
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/split/"
+                                data-tag-name="split()"
+                                
+                                    hidden
+                                
+                            >
+                                split()
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/%E5%B1%95%E9%96%8B%E8%AA%9E%E6%B3%95%EF%BC%88Spread-Syntax%EF%BC%89/"
+                                data-tag-name="展開語法（Spread Syntax）"
+                                
+                                    hidden
+                                
+                            >
+                                展開語法（Spread Syntax）
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/%E6%B7%BA%E6%8B%B7%E8%B2%9D%EF%BC%88Shallow-Copy%EF%BC%89/"
+                                data-tag-name="淺拷貝（Shallow Copy）"
+                                
+                                    hidden
+                                
+                            >
+                                淺拷貝（Shallow Copy）
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/Object-assign/"
+                                data-tag-name="Object.assign()"
+                                
+                                    hidden
+                                
+                            >
+                                Object.assign()
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
                                 href="/tags/Math-round/"
                                 data-tag-name="Math.round()"
                                 
@@ -2071,13 +2116,13 @@ DOM 元素選取與狀態變數初始化
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/Math-PI/"
-                                data-tag-name="Math.PI"
+                                href="/tags/%E7%94%A2%E5%93%81%E9%AB%94%E9%A9%97/"
+                                data-tag-name="產品體驗"
                                 
                                     hidden
                                 
                             >
-                                Math.PI
+                                產品體驗
                                 <span class="tag-count">
                                     1
                                 </span>
@@ -2085,13 +2130,13 @@ DOM 元素選取與狀態變數初始化
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/MIDI%E9%8D%B5%E7%9B%A4/"
-                                data-tag-name="MIDI鍵盤"
+                                href="/tags/%E6%95%B8%E4%BD%8D%E5%B0%8E%E8%A6%BD/"
+                                data-tag-name="數位導覽"
                                 
                                     hidden
                                 
                             >
-                                MIDI鍵盤
+                                數位導覽
                                 <span class="tag-count">
                                     1
                                 </span>
@@ -2099,13 +2144,83 @@ DOM 元素選取與狀態變數初始化
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/Arturia-MiniLab-3/"
-                                data-tag-name="Arturia MiniLab 3"
+                                href="/tags/%E4%BA%92%E5%8B%95%E9%AB%94%E9%A9%97/"
+                                data-tag-name="互動體驗"
                                 
                                     hidden
                                 
                             >
-                                Arturia MiniLab 3
+                                互動體驗
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/%E8%BF%B4%E5%9C%88%EF%BC%88Loop%EF%BC%89/"
+                                data-tag-name="迴圈（Loop）"
+                                
+                                    hidden
+                                
+                            >
+                                迴圈（Loop）
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/for/"
+                                data-tag-name="for"
+                                
+                                    hidden
+                                
+                            >
+                                for
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/while/"
+                                data-tag-name="while"
+                                
+                                    hidden
+                                
+                            >
+                                while
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/do-while/"
+                                data-tag-name="do...while"
+                                
+                                    hidden
+                                
+                            >
+                                do...while
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/for-of/"
+                                data-tag-name="for...of"
+                                
+                                    hidden
+                                
+                            >
+                                for...of
                                 <span class="tag-count">
                                     1
                                 </span>
@@ -2211,27 +2326,13 @@ DOM 元素選取與狀態變數初始化
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/switch%E9%99%B3%E8%BF%B0%E5%BC%8F/"
-                                data-tag-name="switch陳述式"
+                                href="/tags/map/"
+                                data-tag-name="map()"
                                 
                                     hidden
                                 
                             >
-                                switch陳述式
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/Background-Throttle/"
-                                data-tag-name="Background Throttle"
-                                
-                                    hidden
-                                
-                            >
-                                Background Throttle
+                                map()
                                 <span class="tag-count">
                                     1
                                 </span>
@@ -2267,13 +2368,13 @@ DOM 元素選取與狀態變數初始化
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/%E5%B1%95%E9%96%8B%E8%AA%9E%E6%B3%95%EF%BC%88Spread-Syntax%EF%BC%89/"
-                                data-tag-name="展開語法（Spread Syntax）"
+                                href="/tags/%E6%95%88%E8%83%BD%E5%84%AA%E5%8C%96/"
+                                data-tag-name="效能優化"
                                 
                                     hidden
                                 
                             >
-                                展開語法（Spread Syntax）
+                                效能優化
                                 <span class="tag-count">
                                     1
                                 </span>
@@ -2281,97 +2382,13 @@ DOM 元素選取與狀態變數初始化
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/%E6%B7%BA%E6%8B%B7%E8%B2%9D%EF%BC%88Shallow-Copy%EF%BC%89/"
-                                data-tag-name="淺拷貝（Shallow Copy）"
+                                href="/tags/%E7%B6%B2%E7%AB%99%E5%8A%A0%E9%80%9F/"
+                                data-tag-name="網站加速"
                                 
                                     hidden
                                 
                             >
-                                淺拷貝（Shallow Copy）
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/Object-assign/"
-                                data-tag-name="Object.assign()"
-                                
-                                    hidden
-                                
-                            >
-                                Object.assign()
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/%E8%BF%B4%E5%9C%88%EF%BC%88Loop%EF%BC%89/"
-                                data-tag-name="迴圈（Loop）"
-                                
-                                    hidden
-                                
-                            >
-                                迴圈（Loop）
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/for/"
-                                data-tag-name="for"
-                                
-                                    hidden
-                                
-                            >
-                                for
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/while/"
-                                data-tag-name="while"
-                                
-                                    hidden
-                                
-                            >
-                                while
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/do-while/"
-                                data-tag-name="do...while"
-                                
-                                    hidden
-                                
-                            >
-                                do...while
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/for-of/"
-                                data-tag-name="for...of"
-                                
-                                    hidden
-                                
-                            >
-                                for...of
+                                網站加速
                                 <span class="tag-count">
                                     1
                                 </span>
@@ -2444,7 +2461,7 @@ DOM 元素選取與狀態變數初始化
                         TOTAL ARTICLES
                     </span>
                     <span class="sidebar-stat-value">
-                        79
+                        80
                     </span>
                 </div>
                 <!-- 總字數 -->
@@ -2453,7 +2470,7 @@ DOM 元素選取與狀態變數初始化
                         TOTAL WORDS
                     </span>
                     <span class="sidebar-stat-value">
-                        154,415
+                        156,175
                     </span>
                 </div>
                 <!-- 訪客數 -->
@@ -2477,7 +2494,7 @@ DOM 元素選取與狀態變數初始化
                         LAST UPDATED
                     </span>
                     <span class="sidebar-stat-value sidebar-stat-date">
-                        2026.11.30
+                        2026.12.01
                     </span>
                 </div>
             </div>
