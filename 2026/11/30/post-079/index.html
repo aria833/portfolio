@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="zh-Hant" data-bs-theme="light">
+  <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- 基本 SEO 資訊 -->
+  <title>JS語法筆記 | 同一件事不用寫十遍！搞懂 JavaScript 的迴圈（Loops） — ARIA&#39;S CARROTLAB</title>
+  
+  <meta
+    name="description"
+    content="寫程式時，我們最常遇到的情境之一就是「重複做類似的事」–像是把清單裡的每一個項目印出來、計算購物車裡所有商品的總金額，或是檢查表單上的每個欄位有沒有填寫。如果每一筆都複製貼上一行程式碼，不僅程式碼會變得很長，而且只要規則一改，改起來更是耗時耗力。 這時候，迴圈（Loop） 就是幫我們 把重複工作交給程式自動跑 的最佳工"
+  />
+  <meta name="author" content="Aria" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- 標準網址 -->
+  <link
+    rel="canonical"
+    href="https://portfolio.aria-carrotlab.com/2026/11/30/post-079/"
+  />
+
+  <!-- Favicon & 裝置圖示 -->
+  <link
+    rel="icon"
+    type="image/png"
+    href="/images/logo.webp"
+  />
+  <link rel="apple-touch-icon" href="/images/logo.webp" />
+
+  <!-- Open Graph (FB, Line, Discord 等社群分享卡片) -->
+  <meta
+    property="og:type"
+    content="article"
+  />
+  <meta
+    property="og:title"
+    content="JS語法筆記 | 同一件事不用寫十遍！搞懂 JavaScript 的迴圈（Loops） — ARIA&#39;S CARROTLAB"
+  />
+  <meta
+    property="og:description"
+    content="寫程式時，我們最常遇到的情境之一就是「重複做類似的事」–像是把清單裡的每一個項目印出來、計算購物車裡所有商品的總金額，或是檢查表單上的每個欄位有沒有填寫。如果每一筆都複製貼上一行程式碼，不僅程式碼會變得很長，而且只要規則一改，改起來更是耗時耗力。 這時候，迴圈（Loop） 就是幫我們 把重複工作交給程式自動跑 的最佳工"
+  />
+  <meta property="og:url" content="https://portfolio.aria-carrotlab.com/2026/11/30/post-079/" />
+  <meta property="og:site_name" content="ARIA&#39;S CARROTLAB" />
+  <meta
+    property="og:image"
+    content="https://portfolio.aria-carrotlab.com/images/og-image.webp"
+  />
+  <meta property="og:locale" content="zh_TW" />
+
+  <!-- Twitter Card (X 社群分享) -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta
+    name="twitter:title"
+    content="JS語法筆記 | 同一件事不用寫十遍！搞懂 JavaScript 的迴圈（Loops） — ARIA&#39;S CARROTLAB"
+  />
+  <meta
+    name="twitter:description"
+    content="寫程式時，我們最常遇到的情境之一就是「重複做類似的事」–像是把清單裡的每一個項目印出來、計算購物車裡所有商品的總金額，或是檢查表單上的每個欄位有沒有填寫。如果每一筆都複製貼上一行程式碼，不僅程式碼會變得很長，而且只要規則一改，改起來更是耗時耗力。 這時候，迴圈（Loop） 就是幫我們 把重複工作交給程式自動跑 的最佳工"
+  />
+  <meta
+    name="twitter:image"
+    content="https://portfolio.aria-carrotlab.com/images/og-image.webp"
+  />
+
+  <!-- GEO / AI 搜尋最佳化：Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Aria",
+      "jobTitle": "Product Designer",
+      "url": "https://portfolio.aria-carrotlab.com",
+      "knowsAbout": ["Product Design", "JavaScript", "UI/UX Design"],
+      "description": "記錄在程式、UI/UX、產品設計與 AI 領域的學習筆記，整理所學並持續累積自己的知識。"
+    }
+  </script>
+
+  
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BlogPosting","headline":"JS語法筆記 | 同一件事不用寫十遍！搞懂 JavaScript 的迴圈（Loops）","description":"寫程式時，我們最常遇到的情境之一就是「重複做類似的事」–像是把清單裡的每一個項目印出來、計算購物車裡所有商品的總金額，或是檢查表單上的每個欄位有沒有填寫。如果每一筆都複製貼上一行程式碼，不僅程式碼會變得很長，而且只要規則一改，改起來更是耗時耗力。 這時候，迴圈（Loop） 就是幫我們 把重複工作交給程式自動跑 的最佳工","datePublished":"2026-11-30T20:20:46+08:00","dateModified":"2026-11-30T21:33:23+08:00","author":{"@type":"Person","name":"Aria"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://portfolio.aria-carrotlab.com/2026/11/30/post-079/"},"image":"https://portfolio.aria-carrotlab.com/images/og-image.webp"}
+  </script>
+  
+
+  <!-- 外部資源載入 (CSS / Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/style.css" />
+
+  <!-- Google tag (gtag.js) -->
+  <script
+    async
+    src="https://www.googletagmanager.com/gtag/js?id=G-SZD9X7XMWG"
+  ></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag("js", new Date());
+    gtag("config", "G-SZD9X7XMWG");
+  </script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+  <body class="d-flex flex-column min-vh-100">
+    <header class="site-header sticky-top">
+  <nav class="navbar navbar-expand-lg py-3">
+    <div class="container">
+      <!-- icon -->
+      <a class="navbar-brand brand-mark" href="/">
+        <img src="/images/logo.webp" alt="logo" />
+        <span>Aria's CarrotLab</span>
+      </a>
+      <!-- 小燈牌 -->
+      <div class="lab-status mb-0 d-none d-lg-block">
+        <span class="lab-status__light"></span>
+        <span class="lab-status__text">LAB STATUS:</span>
+        <span class="lab-status__value">OPEN</span>
+      </div>
+
+      <!-- 導覽列 -->
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#siteNav"
+        aria-controls="siteNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="siteNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="home"
+              href="/"
+              data-i18n="nav.home"
+              >首頁</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="notes"
+              href="/blog/"
+              data-i18n="nav.notes"
+              >學習筆記</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="projects"
+              href="/projects/"
+              data-i18n="nav.projects"
+              >作品</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="about"
+              href="/about/"
+              data-i18n="nav.about"
+              >關於</a
+            >
+          </li>
+          <li
+            class="nav-item language-switch-item d-flex gap-2 ms-lg-2 mt-3 mt-lg-0 me-lg-5"
+          >
+            <!-- 桌面版語系選單 -->
+            <div class="dropdown d-none d-lg-block">
+              <button
+                class="icon-button"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                aria-label="Choose language"
+                data-i18n-aria-label="language.choose"
+              >
+                <i class="bi bi-translate" aria-hidden="true"></i>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                  <button class="dropdown-item" type="button" data-lang="zh-TW">
+                    繁體中文
+                  </button>
+                </li>
+                <li>
+                  <button class="dropdown-item" type="button" data-lang="en">
+                    English
+                  </button>
+                </li>
+                <li>
+                  <button class="dropdown-item" type="button" data-lang="ja">
+                    日本語
+                  </button>
+                </li>
+              </ul>
+            </div>
+            <!-- 手機版語系選擇器 -->
+            <div class="mobile-choice d-lg-none" id="mobileLanguageChoice">
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-language-step="-1"
+                aria-label="上一個語言"
+                data-i18n-aria-label="language.previous"
+              >
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                class="mobile-choice__current"
+                id="mobileLanguageCurrent"
+                aria-live="polite"
+              >
+                繁體中文
+              </button>
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-language-step="+1"
+                aria-label="下一個語言"
+                data-i18n-aria-label="language.next"
+              >
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </li>
+
+          <li class="nav-item theme-switch-item">
+            <!-- 桌面版：貓掌燈 -->
+            <div class="lamp-switch d-none d-lg-flex">
+              <button
+                class="lamp-switch__button"
+                id="themeToggle"
+                type="button"
+                aria-label="Toggle color theme"
+                aria-pressed="false"
+                data-i18n-aria-label="theme.toggle"
+                title="拉下燈繩切換主題"
+                data-i18n-title="theme.lamp.tooltip"
+              >
+                <svg
+  class="lamp-switch__svg"
+  viewBox="0 0 80 140"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  focusable="false"
+>
+  <circle class="lamp-glow" cx="40" cy="34" r="43" />
+  <line class="lamp-switch__cord-top" x1="40" y1="0" x2="40" y2="12" />
+  <path
+    class="lamp-switch__shade"
+    d="M22 12 L58 12 L68 35 Q69 40 63 40 L17 40 Q11 40 12 35 Z"
+  />
+  <ellipse class="lamp-switch__rim" cx="40" cy="40" rx="23" ry="5" />
+  <g class="chain-container" id="pullChainGroup">
+    <line class="lamp-switch__chain" x1="40" y1="42" x2="40" y2="85" />
+    <circle class="lamp-switch__connector" cx="40" cy="87" r="3" />
+    <g class="cat-paw">
+      <path
+        class="cat-paw__arm"
+        d="
+          M27 136
+          L27 116
+          C27 105 31 98 36 95
+          C38 94 42 94 44 95
+          C49 98 53 105 53 116
+          L53 136
+          Z
+        "
+      />
+
+      <!-- 肉球 -->
+      <ellipse class="cat-paw__pad" cx="40" cy="112" rx="8" ry="6" />
+      <!-- 貓掌指頭 -->
+      <ellipse class="cat-paw__toe" cx="30" cy="104" rx="3.5" ry="4.5" />
+      <ellipse class="cat-paw__toe" cx="36.5" cy="101" rx="3.5" ry="4.5" />
+      <ellipse class="cat-paw__toe" cx="43.5" cy="101" rx="3.5" ry="4.5" />
+      <ellipse class="cat-paw__toe" cx="50" cy="104" rx="3.5" ry="4.5" />
+    </g>
+  </g>
+</svg>
+
+                <span class="visually-hidden" data-i18n="theme.toggle">
+                  切換深色與淺色模式
+                </span>
+              </button>
+            </div>
+            <!-- 手機版：主題選擇器 -->
+            <div class="mobile-choice d-lg-none" id="mobileThemeChoice">
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-theme-step="-1"
+                aria-label="Previous theme"
+                data-i18n-aria-label="theme.previous"
+              >
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                class="mobile-choice__current"
+                id="mobileThemeCurrent"
+                aria-live="polite"
+              >
+                淺色模式
+              </button>
+
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-theme-step="1"
+                aria-label="Next theme"
+                data-i18n-aria-label="theme.next"
+              >
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+
+    <main class="flex-grow-1"><article class="container article-container py-5">
+    <a href="/blog/" class="back-link">
+        <i class="bi bi-arrow-left"></i> <span data-i18n="post.back">ALL NOTES</span>
+    </a>
+    <header class="article-header">
+        <p class="eyebrow">LAB NOTES / 2026.11.30</p>
+        <h1>JS語法筆記 | 同一件事不用寫十遍！搞懂 JavaScript 的迴圈（Loops）</h1>
+        
+        <div class="article-tags">
+            
+                <a href="/tags/JavaScript/">JavaScript</a>
+            
+                <a href="/tags/JS%E8%AA%9E%E6%B3%95%E7%AD%86%E8%A8%98/">JS語法筆記</a>
+            
+                <a href="/tags/for-in/">for...in</a>
+            
+                <a href="/tags/%E8%BF%B4%E5%9C%88%EF%BC%88Loop%EF%BC%89/">迴圈（Loop）</a>
+            
+                <a href="/tags/for/">for</a>
+            
+                <a href="/tags/while/">while</a>
+            
+                <a href="/tags/do-while/">do...while</a>
+            
+                <a href="/tags/for-of/">for...of</a>
+            
+        </div>
+    </header>
+
+    <div class="article-content"><p>寫程式時，我們最常遇到的情境之一就是「重複做類似的事」–像是把清單裡的每一個項目印出來、計算購物車裡所有商品的總金額，或是檢查表單上的每個欄位有沒有填寫。如果每一筆都複製貼上一行程式碼，不僅程式碼會變得很長，而且只要規則一改，改起來更是耗時耗力。</p>
+<p>這時候，<strong>迴圈（Loop）</strong> 就是幫我們 <strong>把重複工作交給程式自動跑</strong> 的最佳工具。</p>
+<h2 id="迴圈（Loop）是什麼？"><a href="#迴圈（Loop）是什麼？" class="headerlink" title="迴圈（Loop）是什麼？"></a>迴圈（Loop）是什麼？</h2><p>可以把迴圈想像成 <strong>摺衣服籃裡的衣服，只要籃子裡還有衣服，就拿起來摺好、放進衣櫃；直到籃子空了，才算收工。</strong></p>
+<p>在迴圈裡，有兩個關鍵指令專門用來控制「節奏」：</p>
+<ul>
+<li><p><code>continue</code>（<strong>這件先跳過，看下一件</strong>）：遇到不符合條件的項目先略過，不中斷整趟流程，直接進到下一輪。可能這件衣服需要熨燙，那就先略過，繼續折下一件衣服。</p>
+</li>
+<li><p><code>break</code>（<strong>提早收工，不用再往下看了</strong>）：已經找到要的東西，或遇到特殊狀況，直接跳出整個迴圈。可能找到今天出門要穿的衣服，就趕緊換上出門了。</p>
+</li>
+</ul>
+<p><strong>範例程式碼：用「摺衣服籃」看懂 continue 與 break</strong><br>我們把衣服籃裡的衣服排成一個陣列，裡面順便標記每件衣服是不是「需要熨燙（<code>needsIroning</code>）」以及是不是「今天出門要穿的（<code>isTodayOutfit</code>）」：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line">const laundryBasket = [</span><br><span class="line">  &#123; name: &#x27;居家棉T&#x27;, needsIroning: false, isTodayOutfit: false &#125;,</span><br><span class="line">  &#123; name: &#x27;亞麻襯衫&#x27;, needsIroning: true, isTodayOutfit: false &#125;,</span><br><span class="line">  &#123; name: &#x27;針織毛衣&#x27;, needsIroning: false, isTodayOutfit: true &#125;,</span><br><span class="line">  &#123; name: &#x27;牛仔外套&#x27;, needsIroning: false, isTodayOutfit: false &#125;,</span><br><span class="line">];</span><br><span class="line"></span><br><span class="line">for (const cloth of laundryBasket) &#123;</span><br><span class="line">  // 1. 需要熨燙的衣服先放一邊，這件先跳過，看下一件</span><br><span class="line">  if (cloth.needsIroning) &#123;</span><br><span class="line">    console.log(`$&#123;cloth.name&#125; 需要熨燙，先跳過，看下一件！`);</span><br><span class="line">    continue;</span><br><span class="line">  &#125;</span><br><span class="line"></span><br><span class="line">  // 2. 找到今天出門要穿的衣服，趕緊換上出門，提早收工！</span><br><span class="line">  if (cloth.isTodayOutfit) &#123;</span><br><span class="line">    console.log(`找到今天要穿的 $&#123;cloth.name&#125; 了，換上出門，提早收工！`);</span><br><span class="line">    break;</span><br><span class="line">  &#125;</span><br><span class="line"></span><br><span class="line">  // 3. 一般衣服：摺好放進衣櫃</span><br><span class="line">  console.log(`把 $&#123;cloth.name&#125; 摺好，放進衣櫃。`);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><strong>這個範例裡發生了什麼事？</strong></p>
+<ol>
+<li><p><strong>第一件（居家棉T）</strong>：不用燙、也不是今天要穿的，順利摺好放進衣櫃。</p>
+</li>
+<li><p><strong>第二件（亞麻襯衫）</strong>：需要熨燙，觸發 <code>continue</code> – 這件先跳過，不折了，直接進到下一件。</p>
+</li>
+<li><p><strong>第三件（針織毛衣）</strong>：剛好是今天出門要穿的衣服，觸發 <code>break</code> – 摺衣服流程直接結束，連後面的「牛仔外套」都不用再看了。</p>
+</li>
+</ol>
+<hr>
+<h2 id="常見的-4-種迴圈用法"><a href="#常見的-4-種迴圈用法" class="headerlink" title="常見的 4 種迴圈用法"></a>常見的 4 種迴圈用法</h2><h3 id="1-for-迴圈"><a href="#1-for-迴圈" class="headerlink" title="1. for 迴圈"></a>1. for 迴圈</h3><p>傳統的 <code>for</code> 迴圈很像自己拿著計數器按表操課，清楚寫出 <strong>「從幾開始、什麼條件下繼續、每做完一次怎麼往前走」（起始值；執行條件；每輪更新）</strong>。當很清楚要跑幾次、或是需要用到位置編號（0, 1, 2…）時，它特別好用。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">// 計算 1 到 5 的總和</span><br><span class="line">let total = 0;</span><br><span class="line"></span><br><span class="line">for (let i = 1; i &lt;= 5; i++) &#123;</span><br><span class="line">  total += i;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">console.log(total); // 15</span><br></pre></td></tr></table></figure>
+
+<h3 id="2-while-與-do…while"><a href="#2-while-與-do…while" class="headerlink" title="2. while 與 do…while"></a>2. while 與 do…while</h3><p>如果 <strong>事先不知道要跑幾次，只知道「只要某個條件還成立就繼續做」</strong>，就可以用 <code>while</code>；如果是 <strong>不管一開始條件成不成立，至少先做一次再說</strong>，則可以用 <code>do...while</code>。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">let remaining = 3;</span><br><span class="line"></span><br><span class="line">while (remaining &gt; 0) &#123;</span><br><span class="line">  console.log(`還剩 $&#123;remaining&#125; 次機會`);</span><br><span class="line">  remaining--; // 記得讓條件往結束的方向靠近，否則會變成無窮迴圈！</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><strong>需要特別注意</strong><br>寫 <code>while</code> 迴圈時，一定要讓條件最終有機會變成 <code>false</code>，否則程式會停不下來（變成「無窮迴圈」），讓畫面卡住。</p>
+<h3 id="3-for…of"><a href="#3-for…of" class="headerlink" title="3. for…of"></a>3. for…of</h3><p>當手邊有一串陣列（例如購物清單、菜單、待辦事項），只想一個一個把裡面的東西拿出來用，又不想自己算索引編號時，<code>for...of</code> 寫起來最乾淨直覺：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">const menu = [&#x27;拿鐵&#x27;, &#x27;美式&#x27;, &#x27;紅茶&#x27;];</span><br><span class="line"></span><br><span class="line">for (const drink of menu) &#123;</span><br><span class="line">  console.log(`今日飲品：$&#123;drink&#125;`);</span><br><span class="line">&#125;</span><br><span class="line">// 輸出：</span><br><span class="line">// 今日飲品：拿鐵</span><br><span class="line">// 今日飲品：美式</span><br><span class="line">// 今日飲品：紅茶</span><br></pre></td></tr></table></figure>
+
+<h3 id="4-for…in"><a href="#4-for…in" class="headerlink" title="4. for…in"></a>4. for…in</h3><p>跟針對陣列內容物的 <code>for...of</code> 不同，<code>for...in</code> 主要是拿來巡檢物件上的屬性名稱（Key）。每次拿到一個欄位名稱（例如 <code>&#39;theme&#39;</code>），再用 <code>obj[key]</code> 把它對應的內容取出來。</p>
+<p>詳細可以參照我們之前的文章 <a href="https://portfolio.aria-carrotlab.com/2026/11/25/post-074/">JS語法筆記 | 打開抽屜串珠珠：for…in 迴圈與 join()</a>。</p>
+<h2 id="四種方法的比較表"><a href="#四種方法的比較表" class="headerlink" title="四種方法的比較表"></a>四種方法的比較表</h2><table>
+<thead>
+<tr>
+<th>語法</th>
+<th>情境</th>
+<th>拿到什麼</th>
+<th>需要注意</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>for</code></td>
+<td>數次數做運動、按號碼叫號</td>
+<td>自己控制的計數器／索引</td>
+<td>適合需要明確起終點或索引位置時</td>
+</tr>
+<tr>
+<td><code>while</code> &#x2F; <code>do...while</code></td>
+<td>等水滾、先試吃再決定</td>
+<td>條件是否成立（布林值）</td>
+<td><code>do...while</code> 至少跑一次；小心無窮迴圈</td>
+</tr>
+<tr>
+<td><code>for...of</code></td>
+<td>購物籃裡逐一拿出商品</td>
+<td>陣列裡每個元素的值</td>
+<td>走訪陣列、字串等可迭代值首選</td>
+</tr>
+<tr>
+<td><code>for...in</code></td>
+<td>翻抽屜標籤名稱再看內容</td>
+<td>物件的屬性名稱（Key）</td>
+<td>適合純物件；取值請用 <code>obj[key]</code></td>
+</tr>
+</tbody></table>
+</div>
+
+    
+
+    
+    <section
+        class="related-posts section-pad mb-0"
+        aria-labelledby="related-posts-title"
+    >
+        <div class="container">
+        <!-- 區塊標題 -->
+        <div
+            class="section-heading mb-0 d-flex justify-content-between align-items-end gap-3"
+        >
+            <div>
+            <p class="eyebrow" data-i18n="post.keepExploring">KEEP EXPLORING</p>
+            <h2 id="related-posts-title">
+                <span data-i18n="post.relatedTitle">相關筆記</span><span class="title-dot">.</span>
+            </h2>
+            <p class="muted mt-2" data-i18n="post.relatedCopy">
+                繼續探索其他有趣的學習紀錄。
+            </p>
+            </div>
+            <span class="related-posts-count" data-i18n="post.relatedLabel">
+            RELATED NOTES
+            </span>
+        </div>
+
+        <!-- 相關文章卡片 -->
+        <div class="related-posts-track row g-4 mt-2">
+            
+            <div class="related-posts-slide col-12 col-md-6 ">
+                <article class="post-card h-100">
+                <a
+                    class="post-card-main-link"
+                    href="/2026/11/29/post-078/"
+                    aria-label="閱讀文章：JS語法筆記 | 如何讓最新的資料顯示在第一筆"
+                ></a>
+                <div class="post-card-inner">
+                    <!-- 文章編號與日期 -->
+                    <div class="post-card-top">
+                    <span class="post-index">
+                        078
+                    </span>
+                    <time
+                        class="post-date"
+                        datetime="2026-11-29T10:58:23.000Z"
+                    >
+                        2026.11.29
+                    </time>
+                    </div>
+                    <!-- 文章標題、摘要與標籤 -->
+                    <div class="post-card-body">
+                    <h3 class="post-card-title">
+                        <a
+                        class="post-card-title-link"
+                        href="/2026/11/29/post-078/"
+                        >
+                        JS語法筆記 | 如何讓最新的資料顯示在第一筆
+                        </a>
+                    </h3>
+                    <p class="post-card-excerpt">
+                        
+                        在整理清單或是顯示資料時，常常會需要把陣列的順序倒過來，例如把最新的紀錄放在最上方，這時候我們可以使用 JavaScript 的方法：reverse() 與 toReversed()。它們的作用都是 「把元素順序反轉」，但最大的差別在於 「會不會把原本的陣列直接改掉」。 reverse()：原地反轉…
+                    </p>
+                    <!-- 文章標籤 -->
+                    
+                        <div class="post-card-tags">
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/JavaScript/"
+                            >
+                            JavaScript
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/JS%E8%AA%9E%E6%B3%95%E7%AD%86%E8%A8%98/"
+                            >
+                            JS語法筆記
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/reverse/"
+                            >
+                            reverse()
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/toReversed/"
+                            >
+                            toReversed()
+                            </a>
+                        
+                        </div>
+                    
+                    </div>
+                    <!-- 閱讀文章 -->
+                    <div class="post-card-bottom">
+                    <a
+                        class="post-card-read-link"
+                        href="/2026/11/29/post-078/"
+                    >
+                        <span data-i18n="post.readNote">READ</span>
+                        <i class="bi-carrot-arrow"></i>
+                    </a>
+                    </div>
+                </div>
+                </article>
+            </div>
+            
+            <div class="related-posts-slide col-12 col-md-6 ">
+                <article class="post-card h-100">
+                <a
+                    class="post-card-main-link"
+                    href="/2026/11/28/post-077/"
+                    aria-label="閱讀文章：JS語法筆記 | 深拷貝（Deep Copy）的常用方法"
+                ></a>
+                <div class="post-card-inner">
+                    <!-- 文章編號與日期 -->
+                    <div class="post-card-top">
+                    <span class="post-index">
+                        077
+                    </span>
+                    <time
+                        class="post-date"
+                        datetime="2026-11-28T10:18:17.000Z"
+                    >
+                        2026.11.28
+                    </time>
+                    </div>
+                    <!-- 文章標題、摘要與標籤 -->
+                    <div class="post-card-body">
+                    <h3 class="post-card-title">
+                        <a
+                        class="post-card-title-link"
+                        href="/2026/11/28/post-077/"
+                        >
+                        JS語法筆記 | 深拷貝（Deep Copy）的常用方法
+                        </a>
+                    </h3>
+                    <p class="post-card-excerpt">
+                        
+                        在前面聊 淺拷貝時，提到如果資料結構有好幾層，而且希望 「不管改到哪一層，都絕對不要影響原本那份」 時，就需要使用 深拷貝（Deep Copy）。 什麼是深拷貝？深拷貝（Deep Copy）的意思是：在複製物件或陣列時，不只複製最外層，還會一層一層往內走，把所有巢狀的物件與陣列都各自建立一份全新的複…
+                    </p>
+                    <!-- 文章標籤 -->
+                    
+                        <div class="post-card-tags">
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/JavaScript/"
+                            >
+                            JavaScript
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/JS%E8%AA%9E%E6%B3%95%E7%AD%86%E8%A8%98/"
+                            >
+                            JS語法筆記
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/JSON-stringify/"
+                            >
+                            JSON.stringify()
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/JSON-parse/"
+                            >
+                            JSON.parse()
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/%E6%B7%B1%E6%8B%B7%E8%B2%9D%EF%BC%88Deep-Copy%EF%BC%89/"
+                            >
+                            深拷貝（Deep Copy）
+                            </a>
+                        
+                        </div>
+                    
+                    </div>
+                    <!-- 閱讀文章 -->
+                    <div class="post-card-bottom">
+                    <a
+                        class="post-card-read-link"
+                        href="/2026/11/28/post-077/"
+                    >
+                        <span data-i18n="post.readNote">READ</span>
+                        <i class="bi-carrot-arrow"></i>
+                    </a>
+                    </div>
+                </div>
+                </article>
+            </div>
+            
+            <div class="related-posts-slide col-12 col-md-6 ">
+                <article class="post-card h-100">
+                <a
+                    class="post-card-main-link"
+                    href="/2026/11/27/post-076/"
+                    aria-label="閱讀文章：JS語法筆記 | 陣列與物件的新增、刪除操作：indexOf()、splice()、unshift()、pop() 與 delete"
+                ></a>
+                <div class="post-card-inner">
+                    <!-- 文章編號與日期 -->
+                    <div class="post-card-top">
+                    <span class="post-index">
+                        076
+                    </span>
+                    <time
+                        class="post-date"
+                        datetime="2026-11-27T07:30:54.000Z"
+                    >
+                        2026.11.27
+                    </time>
+                    </div>
+                    <!-- 文章標題、摘要與標籤 -->
+                    <div class="post-card-body">
+                    <h3 class="post-card-title">
+                        <a
+                        class="post-card-title-link"
+                        href="/2026/11/27/post-076/"
+                        >
+                        JS語法筆記 | 陣列與物件的新增、刪除操作：indexOf()、splice()、unshift()、pop() 與 delete
+                        </a>
+                    </h3>
+                    <p class="post-card-excerpt">
+                        
+                        在處理「清單」和「資料欄」時，有時候需要把最新的一筆塞到最前面、有時候要把最後一筆刪掉、有時候要先找到某個項目的位置再動手修改，因此將這些常碰到的操作整理起來，方便之後查看。 「第一筆、最後一筆」資料的新增與刪除1. 新增第一筆：unshift()unshift() 會把 一或多個新元素塞進陣列的最…
+                    </p>
+                    <!-- 文章標籤 -->
+                    
+                        <div class="post-card-tags">
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/JavaScript/"
+                            >
+                            JavaScript
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/JS%E8%AA%9E%E6%B3%95%E7%AD%86%E8%A8%98/"
+                            >
+                            JS語法筆記
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/indexOf/"
+                            >
+                            indexOf()
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/splice/"
+                            >
+                            splice()
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/unshift/"
+                            >
+                            unshift()
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/push/"
+                            >
+                            push()
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/pop/"
+                            >
+                            pop()
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/shift/"
+                            >
+                            shift()
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/delete/"
+                            >
+                            delete
+                            </a>
+                        
+                        </div>
+                    
+                    </div>
+                    <!-- 閱讀文章 -->
+                    <div class="post-card-bottom">
+                    <a
+                        class="post-card-read-link"
+                        href="/2026/11/27/post-076/"
+                    >
+                        <span data-i18n="post.readNote">READ</span>
+                        <i class="bi-carrot-arrow"></i>
+                    </a>
+                    </div>
+                </div>
+                </article>
+            </div>
+            
+            <div class="related-posts-slide col-12 col-md-6 ">
+                <article class="post-card h-100">
+                <a
+                    class="post-card-main-link"
+                    href="/2026/11/26/post-075/"
+                    aria-label="閱讀文章：JS語法筆記 | 為什麼只是改了複製出來的資料，原本的那份也跟著變了？淺拷貝、展開語法（...）與 Object.assign()"
+                ></a>
+                <div class="post-card-inner">
+                    <!-- 文章編號與日期 -->
+                    <div class="post-card-top">
+                    <span class="post-index">
+                        075
+                    </span>
+                    <time
+                        class="post-date"
+                        datetime="2026-11-26T06:58:49.000Z"
+                    >
+                        2026.11.26
+                    </time>
+                    </div>
+                    <!-- 文章標題、摘要與標籤 -->
+                    <div class="post-card-body">
+                    <h3 class="post-card-title">
+                        <a
+                        class="post-card-title-link"
+                        href="/2026/11/26/post-075/"
+                        >
+                        JS語法筆記 | 為什麼只是改了複製出來的資料，原本的那份也跟著變了？淺拷貝、展開語法（...）與 Object.assign()
+                        </a>
+                    </h3>
+                    <p class="post-card-excerpt">
+                        
+                        寫程式時，有時候會想著「先複製一份資料出來改，原本那份留著當備份或對照」。但有時候會發現：明明已經複製了一份物件或陣列，改了裡面的內容之後，回頭看原本那份資料，卻發現它也跟著變了！ 這背後最常見的原因，就是 JavaScript 中的 淺拷貝（Shallow Copy），而我們平常使用的工具，就是 …
+                    </p>
+                    <!-- 文章標籤 -->
+                    
+                        <div class="post-card-tags">
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/JavaScript/"
+                            >
+                            JavaScript
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/JS%E8%AA%9E%E6%B3%95%E7%AD%86%E8%A8%98/"
+                            >
+                            JS語法筆記
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/%E5%B1%95%E9%96%8B%E8%AA%9E%E6%B3%95%EF%BC%88Spread-Syntax%EF%BC%89/"
+                            >
+                            展開語法（Spread Syntax）
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/%E6%B7%BA%E6%8B%B7%E8%B2%9D%EF%BC%88Shallow-Copy%EF%BC%89/"
+                            >
+                            淺拷貝（Shallow Copy）
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/Object-assign/"
+                            >
+                            Object.assign()
+                            </a>
+                        
+                        </div>
+                    
+                    </div>
+                    <!-- 閱讀文章 -->
+                    <div class="post-card-bottom">
+                    <a
+                        class="post-card-read-link"
+                        href="/2026/11/26/post-075/"
+                    >
+                        <span data-i18n="post.readNote">READ</span>
+                        <i class="bi-carrot-arrow"></i>
+                    </a>
+                    </div>
+                </div>
+                </article>
+            </div>
+            
+        </div>
+        </div>
+    </section>
+    
+
+    <div class="article-end">
+        <a href="/blog/" class="text-link"><span data-i18n="latest.all">所有筆記</span>
+        <i class="bi-carrot-arrow"></i>
+        </a>
+    </div>
+</article>
+</main>
+
+    <footer class="site-footer mt-5">
+  <div
+    class="container py-4 d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3"
+  >
+    <!-- 品牌與標語 -->
+    <div>
+      <a class="brand-mark text-decoration-none" href="/">
+        <img src="/images/logo.webp" alt="logo" />
+        <span>Aria's CarrotLab</span>
+      </a>
+      <p class="small muted mb-0 mt-2" data-i18n="footer.note">
+        保持好奇，持續探索。
+      </p>
+    </div>
+
+    <!-- 聯絡方式、隱私權政策與版權 -->
+    <div class="footer-info">
+      <div class="footer-links">
+        <a href="mailto:aria.carrotlab@gmail.com" class="footer-contact me-2">
+          <i class="bi bi-envelope me-1"></i>
+          <span data-i18n="footer.contact" class="small">聯絡我</span>
+        </a>
+
+        <a
+          class="footer-policy-link small text-decoration-none"
+          href="/privacy-policy/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span data-i18n="footer.privacy" class="small">隱私權政策</span>
+        </a>
+      </div>
+      <span class="footer-copyright small muted">
+        Copyright © 2026 Aria's CarrotLab
+      </span>
+    </div>
+  </div>
+</footer>
+<!--axios JS-->
+<script src="https://cdn.jsdelivr.net/npm/axios@1.20.0/dist/axios.min.js"></script>
+
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- 語系字典：先載入 -->
+    <script src="/js/i18n/zh-TW.js"></script>
+    <script src="/js/i18n/en.js"></script>
+    <script src="/js/i18n/ja.js"></script>
+
+    <!-- 語系切換管理 -->
+    <script src="/js/i18n.js"></script>
+
+    <!-- 網站其他互動 -->
+    <script src="/js/main.js"></script>
+  </body>
+</html>
