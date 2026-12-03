@@ -52,7 +52,7 @@ PLAYGROUND CARD
   color: var(--playground-text);
 
   box-shadow: var(--playground-shadow);
-
+  height: 100%;
   overflow: hidden;
 
   transition:
@@ -68,7 +68,11 @@ PLAYGROUND CARD
 }
 
 .playground-card__link {
-  display: block;
+  display: flex;
+
+  flex-direction: column;
+
+  height: 100%;
   width: 100%;
   height: 100%;
   padding: 0;
@@ -80,9 +84,15 @@ PLAYGROUND CARD
   cursor: pointer;
 }
 
+.playground-card__info {
+  flex: 1 0 auto;
+}
+
 .playground-card__visual {
-  position: relative;
+  flex: 0 0 auto;
+
   aspect-ratio: 4 / 3;
+  position: relative;
   overflow: hidden;
 
   display: flex;

@@ -700,20 +700,20 @@ window.CarrotLabDictionaries["ja"] = {
   "playground.copy": "今学んでいることや、ちょっと試してみたい小さな実験。",
   "playground.all": "もっと見る",
 
-  "playground.experiment001.title": "マウスブラシ - まばたきスクエア",
+  "playground.experiment001.title": "マウスブラシ - まばたき四角フェイス",
   "playground.experiment001.label": "インタラクティブアート",
   "playground.experiment001.description":
-    "マウスの動きに合わせて暗いキャンバスにランダムに回転する小さな顔を残します。現れるたびに顔の色合い、キョロキョロ動く黒目、口の開き具合が変化します。",
+    "黒いキャンバス上でマウスを動かすと、ランダムに回転する小さな四角い顔が次々と現れます！色や視線の向き、口の大きさまで毎回ランダムに変わる表情豊かなブラシです。",
 
-  "playground.experiment002.title": "マウスブラシ - 旋回する弧の残像",
+  "playground.experiment002.title": "マウスブラシ - 旋回する光の弧",
   "playground.experiment002.label": "インタラクティブアート",
   "playground.experiment002.description":
-    "カーソルに追従して拡大・縮小・回転する270度の弧線が、循環するHSBの色相とともに暗いキャンバス上で光の弧の重なりを織りなします。",
+    "虹色のグラデーションを帯びたC字型のラインが、マウスの動きに合わせて回転・拡大縮小します。黒いキャンバスをなぞるだけで、ネオンの光が重なり合うような残像が描けます。",
 
-  "playground.experiment003.title": "マウスブラシ - 漂うスクエアの光跡",
+  "playground.experiment003.title": "マウスブラシ - ゆらめく四角の光跡",
   "playground.experiment003.label": "インタラクティブアート",
   "playground.experiment003.description":
-    "マウスの軌跡と時間の経過に合わせて色相が変化しながら回転する角丸四角形が、暗いキャンバスに光と影の重なりを残します。マウスを押し続けると色が塗られ、「s」キーを押すと現在の画面を画像として保存できます。",
+    "マウスを滑らせると、色が変わりながら回転する角丸四角形の光の軌跡が描けます。マウスボタンを押したままにすると、四角の中を色で塗りつぶすこともできますよ。",
 
   "playground.restart": "再起動",
   "playground.fullscreen": "全画面表示",

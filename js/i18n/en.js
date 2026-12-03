@@ -796,22 +796,20 @@ window.CarrotLabDictionaries["en"] = {
     "Small experiments, playful ideas, and things I'm learning along the way.",
   "playground.all": "Explore More",
 
-  "playground.experiment001.title": "Mouse Brush - Blinking Little Block",
+  "playground.experiment001.title": "Mouse Brush - Blinking Little Blocks",
   "playground.experiment001.label": "Interactive Art",
   "playground.experiment001.description":
-    "Leaves randomly rotated little faces across a dark canvas as the mouse moves, shifting facial tones, darting eyes, and mouth openings with every stamp.",
+    "Move your cursor across the dark canvas to leave a trail of spinning little block faces! Each one has its own personality, randomly changing colors, eye directions, and mouth sizes every time.",
 
   "playground.experiment002.title": "Mouse Brush - Swirling Arc Trails",
   "playground.experiment002.label": "Interactive Art",
   "playground.experiment002.description":
-    "Follows the cursor with scaling and rotating 270-degree open arcs, weaving cycling HSB hues into layered trails of light on a dark canvas.",
+    "Rainbow-gradient C-shaped lines spin and scale along with your mouse. Wave your cursor across the dark canvas to weave layered, neon-like light trails.",
 
-  "playground.experiment003.title":
-    "Mouse Brush - Drifting Square Light Trails",
+  "playground.experiment003.title": "Mouse Brush - Drifting Block Trails",
   "playground.experiment003.label": "Interactive Art",
   "playground.experiment003.description":
-    "Rotates rounded-corner rectangles that shift in hue along the cursor's path over time, leaving layered traces of light and shadow; hold the mouse button to fill with color, or press 's' to save the canvas as an image.",
-
+    "Slide your mouse to draw a trail of spinning, color-shifting rounded blocks—or try clicking and holding the mouse button to fill them in with solid color.",
   "playground.restart": "RESTART",
   "playground.fullscreen": "FULLSCREEN",
   "playground.viewCode": "VIEW CODE",

@@ -584,17 +584,17 @@ window.CarrotLabDictionaries["zh-TW"] = {
   "playground.experiment001.title": "滑鼠筆刷-眨眼小方塊",
   "playground.experiment001.label": "互動藝術",
   "playground.experiment001.description":
-    "隨著滑鼠移動在深色畫布上留下隨機旋轉的小臉，每次出現都會變換臉部色調、左右張望的眼球位置與嘴巴開合高度。",
+    "在黑色畫布上滑動，就會冒出一連串隨機旋轉的小方塊臉！而且每張臉都很有戲，顏色、眼神看的方向跟嘴巴大小每次都會隨機變換。",
 
   "playground.experiment002.title": "滑鼠筆刷-迴旋的弧形殘影",
   "playground.experiment002.label": "互動藝術",
   "playground.experiment002.description":
-    "以 270 度開放弧線隨游標位移、縮放與旋轉，讓循環變化的 HSB 色相在深色畫布上交織出光弧層疊。",
+    "帶著彩虹漸層的 C 字形線條會跟著你的滑鼠一起旋轉、縮放，在黑底畫布上移動幾下，就能交織出像霓虹光弧一樣的層疊殘影。",
 
   "playground.experiment003.title": "滑鼠筆刷-游移的方塊光軌",
   "playground.experiment003.label": "互動藝術",
   "playground.experiment003.description":
-    "讓旋轉的弧角矩形隨滑鼠軌跡與時間推移變換色相，在深色畫布上留下層疊的光影痕跡；按住滑鼠即可填色，按下 s 鍵可將當下畫面存成圖片。",
+    "滑動滑鼠就能畫出一條會自己變色、旋轉的圓角方塊光軌，也可以試著按按滑鼠把方塊填滿色彩。",
 
   "playground.restart": "重新開始",
   "playground.fullscreen": "全螢幕",
