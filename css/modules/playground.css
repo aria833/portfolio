@@ -68,17 +68,24 @@ PLAYGROUND CARD
 }
 
 .playground-card__link {
-  display: flex;
+  appearance: none;
+  -webkit-appearance: none;
 
+  display: flex;
   flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
 
   height: 100%;
   width: 100%;
-  height: 100%;
+
   padding: 0;
+  margin: 0;
   border: 0;
+
   background: transparent;
   color: inherit;
+
   text-align: left;
   text-decoration: none;
   cursor: pointer;
