@@ -4,7 +4,9 @@ window.CarrotLabDictionaries["en"] = {
   "nav.home": "Home",
   "nav.notes": "Notes",
   "nav.projects": "Projects",
+  "nav.playground": "Playground",
   "nav.about": "About",
+  "nav.playground": "Playground",
   title: "About Me",
 
   "hero.eyebrow": "DESIGN × CODE × CURIOSITY",
@@ -15,10 +17,6 @@ window.CarrotLabDictionaries["en"] = {
   "hero.cta1": "Explore Projects",
   "hero.cta2": "Read My Notes",
   "lang-notice": "(Traditional Chinese is currently the primary language)",
-
-  "strip.one": "Learning Notes",
-  "strip.two": "Projects",
-  "strip.three": "Get in Touch",
 
   "latest.title": "Latest Notes",
   "latest.copy": "Organize what I've learned to make the next step easier.",
@@ -792,4 +790,30 @@ window.CarrotLabDictionaries["en"] = {
   "blog.visitors": "VISITORS",
   "blog.totalViews": "TOTAL VIEWS",
   "blog.lastUpdated": "LAST UPDATED",
+
+  "playground.title": "A Space to Play with Ideas",
+  "playground.copy":
+    "Small experiments, playful ideas, and things I'm learning along the way.",
+  "playground.all": "Explore More",
+
+  "playground.experiment001.title": "Mouse Brush - Blinking Little Block",
+  "playground.experiment001.label": "Interactive Art",
+  "playground.experiment001.description":
+    "Leaves randomly rotated little faces across a dark canvas as the mouse moves, shifting facial tones, darting eyes, and mouth openings with every stamp.",
+
+  "playground.experiment002.title": "Mouse Brush - Swirling Arc Trails",
+  "playground.experiment002.label": "Interactive Art",
+  "playground.experiment002.description":
+    "Follows the cursor with scaling and rotating 270-degree open arcs, weaving cycling HSB hues into layered trails of light on a dark canvas.",
+
+  "playground.experiment003.title":
+    "Mouse Brush - Drifting Square Light Trails",
+  "playground.experiment003.label": "Interactive Art",
+  "playground.experiment003.description":
+    "Rotates rounded-corner rectangles that shift in hue along the cursor's path over time, leaving layered traces of light and shadow; hold the mouse button to fill with color, or press 's' to save the canvas as an image.",
+
+  "playground.restart": "RESTART",
+  "playground.fullscreen": "FULLSCREEN",
+  "playground.viewCode": "VIEW CODE",
+  "playground.tinkering": "TINKERING",
 };

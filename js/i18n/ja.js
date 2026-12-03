@@ -4,6 +4,7 @@ window.CarrotLabDictionaries["ja"] = {
   "nav.home": "ホーム",
   "nav.notes": "ノート",
   "nav.projects": "プロジェクト",
+  "nav.playground": "ラボ",
   "nav.about": "プロフィール",
   title: "自己紹介",
 
@@ -15,10 +16,6 @@ window.CarrotLabDictionaries["ja"] = {
   "hero.cta1": "プロジェクトを見る",
   "hero.cta2": "ノートを読む",
   "lang-notice": "（現在は繁体字中国語を中心に公開しています）",
-
-  "strip.one": "学習ノート",
-  "strip.two": "プロジェクト",
-  "strip.three": "お問い合わせ",
 
   "latest.title": "最新の学習ノート",
   "latest.copy": "学んだことを整理して、次の一歩を踏み出しやすく。",
@@ -698,4 +695,28 @@ window.CarrotLabDictionaries["ja"] = {
   "blog.visitors": "訪問者数",
   "blog.totalViews": "総閲覧数",
   "blog.lastUpdated": "最終更新日",
+
+  "playground.title": "アイデアを自由に遊ばせる",
+  "playground.copy": "今学んでいることや、ちょっと試してみたい小さな実験。",
+  "playground.all": "もっと見る",
+
+  "playground.experiment001.title": "マウスブラシ - まばたきスクエア",
+  "playground.experiment001.label": "インタラクティブアート",
+  "playground.experiment001.description":
+    "マウスの動きに合わせて暗いキャンバスにランダムに回転する小さな顔を残します。現れるたびに顔の色合い、キョロキョロ動く黒目、口の開き具合が変化します。",
+
+  "playground.experiment002.title": "マウスブラシ - 旋回する弧の残像",
+  "playground.experiment002.label": "インタラクティブアート",
+  "playground.experiment002.description":
+    "カーソルに追従して拡大・縮小・回転する270度の弧線が、循環するHSBの色相とともに暗いキャンバス上で光の弧の重なりを織りなします。",
+
+  "playground.experiment003.title": "マウスブラシ - 漂うスクエアの光跡",
+  "playground.experiment003.label": "インタラクティブアート",
+  "playground.experiment003.description":
+    "マウスの軌跡と時間の経過に合わせて色相が変化しながら回転する角丸四角形が、暗いキャンバスに光と影の重なりを残します。マウスを押し続けると色が塗られ、「s」キーを押すと現在の画面を画像として保存できます。",
+
+  "playground.restart": "再起動",
+  "playground.fullscreen": "全画面表示",
+  "playground.viewCode": "コードを見る",
+  "playground.tinkering": "試み",
 };

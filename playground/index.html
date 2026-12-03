@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="zh-Hant" data-bs-theme="light">
+  <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- 基本 SEO 資訊 -->
+  <title>Playground — ARIA&#39;S CARROTLAB</title>
+  
+  <meta
+    name="description"
+    content="記錄在程式、UI/UX、產品設計與 AI 領域的學習筆記，整理所學並持續累積自己的知識。"
+  />
+  <meta name="author" content="Aria" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- 標準網址 -->
+  <link
+    rel="canonical"
+    href="https://portfolio.aria-carrotlab.com/playground/index.html"
+  />
+
+  <!-- Favicon & 裝置圖示 -->
+  <link
+    rel="icon"
+    type="image/png"
+    href="/images/logo.webp"
+  />
+  <link rel="apple-touch-icon" href="/images/logo.webp" />
+
+  <!-- Open Graph (FB, Line, Discord 等社群分享卡片) -->
+  <meta
+    property="og:type"
+    content="website"
+  />
+  <meta
+    property="og:title"
+    content="Playground — ARIA&#39;S CARROTLAB"
+  />
+  <meta
+    property="og:description"
+    content="記錄在程式、UI/UX、產品設計與 AI 領域的學習筆記，整理所學並持續累積自己的知識。"
+  />
+  <meta property="og:url" content="https://portfolio.aria-carrotlab.com/playground/index.html" />
+  <meta property="og:site_name" content="ARIA&#39;S CARROTLAB" />
+  <meta
+    property="og:image"
+    content="https://portfolio.aria-carrotlab.com/images/og-image.webp"
+  />
+  <meta property="og:locale" content="zh_TW" />
+
+  <!-- Twitter Card (X 社群分享) -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta
+    name="twitter:title"
+    content="Playground — ARIA&#39;S CARROTLAB"
+  />
+  <meta
+    name="twitter:description"
+    content="記錄在程式、UI/UX、產品設計與 AI 領域的學習筆記，整理所學並持續累積自己的知識。"
+  />
+  <meta
+    name="twitter:image"
+    content="https://portfolio.aria-carrotlab.com/images/og-image.webp"
+  />
+
+  <!-- GEO / AI 搜尋最佳化：Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Aria",
+      "jobTitle": "Product Designer",
+      "url": "https://portfolio.aria-carrotlab.com",
+      "knowsAbout": ["Product Design", "JavaScript", "UI/UX Design"],
+      "description": "記錄在程式、UI/UX、產品設計與 AI 領域的學習筆記，整理所學並持續累積自己的知識。"
+    }
+  </script>
+
+  
+
+  <!-- 外部資源載入 (CSS / Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/style.css" />
+
+  <!-- Google tag (gtag.js) -->
+  <script
+    async
+    src="https://www.googletagmanager.com/gtag/js?id=G-SZD9X7XMWG"
+  ></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag("js", new Date());
+    gtag("config", "G-SZD9X7XMWG");
+  </script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+  <body class="d-flex flex-column min-vh-100">
+    <header class="site-header sticky-top">
+  <nav class="navbar navbar-expand-lg py-3">
+    <div class="container">
+      <!-- icon -->
+      <a class="navbar-brand brand-mark" href="/">
+        <img src="/images/logo.webp" alt="logo" />
+        <span>Aria's CarrotLab</span>
+      </a>
+      <!-- 小燈牌 -->
+      <div class="lab-status mb-0 d-none d-lg-block">
+        <span class="lab-status__light"></span>
+        <span class="lab-status__text">LAB STATUS:</span>
+        <span class="lab-status__value">OPEN</span>
+      </div>
+
+      <!-- 導覽列 -->
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#siteNav"
+        aria-controls="siteNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="siteNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="home"
+              href="/"
+              data-i18n="nav.home"
+              >首頁</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="notes"
+              href="/blog/"
+              data-i18n="nav.notes"
+              >學習筆記</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="projects"
+              href="/projects/"
+              data-i18n="nav.projects"
+              >作品</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="playground"
+              href="/playground/"
+              data-i18n="nav.playground"
+              >小小嘗試</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="about"
+              href="/about/"
+              data-i18n="nav.about"
+              >關於</a
+            >
+          </li>
+          <li
+            class="nav-item language-switch-item d-flex gap-2 ms-lg-2 mt-3 mt-lg-0 me-lg-5"
+          >
+            <!-- 桌面版語系選單 -->
+            <div class="dropdown d-none d-lg-block">
+              <button
+                class="icon-button"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                aria-label="Choose language"
+                data-i18n-aria-label="language.choose"
+              >
+                <i class="bi bi-translate" aria-hidden="true"></i>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                  <button class="dropdown-item" type="button" data-lang="zh-TW">
+                    繁體中文
+                  </button>
+                </li>
+                <li>
+                  <button class="dropdown-item" type="button" data-lang="en">
+                    English
+                  </button>
+                </li>
+                <li>
+                  <button class="dropdown-item" type="button" data-lang="ja">
+                    日本語
+                  </button>
+                </li>
+              </ul>
+            </div>
+            <!-- 手機版語系選擇器 -->
+            <div class="mobile-choice d-lg-none" id="mobileLanguageChoice">
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-language-step="-1"
+                aria-label="上一個語言"
+                data-i18n-aria-label="language.previous"
+              >
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                class="mobile-choice__current"
+                id="mobileLanguageCurrent"
+                aria-live="polite"
+              >
+                繁體中文
+              </button>
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-language-step="+1"
+                aria-label="下一個語言"
+                data-i18n-aria-label="language.next"
+              >
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </li>
+
+          <li class="nav-item theme-switch-item">
+            <!-- 桌面版：貓掌燈 -->
+            <div class="lamp-switch d-none d-lg-flex">
+              <button
+                class="lamp-switch__button"
+                id="themeToggle"
+                type="button"
+                aria-label="Toggle color theme"
+                aria-pressed="false"
+                data-i18n-aria-label="theme.toggle"
+                title="拉下燈繩切換主題"
+                data-i18n-title="theme.lamp.tooltip"
+              >
+                <svg
+  class="lamp-switch__svg"
+  viewBox="0 0 80 140"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  focusable="false"
+>
+  <circle class="lamp-glow" cx="40" cy="34" r="43" />
+  <line class="lamp-switch__cord-top" x1="40" y1="0" x2="40" y2="12" />
+  <path
+    class="lamp-switch__shade"
+    d="M22 12 L58 12 L68 35 Q69 40 63 40 L17 40 Q11 40 12 35 Z"
+  />
+  <ellipse class="lamp-switch__rim" cx="40" cy="40" rx="23" ry="5" />
+  <g class="chain-container" id="pullChainGroup">
+    <line class="lamp-switch__chain" x1="40" y1="42" x2="40" y2="85" />
+    <circle class="lamp-switch__connector" cx="40" cy="87" r="3" />
+    <g class="cat-paw">
+      <path
+        class="cat-paw__arm"
+        d="
+          M27 136
+          L27 116
+          C27 105 31 98 36 95
+          C38 94 42 94 44 95
+          C49 98 53 105 53 116
+          L53 136
+          Z
+        "
+      />
+
+      <!-- 肉球 -->
+      <ellipse class="cat-paw__pad" cx="40" cy="112" rx="8" ry="6" />
+      <!-- 貓掌指頭 -->
+      <ellipse class="cat-paw__toe" cx="30" cy="104" rx="3.5" ry="4.5" />
+      <ellipse class="cat-paw__toe" cx="36.5" cy="101" rx="3.5" ry="4.5" />
+      <ellipse class="cat-paw__toe" cx="43.5" cy="101" rx="3.5" ry="4.5" />
+      <ellipse class="cat-paw__toe" cx="50" cy="104" rx="3.5" ry="4.5" />
+    </g>
+  </g>
+</svg>
+
+                <span class="visually-hidden" data-i18n="theme.toggle">
+                  切換深色與淺色模式
+                </span>
+              </button>
+            </div>
+            <!-- 手機版：主題選擇器 -->
+            <div class="mobile-choice d-lg-none" id="mobileThemeChoice">
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-theme-step="-1"
+                aria-label="Previous theme"
+                data-i18n-aria-label="theme.previous"
+              >
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                class="mobile-choice__current"
+                id="mobileThemeCurrent"
+                aria-live="polite"
+              >
+                淺色模式
+              </button>
+
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-theme-step="1"
+                aria-label="Next theme"
+                data-i18n-aria-label="theme.next"
+              >
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+
+    <main class="flex-grow-1">
+
+
+<main class="playground-page">
+
+  <!-- Hero -->
+  <section class="playground-hero section-pad pb-0">
+
+    <div class="container">
+
+      <p class="eyebrow">
+        CARROTLAB / PLAYGROUND
+      </p>
+
+      <h1 data-i18n="playground.title">
+        Playground
+      </h1>
+
+      <p
+        class="muted"
+        data-i18n="playground.copy"
+      >
+        一些正在學習的事物，以及那些單純想試試看的小實驗
+      </p>
+    </div>
+  </section>
+
+
+  <!-- Experiments -->
+  <section class="playground-section section-pad pt-0">
+
+    <div class="container">
+      <div class="section-heading mb-4">
+
+        <span class="playground-count">
+          3
+          <span data-i18n="playground.tinkering" class="ms-1">TINKERING</span>
+        </span>
+
+      </div>
+
+      <!-- Experiment Cards -->
+      <div class="playground-list">
+        
+          <div class="playground-list__item">
+            
+
+<article class="playground-card">
+
+  <button
+    type="button"
+    class="playground-card__link"
+
+    data-playground-open
+    data-experiment-id="3"
+
+    data-experiment-title-key="playground.experiment003.title"
+    data-experiment-label-key="playground.experiment003.label"
+    data-experiment-description-key="playground.experiment003.description"
+
+    data-experiment-technology="p5.js"
+    data-experiment-path="/playground/003/"
+
+    aria-label="Open Experiment 003"
+  >
+
+    <!-- Card Visual -->
+    <div class="playground-card__visual playground-card__visual--three">
+
+      
+
+        <img
+          class="playground-card__image"
+          src="https://images.aria-carrotlab.com/raibow%20rect.webp"
+          alt=""
+          loading="lazy"
+          onerror="this.style.display='none'"
+        >
+
+      
+
+    </div>
+
+
+    <!-- Card Information -->
+    <div class="playground-card__info">
+
+      <!-- Meta -->
+      <div class="playground-card__meta">
+        <span>
+          TINKERING NO.
+          003
+        </span>
+      </div>
+
+
+      <!-- Title -->
+      <h3 data-i18n="playground.experiment003.title">
+        playground.experiment003.title
+      </h3>
+
+
+      <!-- Bottom -->
+      <div class="playground-card__bottom">
+
+        <span>
+          p5.js
+        </span>
+
+        <span class="playground-card__arrow">
+          EXPLORE <i class="bi-carrot-arrow"></i>
+        </span>
+
+      </div>
+
+    </div>
+
+  </button>
+
+</article>
+          </div>
+        
+          <div class="playground-list__item">
+            
+
+<article class="playground-card">
+
+  <button
+    type="button"
+    class="playground-card__link"
+
+    data-playground-open
+    data-experiment-id="2"
+
+    data-experiment-title-key="playground.experiment002.title"
+    data-experiment-label-key="playground.experiment002.label"
+    data-experiment-description-key="playground.experiment002.description"
+
+    data-experiment-technology="p5.js"
+    data-experiment-path="/playground/002/"
+
+    aria-label="Open Experiment 002"
+  >
+
+    <!-- Card Visual -->
+    <div class="playground-card__visual playground-card__visual--two">
+
+      
+
+        <img
+          class="playground-card__image"
+          src="https://images.aria-carrotlab.com/raibow%20arc.webp"
+          alt=""
+          loading="lazy"
+          onerror="this.style.display='none'"
+        >
+
+      
+
+    </div>
+
+
+    <!-- Card Information -->
+    <div class="playground-card__info">
+
+      <!-- Meta -->
+      <div class="playground-card__meta">
+        <span>
+          TINKERING NO.
+          002
+        </span>
+      </div>
+
+
+      <!-- Title -->
+      <h3 data-i18n="playground.experiment002.title">
+        playground.experiment002.title
+      </h3>
+
+
+      <!-- Bottom -->
+      <div class="playground-card__bottom">
+
+        <span>
+          p5.js
+        </span>
+
+        <span class="playground-card__arrow">
+          EXPLORE <i class="bi-carrot-arrow"></i>
+        </span>
+
+      </div>
+
+    </div>
+
+  </button>
+
+</article>
+          </div>
+        
+          <div class="playground-list__item">
+            
+
+<article class="playground-card">
+
+  <button
+    type="button"
+    class="playground-card__link"
+
+    data-playground-open
+    data-experiment-id="1"
+
+    data-experiment-title-key="playground.experiment001.title"
+    data-experiment-label-key="playground.experiment001.label"
+    data-experiment-description-key="playground.experiment001.description"
+
+    data-experiment-technology="p5.js"
+    data-experiment-path="/playground/001/"
+
+    aria-label="Open Experiment 001"
+  >
+
+    <!-- Card Visual -->
+    <div class="playground-card__visual playground-card__visual--one">
+
+      
+
+        <img
+          class="playground-card__image"
+          src="https://images.aria-carrotlab.com/face.webp"
+          alt=""
+          loading="lazy"
+          onerror="this.style.display='none'"
+        >
+
+      
+
+    </div>
+
+
+    <!-- Card Information -->
+    <div class="playground-card__info">
+
+      <!-- Meta -->
+      <div class="playground-card__meta">
+        <span>
+          TINKERING NO.
+          001
+        </span>
+      </div>
+
+
+      <!-- Title -->
+      <h3 data-i18n="playground.experiment001.title">
+        playground.experiment001.title
+      </h3>
+
+
+      <!-- Bottom -->
+      <div class="playground-card__bottom">
+
+        <span>
+          p5.js
+        </span>
+
+        <span class="playground-card__arrow">
+          EXPLORE <i class="bi-carrot-arrow"></i>
+        </span>
+
+      </div>
+
+    </div>
+
+  </button>
+
+</article>
+          </div>
+        
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<!-- Playground Modal -->
+<!-- Playground Modal -->
+<dialog
+  id="playground-modal"
+  class="playground-modal"
+  aria-labelledby="playground-modal-title"
+>
+  <div class="playground-modal__container">
+    <!-- Header -->
+    <header class="playground-modal__header">
+      <div class="playground-modal__heading">
+        <p class="playground-modal__id" data-playground-id>TINKERING NO. 001</p>
+
+        <h2
+          id="playground-modal-title"
+          class="playground-modal__title mb-2"
+          data-playground-title
+        >
+          Experiment Title
+        </h2>
+
+        <div class="playground-modal__meta">
+          <span data-playground-technology> Technology </span>
+        </div>
+
+        <p class="playground-modal__description" data-playground-description>
+          Experiment description.
+        </p>
+      </div>
+
+      <button
+        type="button"
+        class="playground-modal__close"
+        data-playground-close
+        aria-label="Close"
+      >
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </header>
+
+    <!-- Preview -->
+    <section class="playground-modal__preview">
+      <div class="playground-modal__stage" data-playground-stage>
+        <div class="playground-modal__placeholder" data-playground-placeholder>
+          <span>SELECT AN EXPERIMENT</span>
+        </div>
+
+        <iframe
+          class="playground-modal__iframe"
+          data-playground-iframe
+          title="Playground Experiment Preview"
+          loading="eager"
+          sandbox="allow-scripts allow-same-origin"
+          hidden
+        ></iframe>
+      </div>
+
+      <!-- Actions -->
+      <div class="playground-modal__actions mb-2">
+        <button
+          type="button"
+          class="playground-modal__button"
+          data-playground-restart
+        >
+          <i class="bi bi-arrow-clockwise"></i>
+          <span data-i18n="playground.restart">RESTART</span>
+        </button>
+
+        <button
+          type="button"
+          class="playground-modal__button"
+          data-playground-fullscreen
+        >
+          <i class="bi bi-arrows-fullscreen"></i>
+          <span data-i18n="playground.fullscreen">FULLSCREEN</span>
+        </button>
+
+        <button
+          type="button"
+          class="playground-modal__button"
+          data-playground-view-code
+        >
+          <i class="bi bi-code-slash"></i>
+          <span data-i18n="playground.viewCode">VIEW CODE</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Source Code -->
+    <section
+      class="playground-modal__code-panel"
+      data-playground-code-panel
+      hidden
+    >
+      <div class="playground-modal__code-header">
+        <span>SKETCH.JS</span>
+
+        <span class="playground-modal__code-language"> JAVASCRIPT </span>
+      </div>
+
+      <pre class="playground-modal__code-content"><code
+        data-playground-code
+      ></code></pre>
+    </section>
+
+    <!-- Footer -->
+    <footer class="playground-modal__footer">
+      <span>CARROTLAB / PLAYGROUND</span>
+      <span>EXPERIMENT &amp; EXPLORE</span>
+    </footer>
+  </div>
+</dialog>
+</main>
+
+    <footer class="site-footer mt-5">
+  <div
+    class="container py-4 d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3"
+  >
+    <!-- 品牌與標語 -->
+    <div>
+      <a class="brand-mark text-decoration-none" href="/">
+        <img src="/images/logo.webp" alt="logo" />
+        <span>Aria's CarrotLab</span>
+      </a>
+      <p class="small muted mb-0 mt-2" data-i18n="footer.note">
+        保持好奇，持續探索。
+      </p>
+    </div>
+
+    <!-- 聯絡方式、隱私權政策與版權 -->
+    <div class="footer-info">
+      <div class="footer-links">
+        <a href="mailto:aria.carrotlab@gmail.com" class="footer-contact me-2">
+          <i class="bi bi-envelope me-1"></i>
+          <span data-i18n="footer.contact" class="small">聯絡我</span>
+        </a>
+
+        <a
+          class="footer-policy-link small text-decoration-none"
+          href="/privacy-policy/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span data-i18n="footer.privacy" class="small">隱私權政策</span>
+        </a>
+      </div>
+      <span class="footer-copyright small muted">
+        Copyright © 2026 Aria's CarrotLab
+      </span>
+    </div>
+  </div>
+</footer>
+<!--axios JS-->
+<script src="https://cdn.jsdelivr.net/npm/axios@1.20.0/dist/axios.min.js"></script>
+
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- 語系字典：先載入 -->
+    <script src="/js/i18n/zh-TW.js"></script>
+    <script src="/js/i18n/en.js"></script>
+    <script src="/js/i18n/ja.js"></script>
+
+    <!-- 語系切換管理 -->
+    <script src="/js/i18n.js"></script>
+
+    <!-- 網站其他互動 -->
+    <script src="/js/main.js"></script>
+
+    <!-- playground -->
+    <script src="/js/playground.js" defer></script>
+  </body>
+</html>

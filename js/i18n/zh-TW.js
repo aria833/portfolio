@@ -4,6 +4,7 @@ window.CarrotLabDictionaries["zh-TW"] = {
   "nav.home": "首頁",
   "nav.notes": "學習筆記",
   "nav.projects": "作品",
+  "nav.playground": "小小嘗試",
   "nav.about": "關於",
   title: "關於我",
   "hero.eyebrow": "DESIGN × CODE × CURIOSITY",
@@ -14,9 +15,6 @@ window.CarrotLabDictionaries["zh-TW"] = {
   "hero.cta1": "探索作品",
   "hero.cta2": "閱讀筆記",
   "lang-notice": "(目前以繁體中文為主)",
-  "strip.one": "學習筆記",
-  "strip.two": "專案作品",
-  "strip.three": "寫信給我",
   "latest.title": "最新筆記",
   "latest.copy": "把學到的東西整理好，也讓下一次出發更容易",
   "latest.all": "所有筆記",
@@ -578,4 +576,28 @@ window.CarrotLabDictionaries["zh-TW"] = {
   "blog.visitors": "訪客數",
   "blog.totalViews": "總瀏覽量",
   "blog.lastUpdated": "最近更新",
+
+  "playground.title": "讓想法自由地玩耍",
+  "playground.copy": "一些正在學習的事物，以及那些單純想試試看的小實驗",
+  "playground.all": "更多小嘗試",
+
+  "playground.experiment001.title": "滑鼠筆刷-眨眼小方塊",
+  "playground.experiment001.label": "互動藝術",
+  "playground.experiment001.description":
+    "隨著滑鼠移動在深色畫布上留下隨機旋轉的小臉，每次出現都會變換臉部色調、左右張望的眼球位置與嘴巴開合高度。",
+
+  "playground.experiment002.title": "滑鼠筆刷-迴旋的弧形殘影",
+  "playground.experiment002.label": "互動藝術",
+  "playground.experiment002.description":
+    "以 270 度開放弧線隨游標位移、縮放與旋轉，讓循環變化的 HSB 色相在深色畫布上交織出光弧層疊。",
+
+  "playground.experiment003.title": "滑鼠筆刷-游移的方塊光軌",
+  "playground.experiment003.label": "互動藝術",
+  "playground.experiment003.description":
+    "讓旋轉的弧角矩形隨滑鼠軌跡與時間推移變換色相，在深色畫布上留下層疊的光影痕跡；按住滑鼠即可填色，按下 s 鍵可將當下畫面存成圖片。",
+
+  "playground.restart": "重新開始",
+  "playground.fullscreen": "全螢幕",
+  "playground.viewCode": "查看程式碼",
+  "playground.tinkering": "個小小嘗試",
 };
