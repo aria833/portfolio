@@ -364,11 +364,60 @@
         <div class="blog-posts">
             <!-- 統計文章數量 -->
             <div class="blog-toolbar">
-                <span>81 <span data-i18n="blog.countLabel">NOTES IN THE LAB</span></span>
+                <span>82 <span data-i18n="blog.countLabel">NOTES IN THE LAB</span></span>
                 <span class="muted p-1 rounded" data-i18n="lang-notice">筆記目前以繁體中文為主</span>
             </div>
             <!-- 文章列表 -->
             <div class="post-list">
+                
+                <article class="post-list-item">
+                    <div class="post-list-link">
+                    <!-- 文章編號與日期 -->
+                    <div class="post-list-meta">
+                        <span class="post-index">
+                        052
+                        </span>
+                        <time datetime="2026-11-03T13:44:51.000Z">
+                            2026.11.03
+                        </time>
+                    </div>
+                    <!-- 標題、摘要、Tag -->
+                    <div class="post-list-content">
+                        <h2>
+                            <a
+                            class="post-title-link"
+                            href="/2026/11/03/post-052/"
+                            >
+                            冪等性 (Idempotent)｜什麼是冪等性 (Idempotent)？如何防止重複扣款？
+                            </a>
+                        </h2>
+                        <p class="post-list-excerpt">
+                            什麼是冪等性 (Idempotent)？「冪等」這個詞源自數學。在計算機科學與網路通訊中，它的定義是：無論向伺服器發送「同一個請求」一次，還是發送無數次，對伺服器產生的「副作用（Side Effect）」與最終狀態都是完全相同的。
+可以想像成大樓的自動門按鈕，你按一下（發送 1 次請求）門會打開；如…
+                        </p>
+
+                        
+                            <div class="post-list-tags d-flex flex-wrap gap-2">
+                            
+                                <a
+                                class="btn btn-outline-orange"
+                                href="/tags/%E5%86%AA%E7%AD%89%E6%80%A7-Idempotent/"
+                                >
+                                冪等性 (Idempotent)
+                                </a>
+                            
+                                <a
+                                class="btn btn-outline-orange"
+                                href="/tags/HTTP-Method/"
+                                >
+                                HTTP Method
+                                </a>
+                            
+                            </div>
+                        
+                    </div>
+                </div>
+            </article>
                 
                 <article class="post-list-item">
                     <div class="post-list-link">
@@ -408,16 +457,16 @@
                             
                                 <a
                                 class="btn btn-outline-orange"
-                                href="/tags/HTTP-Method/"
+                                href="/tags/%E5%86%AA%E7%AD%89%E6%80%A7-Idempotent/"
                                 >
-                                HTTP Method
+                                冪等性 (Idempotent)
                                 </a>
                             
                                 <a
                                 class="btn btn-outline-orange"
-                                href="/tags/%E5%86%AA%E7%AD%89%E6%80%A7-Idempotent/"
+                                href="/tags/HTTP-Method/"
                                 >
-                                冪等性 (Idempotent)
+                                HTTP Method
                                 </a>
                             
                             </div>
@@ -692,20 +741,6 @@ JavaScript 有多種取得 DOM 元素的方法，接下來會介紹常用的 …
                             
                                 <a
                                 class="btn btn-outline-orange"
-                                href="/tags/JavaScript/"
-                                >
-                                JavaScript
-                                </a>
-                            
-                                <a
-                                class="btn btn-outline-orange"
-                                href="/tags/toISOString/"
-                                >
-                                toISOString()
-                                </a>
-                            
-                                <a
-                                class="btn btn-outline-orange"
                                 href="/tags/%E6%99%82%E9%96%93%E6%88%B3/"
                                 >
                                 時間戳
@@ -716,6 +751,20 @@ JavaScript 有多種取得 DOM 元素的方法，接下來會介紹常用的 …
                                 href="/tags/Timestamp/"
                                 >
                                 Timestamp
+                                </a>
+                            
+                                <a
+                                class="btn btn-outline-orange"
+                                href="/tags/JavaScript/"
+                                >
+                                JavaScript
+                                </a>
+                            
+                                <a
+                                class="btn btn-outline-orange"
+                                href="/tags/toISOString/"
+                                >
+                                toISOString()
                                 </a>
                             
                             </div>
@@ -872,54 +921,6 @@ JavaScript 有多種取得 DOM 元素的方法，接下來會介紹常用的 …
                 </div>
             </article>
                 
-                <article class="post-list-item">
-                    <div class="post-list-link">
-                    <!-- 文章編號與日期 -->
-                    <div class="post-list-meta">
-                        <span class="post-index">
-                        042
-                        </span>
-                        <time datetime="2026-10-24T12:09:56.000Z">
-                            2026.10.24
-                        </time>
-                    </div>
-                    <!-- 標題、摘要、Tag -->
-                    <div class="post-list-content">
-                        <h2>
-                            <a
-                            class="post-title-link"
-                            href="/2026/10/24/post-042/"
-                            >
-                            ES6｜「説出吾名，嚇汝一跳」，現代JavaScript
-                            </a>
-                        </h2>
-                        <p class="post-list-excerpt">
-                            不知道大家有沒有看過網路流傳的一段白話文版的出師表，大致上是這樣的：「你爹死得早，把你交給我，我就是你爹，飯在鍋里，水在缸里，錢在抽屜里，我帶你趙叔、興弟、苞弟他們找曹賊打架去了。在家一定要照顧好自己，不要光顧著玩，要按時寫作業，有什麼不懂的就問你費叔、蔣叔他們，我知道你不如你爹，但你是個好孩子，我…
-                        </p>
-
-                        
-                            <div class="post-list-tags d-flex flex-wrap gap-2">
-                            
-                                <a
-                                class="btn btn-outline-orange"
-                                href="/tags/JavaScript/"
-                                >
-                                JavaScript
-                                </a>
-                            
-                                <a
-                                class="btn btn-outline-orange"
-                                href="/tags/ES6/"
-                                >
-                                ES6
-                                </a>
-                            
-                            </div>
-                        
-                    </div>
-                </div>
-            </article>
-                
             </div>
             
             
@@ -1057,18 +1058,6 @@ JavaScript 有多種取得 DOM 元素的方法，接下來會介紹常用的 …
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/HTTP-Method/"
-                                data-tag-name="HTTP Method"
-                                
-                            >
-                                HTTP Method
-                                <span class="tag-count">
-                                    3
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
                                 href="/tags/DOM/"
                                 data-tag-name="DOM"
                                 
@@ -1081,25 +1070,13 @@ JavaScript 有多種取得 DOM 元素的方法，接下來會介紹常用的 …
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/Bloom-Memories/"
-                                data-tag-name="Bloom Memories"
+                                href="/tags/HTTP-Method/"
+                                data-tag-name="HTTP Method"
                                 
                             >
-                                Bloom Memories
+                                HTTP Method
                                 <span class="tag-count">
-                                    2
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/CRUD/"
-                                data-tag-name="CRUD"
-                                
-                            >
-                                CRUD
-                                <span class="tag-count">
-                                    2
+                                    3
                                 </span>
                             </a>
                         
@@ -1122,6 +1099,30 @@ JavaScript 有多種取得 DOM 元素的方法，接下來會介紹常用的 …
                                 
                             >
                                 Timestamp
+                                <span class="tag-count">
+                                    2
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/Bloom-Memories/"
+                                data-tag-name="Bloom Memories"
+                                
+                            >
+                                Bloom Memories
+                                <span class="tag-count">
+                                    2
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/CRUD/"
+                                data-tag-name="CRUD"
+                                
+                            >
+                                CRUD
                                 <span class="tag-count">
                                     2
                                 </span>
@@ -1199,20 +1200,6 @@ JavaScript 有多種取得 DOM 元素的方法，接下來會介紹常用的 …
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/join/"
-                                data-tag-name="join()"
-                                
-                                    hidden
-                                
-                            >
-                                join()
-                                <span class="tag-count">
-                                    2
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
                                 href="/tags/for-in/"
                                 data-tag-name="for...in"
                                 
@@ -1220,6 +1207,20 @@ JavaScript 有多種取得 DOM 元素的方法，接下來會介紹常用的 …
                                 
                             >
                                 for...in
+                                <span class="tag-count">
+                                    2
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/join/"
+                                data-tag-name="join()"
+                                
+                                    hidden
+                                
+                            >
+                                join()
                                 <span class="tag-count">
                                     2
                                 </span>
@@ -1339,6 +1340,90 @@ JavaScript 有多種取得 DOM 元素的方法，接下來會介紹常用的 …
                         
                             <a
                                 class="archive-tag-link tag-search-item"
+                                href="/tags/%E6%B7%B1%E6%B7%BA%E8%89%B2%E6%A8%A1%E5%BC%8F/"
+                                data-tag-name="深淺色模式"
+                                
+                                    hidden
+                                
+                            >
+                                深淺色模式
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/data-i18n/"
+                                data-tag-name="data-i18n"
+                                
+                                    hidden
+                                
+                            >
+                                data-i18n
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/%E5%A4%9A%E8%AA%9E%E7%B3%BB%E5%88%87%E6%8F%9B/"
+                                data-tag-name="多語系切換"
+                                
+                                    hidden
+                                
+                            >
+                                多語系切換
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/CarrotLab/"
+                                data-tag-name="CarrotLab"
+                                
+                                    hidden
+                                
+                            >
+                                CarrotLab
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/%E5%91%BD%E5%90%8D%E8%A6%8F%E7%AF%84/"
+                                data-tag-name="命名規範"
+                                
+                                    hidden
+                                
+                            >
+                                命名規範
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/%E8%B3%87%E6%96%99%E6%93%8D%E4%BD%9C/"
+                                data-tag-name="資料操作"
+                                
+                                    hidden
+                                
+                            >
+                                資料操作
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
                                 href="/tags/%E7%A8%8B%E5%BC%8F%E7%A2%BC%E6%8B%86%E5%88%86/"
                                 data-tag-name="程式碼拆分"
                                 
@@ -1409,55 +1494,13 @@ JavaScript 有多種取得 DOM 元素的方法，接下來會介紹常用的 …
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/%E6%B7%B1%E6%B7%BA%E8%89%B2%E6%A8%A1%E5%BC%8F/"
-                                data-tag-name="深淺色模式"
+                                href="/tags/Vanilla-JavaScript/"
+                                data-tag-name="Vanilla JavaScript"
                                 
                                     hidden
                                 
                             >
-                                深淺色模式
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/data-i18n/"
-                                data-tag-name="data-i18n"
-                                
-                                    hidden
-                                
-                            >
-                                data-i18n
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/%E5%A4%9A%E8%AA%9E%E7%B3%BB%E5%88%87%E6%8F%9B/"
-                                data-tag-name="多語系切換"
-                                
-                                    hidden
-                                
-                            >
-                                多語系切換
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/CarrotLab/"
-                                data-tag-name="CarrotLab"
-                                
-                                    hidden
-                                
-                            >
-                                CarrotLab
+                                Vanilla JavaScript
                                 <span class="tag-count">
                                     1
                                 </span>
@@ -1521,34 +1564,6 @@ JavaScript 有多種取得 DOM 元素的方法，接下來會介紹常用的 …
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/Vanilla-JavaScript/"
-                                data-tag-name="Vanilla JavaScript"
-                                
-                                    hidden
-                                
-                            >
-                                Vanilla JavaScript
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/%E8%B3%87%E6%96%99%E6%93%8D%E4%BD%9C/"
-                                data-tag-name="資料操作"
-                                
-                                    hidden
-                                
-                            >
-                                資料操作
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
                                 href="/tags/toISOString/"
                                 data-tag-name="toISOString()"
                                 
@@ -1563,13 +1578,13 @@ JavaScript 有多種取得 DOM 元素的方法，接下來會介紹常用的 …
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/%E5%91%BD%E5%90%8D%E8%A6%8F%E7%AF%84/"
-                                data-tag-name="命名規範"
+                                href="/tags/%E5%9C%96%E7%89%87%E6%A0%BC%E5%BC%8F/"
+                                data-tag-name="圖片格式"
                                 
                                     hidden
                                 
                             >
-                                命名規範
+                                圖片格式
                                 <span class="tag-count">
                                     1
                                 </span>
@@ -1577,27 +1592,13 @@ JavaScript 有多種取得 DOM 元素的方法，接下來會介紹常用的 …
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/querySelector/"
-                                data-tag-name="querySelector"
+                                href="/tags/WebP/"
+                                data-tag-name="WebP"
                                 
                                     hidden
                                 
                             >
-                                querySelector
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/querySelectorAll/"
-                                data-tag-name="querySelectorAll"
-                                
-                                    hidden
-                                
-                            >
-                                querySelectorAll
+                                WebP
                                 <span class="tag-count">
                                     1
                                 </span>
@@ -1675,6 +1676,20 @@ JavaScript 有多種取得 DOM 元素的方法，接下來會介紹常用的 …
                         
                             <a
                                 class="archive-tag-link tag-search-item"
+                                href="/tags/padStart/"
+                                data-tag-name="padStart()"
+                                
+                                    hidden
+                                
+                            >
+                                padStart()
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
                                 href="/tags/Array/"
                                 data-tag-name="Array"
                                 
@@ -1696,48 +1711,6 @@ JavaScript 有多種取得 DOM 元素的方法，接下來會介紹常用的 …
                                 
                             >
                                 Array-like Object
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/padStart/"
-                                data-tag-name="padStart()"
-                                
-                                    hidden
-                                
-                            >
-                                padStart()
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/%E8%AA%B2%E7%A8%8B%E5%BF%83%E5%BE%97/"
-                                data-tag-name="課程心得"
-                                
-                                    hidden
-                                
-                            >
-                                課程心得
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/%E5%85%AD%E8%A7%92%E5%AD%B8%E9%99%A2/"
-                                data-tag-name="六角學院"
-                                
-                                    hidden
-                                
-                            >
-                                六角學院
                                 <span class="tag-count">
                                     1
                                 </span>
@@ -1773,13 +1746,13 @@ JavaScript 有多種取得 DOM 元素的方法，接下來會介紹常用的 …
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/%E5%9C%96%E7%89%87%E6%A0%BC%E5%BC%8F/"
-                                data-tag-name="圖片格式"
+                                href="/tags/%E8%AA%B2%E7%A8%8B%E5%BF%83%E5%BE%97/"
+                                data-tag-name="課程心得"
                                 
                                     hidden
                                 
                             >
-                                圖片格式
+                                課程心得
                                 <span class="tag-count">
                                     1
                                 </span>
@@ -1787,13 +1760,41 @@ JavaScript 有多種取得 DOM 元素的方法，接下來會介紹常用的 …
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/WebP/"
-                                data-tag-name="WebP"
+                                href="/tags/%E5%85%AD%E8%A7%92%E5%AD%B8%E9%99%A2/"
+                                data-tag-name="六角學院"
                                 
                                     hidden
                                 
                             >
-                                WebP
+                                六角學院
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/Background-Throttle/"
+                                data-tag-name="Background Throttle"
+                                
+                                    hidden
+                                
+                            >
+                                Background Throttle
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/Page-Visibility-API/"
+                                data-tag-name="Page Visibility API"
+                                
+                                    hidden
+                                
+                            >
+                                Page Visibility API
                                 <span class="tag-count">
                                     1
                                 </span>
@@ -1829,13 +1830,13 @@ JavaScript 有多種取得 DOM 元素的方法，接下來會介紹常用的 …
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/toLowerCase/"
-                                data-tag-name="toLowerCase()"
+                                href="/tags/querySelector/"
+                                data-tag-name="querySelector"
                                 
                                     hidden
                                 
                             >
-                                toLowerCase()
+                                querySelector
                                 <span class="tag-count">
                                     1
                                 </span>
@@ -1843,27 +1844,13 @@ JavaScript 有多種取得 DOM 元素的方法，接下來會介紹常用的 …
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/toUpperCase/"
-                                data-tag-name="toUpperCase()"
+                                href="/tags/querySelectorAll/"
+                                data-tag-name="querySelectorAll"
                                 
                                     hidden
                                 
                             >
-                                toUpperCase()
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/Background-Throttle/"
-                                data-tag-name="Background Throttle"
-                                
-                                    hidden
-                                
-                            >
-                                Background Throttle
+                                querySelectorAll
                                 <span class="tag-count">
                                     1
                                 </span>
@@ -1899,13 +1886,153 @@ JavaScript 有多種取得 DOM 元素的方法，接下來會介紹常用的 …
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/Page-Visibility-API/"
-                                data-tag-name="Page Visibility API"
+                                href="/tags/toLowerCase/"
+                                data-tag-name="toLowerCase()"
                                 
                                     hidden
                                 
                             >
-                                Page Visibility API
+                                toLowerCase()
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/toUpperCase/"
+                                data-tag-name="toUpperCase()"
+                                
+                                    hidden
+                                
+                            >
+                                toUpperCase()
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/Number/"
+                                data-tag-name="Number()"
+                                
+                                    hidden
+                                
+                            >
+                                Number()
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/String/"
+                                data-tag-name="String()"
+                                
+                                    hidden
+                                
+                            >
+                                String()
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/Boolean/"
+                                data-tag-name="Boolean()"
+                                
+                                    hidden
+                                
+                            >
+                                Boolean()
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/switch%E9%99%B3%E8%BF%B0%E5%BC%8F/"
+                                data-tag-name="switch陳述式"
+                                
+                                    hidden
+                                
+                            >
+                                switch陳述式
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/GUID/"
+                                data-tag-name="GUID"
+                                
+                                    hidden
+                                
+                            >
+                                GUID
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/%E7%94%A2%E5%93%81%E9%AB%94%E9%A9%97/"
+                                data-tag-name="產品體驗"
+                                
+                                    hidden
+                                
+                            >
+                                產品體驗
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/%E6%95%B8%E4%BD%8D%E5%B0%8E%E8%A6%BD/"
+                                data-tag-name="數位導覽"
+                                
+                                    hidden
+                                
+                            >
+                                數位導覽
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/%E4%BA%92%E5%8B%95%E9%AB%94%E9%A9%97/"
+                                data-tag-name="互動體驗"
+                                
+                                    hidden
+                                
+                            >
+                                互動體驗
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/Math-PI/"
+                                data-tag-name="Math.PI"
+                                
+                                    hidden
+                                
+                            >
+                                Math.PI
                                 <span class="tag-count">
                                     1
                                 </span>
@@ -1955,13 +2082,13 @@ JavaScript 有多種取得 DOM 元素的方法，接下來會介紹常用的 …
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/GUID/"
-                                data-tag-name="GUID"
+                                href="/tags/JSON-stringify/"
+                                data-tag-name="JSON.stringify()"
                                 
                                     hidden
                                 
                             >
-                                GUID
+                                JSON.stringify()
                                 <span class="tag-count">
                                     1
                                 </span>
@@ -1969,13 +2096,27 @@ JavaScript 有多種取得 DOM 元素的方法，接下來會介紹常用的 …
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/Math-PI/"
-                                data-tag-name="Math.PI"
+                                href="/tags/JSON-parse/"
+                                data-tag-name="JSON.parse()"
                                 
                                     hidden
                                 
                             >
-                                Math.PI
+                                JSON.parse()
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/%E6%B7%B1%E6%8B%B7%E8%B2%9D%EF%BC%88Deep-Copy%EF%BC%89/"
+                                data-tag-name="深拷貝（Deep Copy）"
+                                
+                                    hidden
+                                
+                            >
+                                深拷貝（Deep Copy）
                                 <span class="tag-count">
                                     1
                                 </span>
@@ -2025,13 +2166,13 @@ JavaScript 有多種取得 DOM 元素的方法，接下來會介紹常用的 …
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/%E9%9D%9E%E5%90%8C%E6%AD%A5%E8%AB%8B%E6%B1%82/"
-                                data-tag-name="非同步請求"
+                                href="/tags/%E6%95%88%E8%83%BD%E5%84%AA%E5%8C%96/"
+                                data-tag-name="效能優化"
                                 
                                     hidden
                                 
                             >
-                                非同步請求
+                                效能優化
                                 <span class="tag-count">
                                     1
                                 </span>
@@ -2039,13 +2180,13 @@ JavaScript 有多種取得 DOM 元素的方法，接下來會介紹常用的 …
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/Fetch/"
-                                data-tag-name="Fetch"
+                                href="/tags/%E7%B6%B2%E7%AB%99%E5%8A%A0%E9%80%9F/"
+                                data-tag-name="網站加速"
                                 
                                     hidden
                                 
                             >
-                                Fetch
+                                網站加速
                                 <span class="tag-count">
                                     1
                                 </span>
@@ -2053,69 +2194,13 @@ JavaScript 有多種取得 DOM 元素的方法，接下來會介紹常用的 …
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/Axios/"
-                                data-tag-name="Axios"
+                                href="/tags/includes/"
+                                data-tag-name="includes()"
                                 
                                     hidden
                                 
                             >
-                                Axios
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/%E5%B1%95%E9%96%8B%E8%AA%9E%E6%B3%95%EF%BC%88Spread-Syntax%EF%BC%89/"
-                                data-tag-name="展開語法（Spread Syntax）"
-                                
-                                    hidden
-                                
-                            >
-                                展開語法（Spread Syntax）
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/%E6%B7%BA%E6%8B%B7%E8%B2%9D%EF%BC%88Shallow-Copy%EF%BC%89/"
-                                data-tag-name="淺拷貝（Shallow Copy）"
-                                
-                                    hidden
-                                
-                            >
-                                淺拷貝（Shallow Copy）
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/Object-assign/"
-                                data-tag-name="Object.assign()"
-                                
-                                    hidden
-                                
-                            >
-                                Object.assign()
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/switch%E9%99%B3%E8%BF%B0%E5%BC%8F/"
-                                data-tag-name="switch陳述式"
-                                
-                                    hidden
-                                
-                            >
-                                switch陳述式
+                                includes()
                                 <span class="tag-count">
                                     1
                                 </span>
@@ -2221,111 +2306,13 @@ JavaScript 有多種取得 DOM 元素的方法，接下來會介紹常用的 …
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/JSON-stringify/"
-                                data-tag-name="JSON.stringify()"
+                                href="/tags/map/"
+                                data-tag-name="map()"
                                 
                                     hidden
                                 
                             >
-                                JSON.stringify()
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/JSON-parse/"
-                                data-tag-name="JSON.parse()"
-                                
-                                    hidden
-                                
-                            >
-                                JSON.parse()
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/%E6%B7%B1%E6%8B%B7%E8%B2%9D%EF%BC%88Deep-Copy%EF%BC%89/"
-                                data-tag-name="深拷貝（Deep Copy）"
-                                
-                                    hidden
-                                
-                            >
-                                深拷貝（Deep Copy）
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/Number/"
-                                data-tag-name="Number()"
-                                
-                                    hidden
-                                
-                            >
-                                Number()
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/String/"
-                                data-tag-name="String()"
-                                
-                                    hidden
-                                
-                            >
-                                String()
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/Boolean/"
-                                data-tag-name="Boolean()"
-                                
-                                    hidden
-                                
-                            >
-                                Boolean()
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/reverse/"
-                                data-tag-name="reverse()"
-                                
-                                    hidden
-                                
-                            >
-                                reverse()
-                                <span class="tag-count">
-                                    1
-                                </span>
-                            </a>
-                        
-                            <a
-                                class="archive-tag-link tag-search-item"
-                                href="/tags/toReversed/"
-                                data-tag-name="toReversed()"
-                                
-                                    hidden
-                                
-                            >
-                                toReversed()
+                                map()
                                 <span class="tag-count">
                                     1
                                 </span>
@@ -2403,13 +2390,13 @@ JavaScript 有多種取得 DOM 元素的方法，接下來會介紹常用的 …
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/map/"
-                                data-tag-name="map()"
+                                href="/tags/reverse/"
+                                data-tag-name="reverse()"
                                 
                                     hidden
                                 
                             >
-                                map()
+                                reverse()
                                 <span class="tag-count">
                                     1
                                 </span>
@@ -2417,13 +2404,13 @@ JavaScript 有多種取得 DOM 元素的方法，接下來會介紹常用的 …
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/includes/"
-                                data-tag-name="includes()"
+                                href="/tags/toReversed/"
+                                data-tag-name="toReversed()"
                                 
                                     hidden
                                 
                             >
-                                includes()
+                                toReversed()
                                 <span class="tag-count">
                                     1
                                 </span>
@@ -2431,13 +2418,13 @@ JavaScript 有多種取得 DOM 元素的方法，接下來會介紹常用的 …
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/%E7%94%A2%E5%93%81%E9%AB%94%E9%A9%97/"
-                                data-tag-name="產品體驗"
+                                href="/tags/%E5%B1%95%E9%96%8B%E8%AA%9E%E6%B3%95%EF%BC%88Spread-Syntax%EF%BC%89/"
+                                data-tag-name="展開語法（Spread Syntax）"
                                 
                                     hidden
                                 
                             >
-                                產品體驗
+                                展開語法（Spread Syntax）
                                 <span class="tag-count">
                                     1
                                 </span>
@@ -2445,13 +2432,13 @@ JavaScript 有多種取得 DOM 元素的方法，接下來會介紹常用的 …
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/%E6%95%B8%E4%BD%8D%E5%B0%8E%E8%A6%BD/"
-                                data-tag-name="數位導覽"
+                                href="/tags/%E6%B7%BA%E6%8B%B7%E8%B2%9D%EF%BC%88Shallow-Copy%EF%BC%89/"
+                                data-tag-name="淺拷貝（Shallow Copy）"
                                 
                                     hidden
                                 
                             >
-                                數位導覽
+                                淺拷貝（Shallow Copy）
                                 <span class="tag-count">
                                     1
                                 </span>
@@ -2459,13 +2446,13 @@ JavaScript 有多種取得 DOM 元素的方法，接下來會介紹常用的 …
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/%E4%BA%92%E5%8B%95%E9%AB%94%E9%A9%97/"
-                                data-tag-name="互動體驗"
+                                href="/tags/Object-assign/"
+                                data-tag-name="Object.assign()"
                                 
                                     hidden
                                 
                             >
-                                互動體驗
+                                Object.assign()
                                 <span class="tag-count">
                                     1
                                 </span>
@@ -2473,13 +2460,13 @@ JavaScript 有多種取得 DOM 元素的方法，接下來會介紹常用的 …
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/%E6%95%88%E8%83%BD%E5%84%AA%E5%8C%96/"
-                                data-tag-name="效能優化"
+                                href="/tags/%E9%9D%9E%E5%90%8C%E6%AD%A5%E8%AB%8B%E6%B1%82/"
+                                data-tag-name="非同步請求"
                                 
                                     hidden
                                 
                             >
-                                效能優化
+                                非同步請求
                                 <span class="tag-count">
                                     1
                                 </span>
@@ -2487,13 +2474,55 @@ JavaScript 有多種取得 DOM 元素的方法，接下來會介紹常用的 …
                         
                             <a
                                 class="archive-tag-link tag-search-item"
-                                href="/tags/%E7%B6%B2%E7%AB%99%E5%8A%A0%E9%80%9F/"
-                                data-tag-name="網站加速"
+                                href="/tags/Fetch/"
+                                data-tag-name="Fetch"
                                 
                                     hidden
                                 
                             >
-                                網站加速
+                                Fetch
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/Axios/"
+                                data-tag-name="Axios"
+                                
+                                    hidden
+                                
+                            >
+                                Axios
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/AI/"
+                                data-tag-name="AI"
+                                
+                                    hidden
+                                
+                            >
+                                AI
+                                <span class="tag-count">
+                                    1
+                                </span>
+                            </a>
+                        
+                            <a
+                                class="archive-tag-link tag-search-item"
+                                href="/tags/AI-%E5%B7%A5%E5%85%B7/"
+                                data-tag-name="AI 工具"
+                                
+                                    hidden
+                                
+                            >
+                                AI 工具
                                 <span class="tag-count">
                                     1
                                 </span>
@@ -2524,7 +2553,7 @@ JavaScript 有多種取得 DOM 元素的方法，接下來會介紹常用的 …
                         TOTAL ARTICLES
                     </span>
                     <span class="sidebar-stat-value">
-                        81
+                        82
                     </span>
                 </div>
                 <!-- 總字數 -->
@@ -2533,7 +2562,7 @@ JavaScript 有多種取得 DOM 元素的方法，接下來會介紹常用的 …
                         TOTAL WORDS
                     </span>
                     <span class="sidebar-stat-value">
-                        158,527
+                        160,298
                     </span>
                 </div>
                 <!-- 訪客數 -->
@@ -2557,7 +2586,7 @@ JavaScript 有多種取得 DOM 元素的方法，接下來會介紹常用的 …
                         LAST UPDATED
                     </span>
                     <span class="sidebar-stat-value sidebar-stat-date">
-                        2026.12.02
+                        2026.12.03
                     </span>
                 </div>
             </div>

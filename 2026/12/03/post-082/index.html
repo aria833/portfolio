@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="zh-Hant" data-bs-theme="light">
+  <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- 基本 SEO 資訊 -->
+  <title>AI工具 | 3 大 AI 開發工具型態：對話式介面、IDE 整合 與 CLI — ARIA&#39;S CARROTLAB</title>
+  
+  <meta
+    name="description"
+    content="目前常見的 AI 開發工具大致可以分成三種型態：對話式 AI 介面、IDE 整合工具，以及 命令列介面工具（CLI）。它們並不是「非此即彼」的單選題，而像是 擺在同一個工具箱裡的不同幫手；依照當下的開發情境挑最順手的那把，就能自然融入每個人的工作節奏與習慣。 1. 對話式 AI 介面對話式 AI 介面 就是我們最熟悉的"
+  />
+  <meta name="author" content="Aria" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- 標準網址 -->
+  <link
+    rel="canonical"
+    href="https://portfolio.aria-carrotlab.com/2026/12/03/post-082/"
+  />
+
+  <!-- Favicon & 裝置圖示 -->
+  <link
+    rel="icon"
+    type="image/png"
+    href="/images/logo.webp"
+  />
+  <link rel="apple-touch-icon" href="/images/logo.webp" />
+
+  <!-- Open Graph (FB, Line, Discord 等社群分享卡片) -->
+  <meta
+    property="og:type"
+    content="article"
+  />
+  <meta
+    property="og:title"
+    content="AI工具 | 3 大 AI 開發工具型態：對話式介面、IDE 整合 與 CLI — ARIA&#39;S CARROTLAB"
+  />
+  <meta
+    property="og:description"
+    content="目前常見的 AI 開發工具大致可以分成三種型態：對話式 AI 介面、IDE 整合工具，以及 命令列介面工具（CLI）。它們並不是「非此即彼」的單選題，而像是 擺在同一個工具箱裡的不同幫手；依照當下的開發情境挑最順手的那把，就能自然融入每個人的工作節奏與習慣。 1. 對話式 AI 介面對話式 AI 介面 就是我們最熟悉的"
+  />
+  <meta property="og:url" content="https://portfolio.aria-carrotlab.com/2026/12/03/post-082/" />
+  <meta property="og:site_name" content="ARIA&#39;S CARROTLAB" />
+  <meta
+    property="og:image"
+    content="https://portfolio.aria-carrotlab.com/images/og-image.webp"
+  />
+  <meta property="og:locale" content="zh_TW" />
+
+  <!-- Twitter Card (X 社群分享) -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta
+    name="twitter:title"
+    content="AI工具 | 3 大 AI 開發工具型態：對話式介面、IDE 整合 與 CLI — ARIA&#39;S CARROTLAB"
+  />
+  <meta
+    name="twitter:description"
+    content="目前常見的 AI 開發工具大致可以分成三種型態：對話式 AI 介面、IDE 整合工具，以及 命令列介面工具（CLI）。它們並不是「非此即彼」的單選題，而像是 擺在同一個工具箱裡的不同幫手；依照當下的開發情境挑最順手的那把，就能自然融入每個人的工作節奏與習慣。 1. 對話式 AI 介面對話式 AI 介面 就是我們最熟悉的"
+  />
+  <meta
+    name="twitter:image"
+    content="https://portfolio.aria-carrotlab.com/images/og-image.webp"
+  />
+
+  <!-- GEO / AI 搜尋最佳化：Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Aria",
+      "jobTitle": "Product Designer",
+      "url": "https://portfolio.aria-carrotlab.com",
+      "knowsAbout": ["Product Design", "JavaScript", "UI/UX Design"],
+      "description": "記錄在程式、UI/UX、產品設計與 AI 領域的學習筆記，整理所學並持續累積自己的知識。"
+    }
+  </script>
+
+  
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BlogPosting","headline":"AI工具 | 3 大 AI 開發工具型態：對話式介面、IDE 整合 與 CLI","description":"目前常見的 AI 開發工具大致可以分成三種型態：對話式 AI 介面、IDE 整合工具，以及 命令列介面工具（CLI）。它們並不是「非此即彼」的單選題，而像是 擺在同一個工具箱裡的不同幫手；依照當下的開發情境挑最順手的那把，就能自然融入每個人的工作節奏與習慣。 1. 對話式 AI 介面對話式 AI 介面 就是我們最熟悉的","datePublished":"2026-12-03T18:05:06+08:00","dateModified":"2026-12-03T17:31:41+08:00","author":{"@type":"Person","name":"Aria"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://portfolio.aria-carrotlab.com/2026/12/03/post-082/"},"image":"https://portfolio.aria-carrotlab.com/images/og-image.webp"}
+  </script>
+  
+
+  <!-- 外部資源載入 (CSS / Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/style.css" />
+
+  <!-- Google tag (gtag.js) -->
+  <script
+    async
+    src="https://www.googletagmanager.com/gtag/js?id=G-SZD9X7XMWG"
+  ></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag("js", new Date());
+    gtag("config", "G-SZD9X7XMWG");
+  </script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+  <body class="d-flex flex-column min-vh-100">
+    <header class="site-header sticky-top">
+  <nav class="navbar navbar-expand-lg py-3">
+    <div class="container">
+      <!-- icon -->
+      <a class="navbar-brand brand-mark" href="/">
+        <img src="/images/logo.webp" alt="logo" />
+        <span>Aria's CarrotLab</span>
+      </a>
+      <!-- 小燈牌 -->
+      <div class="lab-status mb-0 d-none d-lg-block">
+        <span class="lab-status__light"></span>
+        <span class="lab-status__text">LAB STATUS:</span>
+        <span class="lab-status__value">OPEN</span>
+      </div>
+
+      <!-- 導覽列 -->
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#siteNav"
+        aria-controls="siteNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="siteNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="home"
+              href="/"
+              data-i18n="nav.home"
+              >首頁</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="notes"
+              href="/blog/"
+              data-i18n="nav.notes"
+              >學習筆記</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="projects"
+              href="/projects/"
+              data-i18n="nav.projects"
+              >作品</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="playground"
+              href="/playground/"
+              data-i18n="nav.playground"
+              >小小嘗試</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="about"
+              href="/about/"
+              data-i18n="nav.about"
+              >關於</a
+            >
+          </li>
+          <li
+            class="nav-item language-switch-item d-flex gap-2 ms-lg-2 mt-3 mt-lg-0 me-lg-5"
+          >
+            <!-- 桌面版語系選單 -->
+            <div class="dropdown d-none d-lg-block">
+              <button
+                class="icon-button"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                aria-label="Choose language"
+                data-i18n-aria-label="language.choose"
+              >
+                <i class="bi bi-translate" aria-hidden="true"></i>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                  <button class="dropdown-item" type="button" data-lang="zh-TW">
+                    繁體中文
+                  </button>
+                </li>
+                <li>
+                  <button class="dropdown-item" type="button" data-lang="en">
+                    English
+                  </button>
+                </li>
+                <li>
+                  <button class="dropdown-item" type="button" data-lang="ja">
+                    日本語
+                  </button>
+                </li>
+              </ul>
+            </div>
+            <!-- 手機版語系選擇器 -->
+            <div class="mobile-choice d-lg-none" id="mobileLanguageChoice">
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-language-step="-1"
+                aria-label="上一個語言"
+                data-i18n-aria-label="language.previous"
+              >
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                class="mobile-choice__current"
+                id="mobileLanguageCurrent"
+                aria-live="polite"
+              >
+                繁體中文
+              </button>
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-language-step="+1"
+                aria-label="下一個語言"
+                data-i18n-aria-label="language.next"
+              >
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </li>
+
+          <li class="nav-item theme-switch-item">
+            <!-- 桌面版：貓掌燈 -->
+            <div class="lamp-switch d-none d-lg-flex">
+              <button
+                class="lamp-switch__button"
+                id="themeToggle"
+                type="button"
+                aria-label="Toggle color theme"
+                aria-pressed="false"
+                data-i18n-aria-label="theme.toggle"
+                title="拉下燈繩切換主題"
+                data-i18n-title="theme.lamp.tooltip"
+              >
+                <svg
+  class="lamp-switch__svg"
+  viewBox="0 0 80 140"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  focusable="false"
+>
+  <circle class="lamp-glow" cx="40" cy="34" r="43" />
+  <line class="lamp-switch__cord-top" x1="40" y1="0" x2="40" y2="12" />
+  <path
+    class="lamp-switch__shade"
+    d="M22 12 L58 12 L68 35 Q69 40 63 40 L17 40 Q11 40 12 35 Z"
+  />
+  <ellipse class="lamp-switch__rim" cx="40" cy="40" rx="23" ry="5" />
+  <g class="chain-container" id="pullChainGroup">
+    <line class="lamp-switch__chain" x1="40" y1="42" x2="40" y2="85" />
+    <circle class="lamp-switch__connector" cx="40" cy="87" r="3" />
+    <g class="cat-paw">
+      <path
+        class="cat-paw__arm"
+        d="
+          M27 136
+          L27 116
+          C27 105 31 98 36 95
+          C38 94 42 94 44 95
+          C49 98 53 105 53 116
+          L53 136
+          Z
+        "
+      />
+
+      <!-- 肉球 -->
+      <ellipse class="cat-paw__pad" cx="40" cy="112" rx="8" ry="6" />
+      <!-- 貓掌指頭 -->
+      <ellipse class="cat-paw__toe" cx="30" cy="104" rx="3.5" ry="4.5" />
+      <ellipse class="cat-paw__toe" cx="36.5" cy="101" rx="3.5" ry="4.5" />
+      <ellipse class="cat-paw__toe" cx="43.5" cy="101" rx="3.5" ry="4.5" />
+      <ellipse class="cat-paw__toe" cx="50" cy="104" rx="3.5" ry="4.5" />
+    </g>
+  </g>
+</svg>
+
+                <span class="visually-hidden" data-i18n="theme.toggle">
+                  切換深色與淺色模式
+                </span>
+              </button>
+            </div>
+            <!-- 手機版：主題選擇器 -->
+            <div class="mobile-choice d-lg-none" id="mobileThemeChoice">
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-theme-step="-1"
+                aria-label="Previous theme"
+                data-i18n-aria-label="theme.previous"
+              >
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                class="mobile-choice__current"
+                id="mobileThemeCurrent"
+                aria-live="polite"
+              >
+                淺色模式
+              </button>
+
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-theme-step="1"
+                aria-label="Next theme"
+                data-i18n-aria-label="theme.next"
+              >
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+
+    <main class="flex-grow-1"><article class="container article-container py-5">
+    <a href="/blog/" class="back-link">
+        <i class="bi bi-arrow-left"></i> <span data-i18n="post.back">ALL NOTES</span>
+    </a>
+    <header class="article-header">
+        <p class="eyebrow">LAB NOTES / 2026.12.03</p>
+        <h1>AI工具 | 3 大 AI 開發工具型態：對話式介面、IDE 整合 與 CLI</h1>
+        
+        <div class="article-tags">
+            
+                <a href="/tags/AI/">AI</a>
+            
+                <a href="/tags/AI-%E5%B7%A5%E5%85%B7/">AI 工具</a>
+            
+        </div>
+    </header>
+
+    <div class="article-content"><p>目前常見的 AI 開發工具大致可以分成三種型態：<strong>對話式 AI 介面</strong>、<strong>IDE 整合工具</strong>，以及 <strong>命令列介面工具（CLI）</strong>。它們並不是「非此即彼」的單選題，而像是 <strong>擺在同一個工具箱裡的不同幫手</strong>；依照當下的開發情境挑最順手的那把，就能自然融入每個人的工作節奏與習慣。</p>
+<h2 id="1-對話式-AI-介面"><a href="#1-對話式-AI-介面" class="headerlink" title="1. 對話式 AI 介面"></a>1. 對話式 AI 介面</h2><p><strong>對話式 AI 介面</strong> 就是我們最熟悉的網頁或 App 聊天視窗。</p>
+<p>可以把它想像成「坐在我們旁邊、隨時可以陪我們聊架構、想點子、解觀念的顧問」。它最大的優勢是 <strong>零環境設定、開了就能聊</strong>，特別適合剛開始 <strong>發想功能</strong>、<strong>釐清邏輯</strong>、<strong>理解觀念</strong>，或是 <strong>把一段卡住的邏輯貼出來請它幫忙抓盲點</strong>。</p>
+<h3 id="常見情境"><a href="#常見情境" class="headerlink" title="常見情境"></a>常見情境</h3><ul>
+<li><p><strong>想點子與規劃</strong>：剛開始做一個小專案或原型，想先理出資料結構、功能流程或頁面排版方向。</p>
+</li>
+<li><p><strong>搞懂觀念與除錯思路</strong>：看不懂某段報錯訊息、想比較兩種寫法的優缺點，或需要有人用白話解釋某個技術名詞。</p>
+</li>
+<li><p><strong>寫文案、說明或整理筆記</strong>：把零散的開發紀錄整理成好讀的說明文件或學習筆記。</p>
+</li>
+</ul>
+<h3 id="缺點與小提醒"><a href="#缺點與小提醒" class="headerlink" title="缺點與小提醒"></a>缺點與小提醒</h3><ul>
+<li><p><strong>缺乏專案全貌與檔案脈絡</strong>：看不到整個資料夾裡有哪些檔案，除非手動貼上程式碼或上傳檔案，否則容易猜測上下文。</p>
+</li>
+<li><p><strong>來回複製貼上比較花時間</strong>：如果一個功能要跨好幾個檔案修改，在網頁與編輯器之間切來切去，手會很忙。</p>
+</li>
+</ul>
+<h2 id="2-IDE-整合工具"><a href="#2-IDE-整合工具" class="headerlink" title="2. IDE 整合工具"></a>2. IDE 整合工具</h2><p><strong>IDE 整合工具</strong> 就是 <strong>直接裝進編輯器／整合開發環境裡的擴充套件或側邊視窗</strong>（例如 VS Code 側邊欄的 AI 助手、GitHub Copilot，或是原生整合 AI 的編輯器如 Cursor 等）。</p>
+<p>可以把它想像成 <strong>「直接坐在我們座位旁邊的助教」</strong> – 它看得到目前打開的檔案、游標停在哪一行，甚至能理解整個專案的結構。</p>
+<h3 id="常見情境-1"><a href="#常見情境-1" class="headerlink" title="常見情境"></a>常見情境</h3><ul>
+<li><p><strong>寫程式當下的即時補全與微調</strong>：正在寫函式、排版或處理資料轉換時，直接在編輯器裡給建議、改寫某一段選取的程式碼。</p>
+</li>
+<li><p><strong>針對特定檔案發問或重構</strong>：選取某段邏輯問「這段為什麼會這樣跑？」或「幫我把這段拆成比較好讀的小函式」。</p>
+</li>
+<li><p><strong>邊看畫面邊對照修改</strong>：視覺化調整樣式、元件或互動邏輯時，眼睛看著檔案、手邊就能直接套用修改。</p>
+</li>
+</ul>
+<h3 id="缺點與小提醒-1"><a href="#缺點與小提醒-1" class="headerlink" title="缺點與小提醒"></a>缺點與小提醒</h3><ul>
+<li><p><strong>容易過度依賴自動補全</strong>：有時候 AI 順手補了一整段看似合理的程式碼，但細節或邊界條件不一定符合我們的需求，還是得自己看懂再接受。</p>
+</li>
+<li><p><strong>外掛設定與權限要留意</strong>：裝太多 AI 擴充套件可能讓編輯器變慢，或出現建議互相打架的情況。</p>
+</li>
+</ul>
+<h2 id="3-命令列介面工具（CLI）"><a href="#3-命令列介面工具（CLI）" class="headerlink" title="3. 命令列介面工具（CLI）"></a>3. 命令列介面工具（CLI）</h2><p><strong>命令列介面工具（CLI，Command-Line Interface）</strong> 是直接在終端機（Terminal）裡運作的 AI 工具（例如 Anthropic 的 Claude Code、Gemini CLI &#x2F; Antigravity CLI、OpenAI的Codex CLI、GitHub Copilot CLI 等）。</p>
+<p>可以把它想像成 <strong>「直接走進專案資料夾、聽指令去查檔案、改程式、跑指令的自動化小幫手」</strong>。它不只會「給建議」，很多 CLI 工具還能直接讀取專案檔案、跨檔案修改、執行測試或 git 指令，幫忙把一整串工作流串起來。</p>
+<h3 id="常見情境-2"><a href="#常見情境-2" class="headerlink" title="常見情境"></a>常見情境</h3><ul>
+<li><p><strong>跨多個檔案的批次修改或重構</strong>：例如「幫我把這幾個元件的命名統一」或「找出這個功能散落在哪些檔案裡並一起調整」。</p>
+</li>
+<li><p><strong>搭配終端機工作流</strong>：一邊看建置／測試輸出、一邊請 AI 幫忙看哪裡出錯並修改，省去手動切換視窗的步驟。</p>
+</li>
+<li><p><strong>快速探索陌生專案</strong>：進到一個檔案很多的資料夾，直接問它專案架構長怎樣、某個功能從哪裡開始跑。</p>
+</li>
+</ul>
+<h3 id="缺點與小提醒-2"><a href="#缺點與小提醒-2" class="headerlink" title="缺點與小提醒"></a>缺點與小提醒</h3><ul>
+<li><p><strong>對終端機操作要有基本警覺</strong>：因為它能接觸檔案與指令，讓它自動改檔或跑指令時，最好搭配版控（如 Git）與清楚的指令描述，才不會改到不想動的東西。</p>
+</li>
+<li><p><strong>需要一點文字表達能力</strong>：指令下得越清楚（改哪裡、保留什麼、不要動什麼），結果通常越精準。</p>
+</li>
+</ul>
+<h2 id="比較表"><a href="#比較表" class="headerlink" title="比較表"></a>比較表</h2><table>
+<thead>
+<tr>
+<th>比較項目</th>
+<th>對話式 AI 介面</th>
+<th>IDE 整合工具</th>
+<th>命令列介面工具（CLI）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>所在位置</td>
+<td>瀏覽器／獨立聊天 App</td>
+<td>編輯器內（如 VS Code 側邊欄）</td>
+<td>終端機（Terminal）</td>
+</tr>
+<tr>
+<td>對專案的掌握度</td>
+<td>低</td>
+<td>中～高（看得到目前檔案與專案）</td>
+<td>高（可直接檢索檔案、跑指令）</td>
+</tr>
+<tr>
+<td>最擅長的事</td>
+<td>發想、問觀念、聊架構、寫說明</td>
+<td>寫程式碼當下補全、局部修改、對照編輯</td>
+<td>跨檔案任務、專案探索、終端機自動化</td>
+</tr>
+<tr>
+<td>主要痛點</td>
+<td>要一直複製貼上、缺上下文</td>
+<td>容易盲目接受建議、外掛易重疊</td>
+<td>指令不夠明確時容易改太多，需善用版本控制</td>
+</tr>
+</tbody></table>
+<h2 id="結語"><a href="#結語" class="headerlink" title="結語"></a>結語</h2><p>可以先用這樣的方式開始： <strong>一開始想點子、搞懂觀念用「對話式介面」；進到編輯器逐行寫程式碼、微調細節用「IDE 整合工具」；遇到跨檔案整理或想在終端機一次處理一串任務時，再請「CLI 工具」出馬。</strong> 然後再慢慢修改成屬於自己的工作流。</p>
+</div>
+
+    
+
+    
+
+    <div class="article-end">
+        <a href="/blog/" class="text-link"><span data-i18n="latest.all">所有筆記</span>
+        <i class="bi-carrot-arrow"></i>
+        </a>
+    </div>
+</article>
+</main>
+
+    <footer class="site-footer mt-5">
+  <div
+    class="container py-4 d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3"
+  >
+    <!-- 品牌與標語 -->
+    <div>
+      <a class="brand-mark text-decoration-none" href="/">
+        <img src="/images/logo.webp" alt="logo" />
+        <span>Aria's CarrotLab</span>
+      </a>
+      <p class="small muted mb-0 mt-2" data-i18n="footer.note">
+        保持好奇，持續探索。
+      </p>
+    </div>
+
+    <!-- 聯絡方式、隱私權政策與版權 -->
+    <div class="footer-info">
+      <div class="footer-links">
+        <a href="mailto:aria.carrotlab@gmail.com" class="footer-contact me-2">
+          <i class="bi bi-envelope me-1"></i>
+          <span data-i18n="footer.contact" class="small">聯絡我</span>
+        </a>
+
+        <a
+          class="footer-policy-link small text-decoration-none"
+          href="/privacy-policy/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span data-i18n="footer.privacy" class="small">隱私權政策</span>
+        </a>
+      </div>
+      <span class="footer-copyright small muted">
+        Copyright © 2026 Aria's CarrotLab
+      </span>
+    </div>
+  </div>
+</footer>
+<!--axios JS-->
+<script src="https://cdn.jsdelivr.net/npm/axios@1.20.0/dist/axios.min.js"></script>
+
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- 語系字典：先載入 -->
+    <script src="/js/i18n/zh-TW.js"></script>
+    <script src="/js/i18n/en.js"></script>
+    <script src="/js/i18n/ja.js"></script>
+
+    <!-- 語系切換管理 -->
+    <script src="/js/i18n.js"></script>
+
+    <!-- 網站其他互動 -->
+    <script src="/js/main.js"></script>
+
+    <!-- playground -->
+    <script src="/js/playground.js" defer></script>
+  </body>
+</html>
