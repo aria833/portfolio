@@ -19,6 +19,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const modalDescription = modal.querySelector("[data-playground-description]");
 
+  const modalNote = modal.querySelector("[data-playground-note]");
+
   const stage = modal.querySelector("[data-playground-stage]");
 
   const placeholder = modal.querySelector("[data-playground-placeholder]");
@@ -74,6 +76,17 @@ document.addEventListener("DOMContentLoaded", () => {
     modalTechnology.textContent = currentExperiment.technology;
 
     modalDescription.textContent = translate(currentExperiment.descriptionKey);
+
+    // Update Note
+    if (currentExperiment.noteKey) {
+      modalNote.textContent = translate(currentExperiment.noteKey);
+
+      modalNote.hidden = false;
+    } else {
+      modalNote.textContent = "";
+
+      modalNote.hidden = true;
+    }
   }
 
   // =====================================
@@ -140,6 +153,7 @@ document.addEventListener("DOMContentLoaded", () => {
         experimentTitleKey,
         experimentDescriptionKey,
         experimentTechnology,
+        experimentNoteKey,
         experimentPath,
       } = button.dataset;
 
@@ -150,6 +164,8 @@ document.addEventListener("DOMContentLoaded", () => {
         descriptionKey: experimentDescriptionKey,
 
         technology: experimentTechnology,
+
+        noteKey: experimentNoteKey,
       };
 
       // Update Tinkering ID
@@ -203,6 +219,11 @@ document.addEventListener("DOMContentLoaded", () => {
     currentExperiment = null;
 
     codeElement.textContent = "";
+
+    // Reset Note
+    modalNote.textContent = "";
+
+    modalNote.hidden = true;
   }
 
   closeButton?.addEventListener("click", () => {

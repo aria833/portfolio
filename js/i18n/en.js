@@ -800,21 +800,29 @@ window.CarrotLabDictionaries["en"] = {
   "playground.experiment001.label": "Interactive Art",
   "playground.experiment001.description":
     "Move your cursor across the dark canvas to leave a trail of spinning little block faces! Each one has its own personality, randomly changing colors, eye directions, and mouth sizes every time.",
+  "playground.experiment001.note":
+    "Extended exercises and works from Che-Yu Wu's New Media Art course.",
 
   "playground.experiment002.title": "Mouse Brush - Swirling Arc Trails",
   "playground.experiment002.label": "Interactive Art",
   "playground.experiment002.description":
     "Rainbow-gradient C-shaped lines spin and scale along with your mouse. Wave your cursor across the dark canvas to weave layered, neon-like light trails.",
+  "playground.experiment002.note":
+    "Extended exercises and works from Che-Yu Wu's New Media Art course.",
 
   "playground.experiment003.title": "Mouse Brush - Drifting Block Trails",
   "playground.experiment003.label": "Interactive Art",
   "playground.experiment003.description":
     "Slide your mouse to draw a trail of spinning, color-shifting rounded blocks—or try clicking and holding the mouse button to fill them in with solid color.",
+  "playground.experiment003.note":
+    "Extended exercises and works from Che-Yu Wu's New Media Art course.",
 
   "playground.experiment004.title": "Stained Glass - Light & Geometric Mosaic",
   "playground.experiment004.label": "Interactive Art",
   "playground.experiment004.description":
     "Simulates sunlight shining through colorful stained glass. Click the mouse to randomly shift the overall light hue and brightness, or press the R key to regenerate the geometric mosaic layout.",
+  "playground.experiment004.note":
+    "Extended exercises and works from Che-Yu Wu's New Media Art course.",
 
   "playground.restart": "RESTART",
   "playground.fullscreen": "FULLSCREEN",

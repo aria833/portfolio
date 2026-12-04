@@ -583,6 +583,27 @@ MODAL INFORMATION
   color: var(--playground-text);
 }
 
+/* Note */
+
+.playground-modal__note {
+  margin-top: 1.25rem;
+  padding: 12px 16px;
+
+  border-left: 3px solid #e87835;
+  border-radius: 0 8px 8px 0;
+
+  background: rgba(232, 120, 53, 0.06);
+
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: var(--playground-muted);
+
+  overflow-wrap: anywhere;
+}
+html[data-bs-theme="dark"] .playground-modal__note {
+  background: rgba(232, 120, 53, 0.1);
+}
+
 /* Footer */
 
 .playground-modal__footer {

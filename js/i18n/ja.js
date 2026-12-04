@@ -704,21 +704,29 @@ window.CarrotLabDictionaries["ja"] = {
   "playground.experiment001.label": "インタラクティブアート",
   "playground.experiment001.description":
     "黒いキャンバス上でマウスを動かすと、ランダムに回転する小さな四角い顔が次々と現れます！色や視線の向き、口の大きさまで毎回ランダムに変わる表情豊かなブラシです。",
+  "playground.experiment001.note":
+    "陳哲宇先生の『新媒体芸術講座』による応用練習および作品。",
 
   "playground.experiment002.title": "マウスブラシ - 旋回する光の弧",
   "playground.experiment002.label": "インタラクティブアート",
   "playground.experiment002.description":
     "虹色のグラデーションを帯びたC字型のラインが、マウスの動きに合わせて回転・拡大縮小します。黒いキャンバスをなぞるだけで、ネオンの光が重なり合うような残像が描けます。",
+  "playground.experiment002.note":
+    "陳哲宇先生の『新媒体芸術講座』による応用練習および作品。",
 
   "playground.experiment003.title": "マウスブラシ - ゆらめく四角の光跡",
   "playground.experiment003.label": "インタラクティブアート",
   "playground.experiment003.description":
     "マウスを滑らせると、色が変わりながら回転する角丸四角形の光の軌跡が描けます。マウスボタンを押したままにすると、四角の中を色で塗りつぶすこともできますよ。",
+  "playground.experiment003.note":
+    "陳哲宇先生の『新媒体芸術講座』による応用練習および作品。",
 
   "playground.experiment004.title": "ステンドグラス - 光と幾何学モザイク",
   "playground.experiment004.label": "インタラクティブアート",
   "playground.experiment004.description":
     "色鮮やかなステンドグラスを透過する光と影を表現しました。マウスをクリックすると全体の色調や明るさがランダムに変化し、Rキーを押すと幾何学模様の分割を再生成できます。",
+  "playground.experiment004.note":
+    "陳哲宇先生の『新媒体芸術講座』による応用練習および作品。",
 
   "playground.restart": "再起動",
   "playground.fullscreen": "全画面表示",
