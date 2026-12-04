@@ -715,6 +715,11 @@ window.CarrotLabDictionaries["ja"] = {
   "playground.experiment003.description":
     "マウスを滑らせると、色が変わりながら回転する角丸四角形の光の軌跡が描けます。マウスボタンを押したままにすると、四角の中を色で塗りつぶすこともできますよ。",
 
+  "playground.experiment004.title": "ステンドグラス - 光と幾何学モザイク",
+  "playground.experiment004.label": "インタラクティブアート",
+  "playground.experiment004.description":
+    "色鮮やかなステンドグラスを透過する光と影を表現しました。マウスをクリックすると全体の色調や明るさがランダムに変化し、Rキーを押すと幾何学模様の分割を再生成できます。",
+
   "playground.restart": "再起動",
   "playground.fullscreen": "全画面表示",
   "playground.viewCode": "コードを見る",

@@ -10,6 +10,7 @@ function setup() {
 function draw() {
   // 將畫筆移動到滑鼠的位置上
   translate(mouseX, mouseY);
+
   scale(0.5);
   rotate(random(0, 2 * PI));
 

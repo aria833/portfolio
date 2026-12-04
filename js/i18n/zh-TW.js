@@ -596,6 +596,11 @@ window.CarrotLabDictionaries["zh-TW"] = {
   "playground.experiment003.description":
     "滑動滑鼠就能畫出一條會自己變色、旋轉的圓角方塊光軌，也可以試著按按滑鼠把方塊填滿色彩。",
 
+  "playground.experiment004.title": "彩繪玻璃-光影幾何拼貼",
+  "playground.experiment004.label": "互動藝術",
+  "playground.experiment004.description":
+    "模擬陽光穿透彩色鑲嵌玻璃的通透光影，點擊滑鼠就能隨機切換整面玻璃的光線色調與明暗強度，也可以按 R 鍵重新排列幾何切割。",
+
   "playground.restart": "重新開始",
   "playground.fullscreen": "全螢幕",
   "playground.viewCode": "查看程式碼",

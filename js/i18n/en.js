@@ -810,6 +810,12 @@ window.CarrotLabDictionaries["en"] = {
   "playground.experiment003.label": "Interactive Art",
   "playground.experiment003.description":
     "Slide your mouse to draw a trail of spinning, color-shifting rounded blocks—or try clicking and holding the mouse button to fill them in with solid color.",
+
+  "playground.experiment004.title": "Stained Glass - Light & Geometric Mosaic",
+  "playground.experiment004.label": "Interactive Art",
+  "playground.experiment004.description":
+    "Simulates sunlight shining through colorful stained glass. Click the mouse to randomly shift the overall light hue and brightness, or press the R key to regenerate the geometric mosaic layout.",
+
   "playground.restart": "RESTART",
   "playground.fullscreen": "FULLSCREEN",
   "playground.viewCode": "VIEW CODE",
