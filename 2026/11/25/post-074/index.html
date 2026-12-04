@@ -370,9 +370,9 @@
             
                 <a href="/tags/JS%E8%AA%9E%E6%B3%95%E7%AD%86%E8%A8%98/">JS語法筆記</a>
             
-                <a href="/tags/for-in/">for...in</a>
-            
                 <a href="/tags/join/">join()</a>
+            
+                <a href="/tags/for-in/">for...in</a>
             
         </div>
     </header>
@@ -438,6 +438,82 @@
 
         <!-- 相關文章卡片 -->
         <div class="related-posts-track row g-4 mt-2">
+            
+            <div class="related-posts-slide col-12 col-md-6 ">
+                <article class="post-card h-100">
+                <a
+                    class="post-card-main-link"
+                    href="/2026/12/05/post-084/"
+                    aria-label="閱讀文章：JS語法筆記 | 小數點要到第幾位，使用toFixed()來指定"
+                ></a>
+                <div class="post-card-inner">
+                    <!-- 文章編號與日期 -->
+                    <div class="post-card-top">
+                    <span class="post-index">
+                        084
+                    </span>
+                    <time
+                        class="post-date"
+                        datetime="2026-12-05T05:04:20.000Z"
+                    >
+                        2026.12.05
+                    </time>
+                    </div>
+                    <!-- 文章標題、摘要與標籤 -->
+                    <div class="post-card-body">
+                    <h3 class="post-card-title">
+                        <a
+                        class="post-card-title-link"
+                        href="/2026/12/05/post-084/"
+                        >
+                        JS語法筆記 | 小數點要到第幾位，使用toFixed()來指定
+                        </a>
+                    </h3>
+                    <p class="post-card-excerpt">
+                        
+                        有時候在算匯率、商品打折、計算百分比時，很容易會出現小數點，如果全部都顯示出來，版面會看起來特別混亂，這時候我們可以使用 toFixed() 來指定要到小數第幾位。 toFixed() 在做什麼？依照指定的位數保留小數點後的位數，不足的補 0，超過的則做四捨五入處理。 基礎範例 12345const…
+                    </p>
+                    <!-- 文章標籤 -->
+                    
+                        <div class="post-card-tags">
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/JavaScript/"
+                            >
+                            JavaScript
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/JS%E8%AA%9E%E6%B3%95%E7%AD%86%E8%A8%98/"
+                            >
+                            JS語法筆記
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/toFixed/"
+                            >
+                            toFixed()
+                            </a>
+                        
+                        </div>
+                    
+                    </div>
+                    <!-- 閱讀文章 -->
+                    <div class="post-card-bottom">
+                    <a
+                        class="post-card-read-link"
+                        href="/2026/12/05/post-084/"
+                    >
+                        <span data-i18n="post.readNote">READ</span>
+                        <i class="bi-carrot-arrow"></i>
+                    </a>
+                    </div>
+                </div>
+                </article>
+            </div>
             
             <div class="related-posts-slide col-12 col-md-6 ">
                 <article class="post-card h-100">
@@ -645,6 +721,13 @@
                         
                             <a
                             class="post-card-tag"
+                            href="/tags/for-in/"
+                            >
+                            for...in
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
                             href="/tags/%E8%BF%B4%E5%9C%88%EF%BC%88Loop%EF%BC%89/"
                             >
                             迴圈（Loop）
@@ -678,13 +761,6 @@
                             for...of
                             </a>
                         
-                            <a
-                            class="post-card-tag"
-                            href="/tags/for-in/"
-                            >
-                            for...in
-                            </a>
-                        
                         </div>
                     
                     </div>
@@ -693,89 +769,6 @@
                     <a
                         class="post-card-read-link"
                         href="/2026/11/30/post-079/"
-                    >
-                        <span data-i18n="post.readNote">READ</span>
-                        <i class="bi-carrot-arrow"></i>
-                    </a>
-                    </div>
-                </div>
-                </article>
-            </div>
-            
-            <div class="related-posts-slide col-12 col-md-6 ">
-                <article class="post-card h-100">
-                <a
-                    class="post-card-main-link"
-                    href="/2026/11/29/post-078/"
-                    aria-label="閱讀文章：JS語法筆記 | 如何讓最新的資料顯示在第一筆"
-                ></a>
-                <div class="post-card-inner">
-                    <!-- 文章編號與日期 -->
-                    <div class="post-card-top">
-                    <span class="post-index">
-                        078
-                    </span>
-                    <time
-                        class="post-date"
-                        datetime="2026-11-29T10:58:23.000Z"
-                    >
-                        2026.11.29
-                    </time>
-                    </div>
-                    <!-- 文章標題、摘要與標籤 -->
-                    <div class="post-card-body">
-                    <h3 class="post-card-title">
-                        <a
-                        class="post-card-title-link"
-                        href="/2026/11/29/post-078/"
-                        >
-                        JS語法筆記 | 如何讓最新的資料顯示在第一筆
-                        </a>
-                    </h3>
-                    <p class="post-card-excerpt">
-                        
-                        在整理清單或是顯示資料時，常常會需要把陣列的順序倒過來，例如把最新的紀錄放在最上方，這時候我們可以使用 JavaScript 的方法：reverse() 與 toReversed()。它們的作用都是 「把元素順序反轉」，但最大的差別在於 「會不會把原本的陣列直接改掉」。 reverse()：原地反轉…
-                    </p>
-                    <!-- 文章標籤 -->
-                    
-                        <div class="post-card-tags">
-                        
-                            <a
-                            class="post-card-tag"
-                            href="/tags/JavaScript/"
-                            >
-                            JavaScript
-                            </a>
-                        
-                            <a
-                            class="post-card-tag"
-                            href="/tags/JS%E8%AA%9E%E6%B3%95%E7%AD%86%E8%A8%98/"
-                            >
-                            JS語法筆記
-                            </a>
-                        
-                            <a
-                            class="post-card-tag"
-                            href="/tags/reverse/"
-                            >
-                            reverse()
-                            </a>
-                        
-                            <a
-                            class="post-card-tag"
-                            href="/tags/toReversed/"
-                            >
-                            toReversed()
-                            </a>
-                        
-                        </div>
-                    
-                    </div>
-                    <!-- 閱讀文章 -->
-                    <div class="post-card-bottom">
-                    <a
-                        class="post-card-read-link"
-                        href="/2026/11/29/post-078/"
                     >
                         <span data-i18n="post.readNote">READ</span>
                         <i class="bi-carrot-arrow"></i>
