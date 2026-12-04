@@ -5,12 +5,12 @@ PLAYGROUND
 /* Theme Variables */
 
 .playground-section {
-  --playground-bg: #ffffff;
-  --playground-text: #333333;
-  --playground-muted: #888888;
+  --playground-bg: var(--surface);
+  --playground-text: var(--ink);
+  --playground-muted: var(--muted);
 
   /* Card Border */
-  --playground-border: #dcded8;
+  --playground-border: var(--line);
   --playground-shadow: 0 2px 12px rgba(0, 0, 0, 0.035);
 
   --playground-visual-bg: #f5f5f2;
@@ -24,12 +24,12 @@ PLAYGROUND
 /* Dark Mode */
 
 html[data-bs-theme="dark"] .playground-section {
-  --playground-bg: #242923;
-  --playground-text: #e5e8df;
-  --playground-muted: #a3aa9e;
+  --playground-bg: var(--surface);
+  --playground-text: var(--ink);
+  --playground-muted: var(--muted);
 
   /* Card Border */
-  --playground-border: #505b4c;
+  --playground-border: var(--line);
   --playground-shadow: 0 2px 14px rgba(0, 0, 0, 0.12);
 
   --playground-visual-bg: #303a2d;
@@ -44,6 +44,7 @@ PLAYGROUND CARD
 
 .playground-card {
   height: 100%;
+  font-family: "Noto Sans TC", sans-serif;
 
   border: 1px solid var(--playground-border);
   border-radius: 24px;
@@ -290,6 +291,7 @@ CARD INFORMATION
 }
 
 .playground-card__meta {
+  font-family: "DM Mono", monospace;
   font-size: 0.65rem;
   letter-spacing: 0.08em;
   color: var(--playground-muted);
@@ -298,12 +300,29 @@ CARD INFORMATION
 .playground-card__info h3 {
   margin: 18px 0 22px;
   font-size: 1.25rem;
-  font-weight: 600;
+  line-height: 1.5;
+  font-weight: 700;
   color: var(--playground-text);
+}
+
+.playground-card__description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+
+  width: 100%;
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--playground-muted);
+  overflow-wrap: anywhere;
 }
 
 .playground-card__bottom {
   padding-top: 15px;
+  font-family: "DM Mono", monospace;
   border-top: 1px solid var(--playground-border);
 
   font-size: 0.65rem;
@@ -340,6 +359,7 @@ PLAYGROUND MODAL
 
 .playground-modal {
   position: fixed;
+  font-family: "Noto Sans TC", sans-serif;
 
   width: min(900px, calc(100% - 32px));
   max-width: none;
@@ -368,6 +388,10 @@ PLAYGROUND MODAL
 
 html[data-bs-theme="dark"] .playground-modal {
   --playground-bg: #242923;
+  --playground-bg: var(--surface);
+  --playground-text: var(--ink);
+  --playground-muted: var(--muted);
+  --playground-border: var(--line);
 
   --playground-text: #e5e8df;
 
@@ -381,10 +405,11 @@ html[data-bs-theme="dark"] .playground-modal {
 }
 
 html[data-bs-theme="light"] .playground-modal {
-  --playground-bg: #ffffff;
-  --playground-text: #333333;
-  --playground-muted: #888888;
+  --playground-bg: var(--surface);
+  --playground-text: var(--ink);
+  --playground-muted: var(--muted);
   --playground-border: #e8e8e8;
+  --playground-border: var(--line);
   --playground-visual-bg: #f5f5f2;
   --playground-visual-text: #777777;
 }
@@ -414,10 +439,28 @@ html[data-bs-theme="light"] .playground-modal {
   margin-bottom: 24px;
 }
 
+.playground-modal__id {
+  margin: 0 0 0.5rem;
+  font:
+    0.68rem "DM Mono",
+    monospace;
+  color: var(--accent);
+}
+
 .playground-modal__header h2 {
   margin: 8px 0 0;
   font-size: 1.8rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.5;
   color: var(--playground-text);
+}
+
+.playground-modal__description {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--playground-muted);
 }
 
 .playground-modal__close {
@@ -527,6 +570,10 @@ MODAL INFORMATION
 
   font-size: 0.7rem;
   letter-spacing: 0.1em;
+  font:
+    0.8125rem "DM Mono",
+    monospace;
+  letter-spacing: 0.08em;
   color: var(--playground-muted);
 }
 
