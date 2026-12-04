@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="zh-Hant" data-bs-theme="light">
+  <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- 基本 SEO 資訊 -->
+  <title>AI詞彙 | 了解模型、提示詞、上下文與Token — ARIA&#39;S CARROTLAB</title>
+  
+  <meta
+    name="description"
+    content="剛開始用 AI 寫程式或做小工具時，一定會常常在文件、設定畫面或相關文章裡看到這些詞彙：模型(Model)、提示詞(Prompt)、上下文(Context)與Token，每一個詞都對應著 AI 實際運作時的關鍵環節。 把這些基本關鍵字搞懂，可以幫助我們更好地使用 AI。 模型（Model）模型（Model）就是 真正負"
+  />
+  <meta name="author" content="Aria" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- 標準網址 -->
+  <link
+    rel="canonical"
+    href="https://portfolio.aria-carrotlab.com/2026/12/04/post-083/"
+  />
+
+  <!-- Favicon & 裝置圖示 -->
+  <link
+    rel="icon"
+    type="image/png"
+    href="/images/logo.webp"
+  />
+  <link rel="apple-touch-icon" href="/images/logo.webp" />
+
+  <!-- Open Graph (FB, Line, Discord 等社群分享卡片) -->
+  <meta
+    property="og:type"
+    content="article"
+  />
+  <meta
+    property="og:title"
+    content="AI詞彙 | 了解模型、提示詞、上下文與Token — ARIA&#39;S CARROTLAB"
+  />
+  <meta
+    property="og:description"
+    content="剛開始用 AI 寫程式或做小工具時，一定會常常在文件、設定畫面或相關文章裡看到這些詞彙：模型(Model)、提示詞(Prompt)、上下文(Context)與Token，每一個詞都對應著 AI 實際運作時的關鍵環節。 把這些基本關鍵字搞懂，可以幫助我們更好地使用 AI。 模型（Model）模型（Model）就是 真正負"
+  />
+  <meta property="og:url" content="https://portfolio.aria-carrotlab.com/2026/12/04/post-083/" />
+  <meta property="og:site_name" content="ARIA&#39;S CARROTLAB" />
+  <meta
+    property="og:image"
+    content="https://portfolio.aria-carrotlab.com/images/og-image.webp"
+  />
+  <meta property="og:locale" content="zh_TW" />
+
+  <!-- Twitter Card (X 社群分享) -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta
+    name="twitter:title"
+    content="AI詞彙 | 了解模型、提示詞、上下文與Token — ARIA&#39;S CARROTLAB"
+  />
+  <meta
+    name="twitter:description"
+    content="剛開始用 AI 寫程式或做小工具時，一定會常常在文件、設定畫面或相關文章裡看到這些詞彙：模型(Model)、提示詞(Prompt)、上下文(Context)與Token，每一個詞都對應著 AI 實際運作時的關鍵環節。 把這些基本關鍵字搞懂，可以幫助我們更好地使用 AI。 模型（Model）模型（Model）就是 真正負"
+  />
+  <meta
+    name="twitter:image"
+    content="https://portfolio.aria-carrotlab.com/images/og-image.webp"
+  />
+
+  <!-- GEO / AI 搜尋最佳化：Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Aria",
+      "jobTitle": "Product Designer",
+      "url": "https://portfolio.aria-carrotlab.com",
+      "knowsAbout": ["Product Design", "JavaScript", "UI/UX Design"],
+      "description": "記錄在程式、UI/UX、產品設計與 AI 領域的學習筆記，整理所學並持續累積自己的知識。"
+    }
+  </script>
+
+  
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BlogPosting","headline":"AI詞彙 | 了解模型、提示詞、上下文與Token","description":"剛開始用 AI 寫程式或做小工具時，一定會常常在文件、設定畫面或相關文章裡看到這些詞彙：模型(Model)、提示詞(Prompt)、上下文(Context)與Token，每一個詞都對應著 AI 實際運作時的關鍵環節。 把這些基本關鍵字搞懂，可以幫助我們更好地使用 AI。 模型（Model）模型（Model）就是 真正負","datePublished":"2026-12-04T20:47:13+08:00","dateModified":"2026-12-04T13:45:37+08:00","author":{"@type":"Person","name":"Aria"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://portfolio.aria-carrotlab.com/2026/12/04/post-083/"},"image":"https://portfolio.aria-carrotlab.com/images/og-image.webp"}
+  </script>
+  
+
+  <!-- 外部資源載入 (CSS / Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/style.css" />
+
+  <!-- Google tag (gtag.js) -->
+  <script
+    async
+    src="https://www.googletagmanager.com/gtag/js?id=G-SZD9X7XMWG"
+  ></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag("js", new Date());
+    gtag("config", "G-SZD9X7XMWG");
+  </script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+  <body class="d-flex flex-column min-vh-100">
+    <header class="site-header sticky-top">
+  <nav class="navbar navbar-expand-lg py-3">
+    <div class="container">
+      <!-- icon -->
+      <a class="navbar-brand brand-mark" href="/">
+        <img src="/images/logo.webp" alt="logo" />
+        <span>Aria's CarrotLab</span>
+      </a>
+      <!-- 小燈牌 -->
+      <div class="lab-status mb-0 d-none d-lg-block">
+        <span class="lab-status__light"></span>
+        <span class="lab-status__text">LAB STATUS:</span>
+        <span class="lab-status__value">OPEN</span>
+      </div>
+
+      <!-- 導覽列 -->
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#siteNav"
+        aria-controls="siteNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="siteNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="home"
+              href="/"
+              data-i18n="nav.home"
+              >首頁</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="notes"
+              href="/blog/"
+              data-i18n="nav.notes"
+              >學習筆記</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="projects"
+              href="/projects/"
+              data-i18n="nav.projects"
+              >作品</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="playground"
+              href="/playground/"
+              data-i18n="nav.playground"
+              >小小嘗試</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="about"
+              href="/about/"
+              data-i18n="nav.about"
+              >關於</a
+            >
+          </li>
+          <li
+            class="nav-item language-switch-item d-flex gap-2 ms-lg-2 mt-3 mt-lg-0 me-lg-5"
+          >
+            <!-- 桌面版語系選單 -->
+            <div class="dropdown d-none d-lg-block">
+              <button
+                class="icon-button"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                aria-label="Choose language"
+                data-i18n-aria-label="language.choose"
+              >
+                <i class="bi bi-translate" aria-hidden="true"></i>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                  <button class="dropdown-item" type="button" data-lang="zh-TW">
+                    繁體中文
+                  </button>
+                </li>
+                <li>
+                  <button class="dropdown-item" type="button" data-lang="en">
+                    English
+                  </button>
+                </li>
+                <li>
+                  <button class="dropdown-item" type="button" data-lang="ja">
+                    日本語
+                  </button>
+                </li>
+              </ul>
+            </div>
+            <!-- 手機版語系選擇器 -->
+            <div class="mobile-choice d-lg-none" id="mobileLanguageChoice">
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-language-step="-1"
+                aria-label="上一個語言"
+                data-i18n-aria-label="language.previous"
+              >
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                class="mobile-choice__current"
+                id="mobileLanguageCurrent"
+                aria-live="polite"
+              >
+                繁體中文
+              </button>
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-language-step="+1"
+                aria-label="下一個語言"
+                data-i18n-aria-label="language.next"
+              >
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </li>
+
+          <li class="nav-item theme-switch-item">
+            <!-- 桌面版：貓掌燈 -->
+            <div class="lamp-switch d-none d-lg-flex">
+              <button
+                class="lamp-switch__button"
+                id="themeToggle"
+                type="button"
+                aria-label="Toggle color theme"
+                aria-pressed="false"
+                data-i18n-aria-label="theme.toggle"
+                title="拉下燈繩切換主題"
+                data-i18n-title="theme.lamp.tooltip"
+              >
+                <svg
+  class="lamp-switch__svg"
+  viewBox="0 0 80 140"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  focusable="false"
+>
+  <circle class="lamp-glow" cx="40" cy="34" r="43" />
+  <line class="lamp-switch__cord-top" x1="40" y1="0" x2="40" y2="12" />
+  <path
+    class="lamp-switch__shade"
+    d="M22 12 L58 12 L68 35 Q69 40 63 40 L17 40 Q11 40 12 35 Z"
+  />
+  <ellipse class="lamp-switch__rim" cx="40" cy="40" rx="23" ry="5" />
+  <g class="chain-container" id="pullChainGroup">
+    <line class="lamp-switch__chain" x1="40" y1="42" x2="40" y2="85" />
+    <circle class="lamp-switch__connector" cx="40" cy="87" r="3" />
+    <g class="cat-paw">
+      <path
+        class="cat-paw__arm"
+        d="
+          M27 136
+          L27 116
+          C27 105 31 98 36 95
+          C38 94 42 94 44 95
+          C49 98 53 105 53 116
+          L53 136
+          Z
+        "
+      />
+
+      <!-- 肉球 -->
+      <ellipse class="cat-paw__pad" cx="40" cy="112" rx="8" ry="6" />
+      <!-- 貓掌指頭 -->
+      <ellipse class="cat-paw__toe" cx="30" cy="104" rx="3.5" ry="4.5" />
+      <ellipse class="cat-paw__toe" cx="36.5" cy="101" rx="3.5" ry="4.5" />
+      <ellipse class="cat-paw__toe" cx="43.5" cy="101" rx="3.5" ry="4.5" />
+      <ellipse class="cat-paw__toe" cx="50" cy="104" rx="3.5" ry="4.5" />
+    </g>
+  </g>
+</svg>
+
+                <span class="visually-hidden" data-i18n="theme.toggle">
+                  切換深色與淺色模式
+                </span>
+              </button>
+            </div>
+            <!-- 手機版：主題選擇器 -->
+            <div class="mobile-choice d-lg-none" id="mobileThemeChoice">
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-theme-step="-1"
+                aria-label="Previous theme"
+                data-i18n-aria-label="theme.previous"
+              >
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                class="mobile-choice__current"
+                id="mobileThemeCurrent"
+                aria-live="polite"
+              >
+                淺色模式
+              </button>
+
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-theme-step="1"
+                aria-label="Next theme"
+                data-i18n-aria-label="theme.next"
+              >
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+
+    <main class="flex-grow-1"><article class="container article-container py-5">
+    <a href="/blog/" class="back-link">
+        <i class="bi bi-arrow-left"></i> <span data-i18n="post.back">ALL NOTES</span>
+    </a>
+    <header class="article-header">
+        <p class="eyebrow">LAB NOTES / 2026.12.04</p>
+        <h1>AI詞彙 | 了解模型、提示詞、上下文與Token</h1>
+        
+        <div class="article-tags">
+            
+                <a href="/tags/AI/">AI</a>
+            
+        </div>
+    </header>
+
+    <div class="article-content"><p>剛開始用 AI 寫程式或做小工具時，一定會常常在文件、設定畫面或相關文章裡看到這些詞彙：模型(Model)、提示詞(Prompt)、上下文(Context)與Token，每一個詞都對應著 AI 實際運作時的關鍵環節。</p>
+<p>把這些基本關鍵字搞懂，可以幫助我們更好地使用 AI。</p>
+<h2 id="模型（Model）"><a href="#模型（Model）" class="headerlink" title="模型（Model）"></a>模型（Model）</h2><p>模型（Model）就是 <strong>真正負責運算、理解與生成內容的 AI 核心</strong>。<strong>不同的模型擅長的事情也不一樣，而且價格與計費方式也不同</strong>（常見的有透過 API Key 按量付費，或是訂閱制方案）。</p>
+<h3 id="常見的模型分類與功能差異"><a href="#常見的模型分類與功能差異" class="headerlink" title="常見的模型分類與功能差異"></a>常見的模型分類與功能差異</h3><ul>
+<li><p><strong>Frontier models（前沿模型）</strong>：各大主流廠商目前最強大、綜合能力最全面的旗艦模型，適合複雜推理、寫程式、多步驟任務（例如 <code>GPT 系列</code>、<code>Gemini</code>、<code>Claude</code>）。</p>
+</li>
+<li><p><strong>Large Language Models（LLM，大型語言模型）</strong>：專門處理與生成自然語言與程式碼的模型家族，負責理解你的文字指令並產出回應。</p>
+</li>
+<li><p><strong>Specialized models（專用模型）</strong>：針對特定媒體或任務最佳化的模型，例如：</p>
+<ul>
+<li><p><strong>圖像生成</strong>：<code>DALL-E</code>、<code>Nano Banana</code> 等。</p>
+</li>
+<li><p><strong>語音識別</strong>：<code>Whisper</code> 等。</p>
+</li>
+</ul>
+</li>
+</ul>
+<p>挑選模型時，不是只挑最貴的，而是看 <strong>「這項任務需要多強的推理能力」</strong> 以及 <strong>「預算與使用頻率」</strong>。</p>
+<h2 id="提示詞（Prompt）"><a href="#提示詞（Prompt）" class="headerlink" title="提示詞（Prompt）"></a>提示詞（Prompt）</h2><p>AI 的回覆，都是基於我們提供的 <strong>提示詞（Prompt）</strong> 作為 初始上下文（Initial Context） 來生成的。這也呼應了資料與 AI 領域非常經典的一句話： <strong>「Garbage In, Garbage Out（垃圾進，垃圾出）」</strong> –當我們給的資訊越模糊、越混亂，產出的結果就越容易走鐘。</p>
+<p>因此，每次交辦任務時，最好把背景與需求說清楚：</p>
+<ol>
+<li><p><strong>講清楚要做什麼</strong>：目標是什麼？要新增功能、除錯、重構，還是解釋觀念？</p>
+</li>
+<li><p><strong>盡可能提供上下文</strong>：相關的程式碼片段、資料格式、環境限制、原本遇到的錯誤訊息是什麼。</p>
+</li>
+<li><p><strong>定義產出結果</strong>：希望看到什麼格式？例如只要一段程式碼、一份步驟說明、一張對照表，還是先給思路再動手？</p>
+</li>
+</ol>
+<h2 id="上下文（Context）"><a href="#上下文（Context）" class="headerlink" title="上下文（Context）"></a>上下文（Context）</h2><p>很多語言模型屬於逐字推理的 <strong>自回歸模型（Autoregressive）</strong>，<strong>它是一個字、一個字（或一個 token 一個 token）地預測下一個字</strong>，就像鍵盤的「自動完成」一樣，只是規模大得多。</p>
+<p>正因為它是 <strong>「看著前面已經生成的內容，繼續往下接」</strong>，上下文（Context）就變得非常關鍵：</p>
+<ul>
+<li><p><strong>凸顯 Prompt 的重要性</strong>：第一個 Prompt 就是整個 Context 的「根基」。初始內容的品質，會直接影響後續生成的方向、語氣與準確度。</p>
+</li>
+<li><p><strong>確保前後關聯性</strong>：正因為 AI 會不斷參考前面聊過的內容與自己寫出的段落，才能寫出邏輯連貫的說明或延續前面的程式碼脈絡。</p>
+</li>
+<li><p><strong>認識記憶上限</strong>：每個模型一次能處理的 Token 總量都有上限，這決定了 AI 的「短期記憶」有多長。</p>
+</li>
+</ul>
+<h3 id="什麼情況會超過記憶上限？"><a href="#什麼情況會超過記憶上限？" class="headerlink" title="什麼情況會超過記憶上限？"></a>什麼情況會超過記憶上限？</h3><ul>
+<li><p><strong>長時間的連續對話</strong>：來回問答越來越多，歷史紀錄越堆越長。</p>
+</li>
+<li><p><strong>複雜的程式碼庫理解</strong>：同時塞入很多檔案、長函式或大量 Log。</p>
+</li>
+<li><p><strong>外部資源的引用</strong>：貼上長篇文件、規格書或大量參考資料。</p>
+</li>
+</ul>
+<p>一旦超過上限，模型就會開始「忘記」最開始的資訊，可能出現前後矛盾、漏掉先前對話或偏離主題的情況。</p>
+<h3 id="超過記憶上限怎麼辦？"><a href="#超過記憶上限怎麼辦？" class="headerlink" title="超過記憶上限怎麼辦？"></a>超過記憶上限怎麼辦？</h3><ol>
+<li><p><strong>創建新的對話</strong>：如果這段任務告一段落，開一個新對話是最乾淨的做法（等於先前對話重新開始，記得把必要背景重新帶入）。</p>
+</li>
+<li><p><strong>壓縮上下文</strong>：整理並保留關鍵決策、目前進度與重要限制，把冗長的對話濃縮成簡潔摘要。不過壓縮難免流失部分細節，仍可能造成精準度略微下降。</p>
+</li>
+</ol>
+<p>許多 CLI 開發工具都會提供類似 <code>/compact</code>（壓縮） 的指令或機制，協助把過長的對話歷史自動整理成摘要，延續工作流。</p>
+<h2 id="Token：AI-計算文字量與費用的最小單位"><a href="#Token：AI-計算文字量與費用的最小單位" class="headerlink" title="Token：AI 計算文字量與費用的最小單位"></a>Token：AI 計算文字量與費用的最小單位</h2><p>AI 並不是直接用「幾個中文字、幾個英文字」來算容量或計費，而是把文字切成一塊一塊的 Token。</p>
+<p>大致的直覺換算（實際切分會依模型與詞彙表而略有差異）：</p>
+<ul>
+<li><p><strong>英文</strong>：每個單字大約佔 <strong>1 ~ 3 個 Token</strong>（常見短字多為 1 個左右）。</p>
+</li>
+<li><p><strong>中文</strong>：每個中文字大約佔 <strong>1 ~ 2 個 Token</strong>（通常中文字元在切分上會比英文單字佔更多 Token）。</p>
+</li>
+</ul>
+<p>如果想看一段文字實際被切成哪些 Token，可以使用像 <a target="_blank" rel="noopener" href="https://platform.openai.com/tokenizer">OpenAI Tokenizer</a>這類的工具試算。</p>
+<h3 id="Token-影響了什麼？"><a href="#Token-影響了什麼？" class="headerlink" title="Token 影響了什麼？"></a>Token 影響了什麼？</h3><ol>
+<li><p><strong>模型的精準度與上下文容量</strong>：整個對話的 System Prompt、歷史訊息、貼上的程式碼與 AI 的回覆，通通算在上下文容量裡。塞得太滿、太雜，不僅容易觸及上限，也可能干擾模型抓重點。</p>
+</li>
+<li><p><strong>使用價格（API 計費）</strong>：使用 API 時，費用通常依 Token 數量計算，而且會拆分成：</p>
+<ul>
+<li><p><code>Input Token</code>：送進去給模型的內容（包含提示詞、上下文、檔案內容等）。</p>
+</li>
+<li><p><code>Output Token</code>：模型生出來回傳給你的內容（通常單價會比 Input 高）。</p>
+</li>
+</ul>
+</li>
+</ol>
+</div>
+
+    
+
+    
+    <section
+        class="related-posts section-pad mb-0"
+        aria-labelledby="related-posts-title"
+    >
+        <div class="container">
+        <!-- 區塊標題 -->
+        <div
+            class="section-heading mb-0 d-flex justify-content-between align-items-end gap-3"
+        >
+            <div>
+            <p class="eyebrow" data-i18n="post.keepExploring">KEEP EXPLORING</p>
+            <h2 id="related-posts-title">
+                <span data-i18n="post.relatedTitle">相關筆記</span><span class="title-dot">.</span>
+            </h2>
+            <p class="muted mt-2" data-i18n="post.relatedCopy">
+                繼續探索其他有趣的學習紀錄。
+            </p>
+            </div>
+            <span class="related-posts-count" data-i18n="post.relatedLabel">
+            RELATED NOTES
+            </span>
+        </div>
+
+        <!-- 相關文章卡片 -->
+        <div class="related-posts-track row g-4 mt-2">
+            
+            <div class="related-posts-slide col-12 col-md-6 ">
+                <article class="post-card h-100">
+                <a
+                    class="post-card-main-link"
+                    href="/2026/12/03/post-082/"
+                    aria-label="閱讀文章：AI工具 | 3 大 AI 開發工具型態：對話式介面、IDE 整合 與 CLI"
+                ></a>
+                <div class="post-card-inner">
+                    <!-- 文章編號與日期 -->
+                    <div class="post-card-top">
+                    <span class="post-index">
+                        082
+                    </span>
+                    <time
+                        class="post-date"
+                        datetime="2026-12-03T10:05:06.000Z"
+                    >
+                        2026.12.03
+                    </time>
+                    </div>
+                    <!-- 文章標題、摘要與標籤 -->
+                    <div class="post-card-body">
+                    <h3 class="post-card-title">
+                        <a
+                        class="post-card-title-link"
+                        href="/2026/12/03/post-082/"
+                        >
+                        AI工具 | 3 大 AI 開發工具型態：對話式介面、IDE 整合 與 CLI
+                        </a>
+                    </h3>
+                    <p class="post-card-excerpt">
+                        
+                        目前常見的 AI 開發工具大致可以分成三種型態：對話式 AI 介面、IDE 整合工具，以及 命令列介面工具（CLI）。它們並不是「非此即彼」的單選題，而像是 擺在同一個工具箱裡的不同幫手；依照當下的開發情境挑最順手的那把，就能自然融入每個人的工作節奏與習慣。 1. 對話式 AI 介面對話式 AI 介…
+                    </p>
+                    <!-- 文章標籤 -->
+                    
+                        <div class="post-card-tags">
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/AI/"
+                            >
+                            AI
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/AI-%E5%B7%A5%E5%85%B7/"
+                            >
+                            AI 工具
+                            </a>
+                        
+                        </div>
+                    
+                    </div>
+                    <!-- 閱讀文章 -->
+                    <div class="post-card-bottom">
+                    <a
+                        class="post-card-read-link"
+                        href="/2026/12/03/post-082/"
+                    >
+                        <span data-i18n="post.readNote">READ</span>
+                        <i class="bi-carrot-arrow"></i>
+                    </a>
+                    </div>
+                </div>
+                </article>
+            </div>
+            
+        </div>
+        </div>
+    </section>
+    
+
+    <div class="article-end">
+        <a href="/blog/" class="text-link"><span data-i18n="latest.all">所有筆記</span>
+        <i class="bi-carrot-arrow"></i>
+        </a>
+    </div>
+</article>
+</main>
+
+    <footer class="site-footer mt-5">
+  <div
+    class="container py-4 d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3"
+  >
+    <!-- 品牌與標語 -->
+    <div>
+      <a class="brand-mark text-decoration-none" href="/">
+        <img src="/images/logo.webp" alt="logo" />
+        <span>Aria's CarrotLab</span>
+      </a>
+      <p class="small muted mb-0 mt-2" data-i18n="footer.note">
+        保持好奇，持續探索。
+      </p>
+    </div>
+
+    <!-- 聯絡方式、隱私權政策與版權 -->
+    <div class="footer-info">
+      <div class="footer-links">
+        <a href="mailto:aria.carrotlab@gmail.com" class="footer-contact me-2">
+          <i class="bi bi-envelope me-1"></i>
+          <span data-i18n="footer.contact" class="small">聯絡我</span>
+        </a>
+
+        <a
+          class="footer-policy-link small text-decoration-none"
+          href="/privacy-policy/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span data-i18n="footer.privacy" class="small">隱私權政策</span>
+        </a>
+      </div>
+      <span class="footer-copyright small muted">
+        Copyright © 2026 Aria's CarrotLab
+      </span>
+    </div>
+  </div>
+</footer>
+<!--axios JS-->
+<script src="https://cdn.jsdelivr.net/npm/axios@1.20.0/dist/axios.min.js"></script>
+
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- 語系字典：先載入 -->
+    <script src="/js/i18n/zh-TW.js"></script>
+    <script src="/js/i18n/en.js"></script>
+    <script src="/js/i18n/ja.js"></script>
+
+    <!-- 語系切換管理 -->
+    <script src="/js/i18n.js"></script>
+
+    <!-- 網站其他互動 -->
+    <script src="/js/main.js"></script>
+
+    <!-- playground -->
+    <script src="/js/playground.js" defer></script>
+  </body>
+</html>
