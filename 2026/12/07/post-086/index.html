@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="zh-Hant" data-bs-theme="light">
+  <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- 基本 SEO 資訊 -->
+  <title>版本管理 | Hexo 網站資源快取管理：使用 SHA-256 自動產生 CSS 與 JS 版本號 — ARIA&#39;S CARROTLAB</title>
+  
+  <meta
+    name="description"
+    content="最近在更新個人網站時，發現了一個有點奇怪的問題。 有些修改在本地端看起來都很正常，畫面也沒有問題，但正式部署之後，網站卻沒有顯示最新的樣式。 一開始以為是哪裡的程式碼出了錯，於是從頭檢查修改過的檔案、CSS 設定，甚至重新確認部署流程，卻一直找不到問題。 後來試著用無痕視窗開啟網站，結果一切正常了。這才想到，問題可能不"
+  />
+  <meta name="author" content="Aria" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- 標準網址 -->
+  <link
+    rel="canonical"
+    href="https://portfolio.aria-carrotlab.com/2026/12/07/post-086/"
+  />
+
+  <!-- Favicon & 裝置圖示 -->
+  <link
+    rel="icon"
+    type="image/png"
+    href="/images/logo.webp"
+  />
+  <link rel="apple-touch-icon" href="/images/logo.webp" />
+
+  <!-- Open Graph (FB, Line, Discord 等社群分享卡片) -->
+  <meta
+    property="og:type"
+    content="article"
+  />
+  <meta
+    property="og:title"
+    content="版本管理 | Hexo 網站資源快取管理：使用 SHA-256 自動產生 CSS 與 JS 版本號 — ARIA&#39;S CARROTLAB"
+  />
+  <meta
+    property="og:description"
+    content="最近在更新個人網站時，發現了一個有點奇怪的問題。 有些修改在本地端看起來都很正常，畫面也沒有問題，但正式部署之後，網站卻沒有顯示最新的樣式。 一開始以為是哪裡的程式碼出了錯，於是從頭檢查修改過的檔案、CSS 設定，甚至重新確認部署流程，卻一直找不到問題。 後來試著用無痕視窗開啟網站，結果一切正常了。這才想到，問題可能不"
+  />
+  <meta property="og:url" content="https://portfolio.aria-carrotlab.com/2026/12/07/post-086/" />
+  <meta property="og:site_name" content="ARIA&#39;S CARROTLAB" />
+  <meta
+    property="og:image"
+    content="https://portfolio.aria-carrotlab.com/images/og-image.webp"
+  />
+  <meta property="og:locale" content="zh_TW" />
+
+  <!-- Twitter Card (X 社群分享) -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta
+    name="twitter:title"
+    content="版本管理 | Hexo 網站資源快取管理：使用 SHA-256 自動產生 CSS 與 JS 版本號 — ARIA&#39;S CARROTLAB"
+  />
+  <meta
+    name="twitter:description"
+    content="最近在更新個人網站時，發現了一個有點奇怪的問題。 有些修改在本地端看起來都很正常，畫面也沒有問題，但正式部署之後，網站卻沒有顯示最新的樣式。 一開始以為是哪裡的程式碼出了錯，於是從頭檢查修改過的檔案、CSS 設定，甚至重新確認部署流程，卻一直找不到問題。 後來試著用無痕視窗開啟網站，結果一切正常了。這才想到，問題可能不"
+  />
+  <meta
+    name="twitter:image"
+    content="https://portfolio.aria-carrotlab.com/images/og-image.webp"
+  />
+
+  <!-- GEO / AI 搜尋最佳化：Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Aria",
+      "jobTitle": "Product Designer",
+      "url": "https://portfolio.aria-carrotlab.com",
+      "knowsAbout": ["Product Design", "JavaScript", "UI/UX Design"],
+      "description": "記錄在程式、UI/UX、產品設計與 AI 領域的學習筆記，整理所學並持續累積自己的知識。"
+    }
+  </script>
+
+  
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BlogPosting","headline":"版本管理 | Hexo 網站資源快取管理：使用 SHA-256 自動產生 CSS 與 JS 版本號","description":"最近在更新個人網站時，發現了一個有點奇怪的問題。 有些修改在本地端看起來都很正常，畫面也沒有問題，但正式部署之後，網站卻沒有顯示最新的樣式。 一開始以為是哪裡的程式碼出了錯，於是從頭檢查修改過的檔案、CSS 設定，甚至重新確認部署流程，卻一直找不到問題。 後來試著用無痕視窗開啟網站，結果一切正常了。這才想到，問題可能不","datePublished":"2026-12-07T23:00:10+08:00","dateModified":"2026-12-07T20:42:07+08:00","author":{"@type":"Person","name":"Aria"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://portfolio.aria-carrotlab.com/2026/12/07/post-086/"},"image":"https://portfolio.aria-carrotlab.com/images/og-image.webp"}
+  </script>
+  
+
+  <!-- 外部資源載入 (CSS / Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/base.css?v=4f9035271f"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/pages.css?v=40d8b09012"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/motion-responsive.css?v=a57391ffd0"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/blog.css?v=f2653b820e"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/project-details.css?v=63bbdf71d9"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/project-bloom.css?v=0a9c0882ac"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/tasktimer.css?v=7fe957a98f"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/project-carrotlab.css?v=cbcb7df662"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/playground.css?v=782992c67c"
+  />
+  
+
+  <!-- Google tag (gtag.js) -->
+  <script
+    async
+    src="https://www.googletagmanager.com/gtag/js?id=G-SZD9X7XMWG"
+  ></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag("js", new Date());
+    gtag("config", "G-SZD9X7XMWG");
+  </script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+  <body class="d-flex flex-column min-vh-100">
+    <header class="site-header sticky-top">
+  <nav class="navbar navbar-expand-lg py-3">
+    <div class="container">
+      <!-- icon -->
+      <a class="navbar-brand brand-mark" href="/">
+        <img src="/images/logo.webp" alt="logo" />
+        <span>Aria's CarrotLab</span>
+      </a>
+      <!-- 小燈牌 -->
+      <div class="lab-status mb-0 d-none d-lg-block">
+        <span class="lab-status__light"></span>
+        <span class="lab-status__text">LAB STATUS:</span>
+        <span class="lab-status__value">OPEN</span>
+      </div>
+
+      <!-- 導覽列 -->
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#siteNav"
+        aria-controls="siteNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="siteNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="home"
+              href="/"
+              data-i18n="nav.home"
+              >首頁</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="notes"
+              href="/blog/"
+              data-i18n="nav.notes"
+              >學習筆記</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="projects"
+              href="/projects/"
+              data-i18n="nav.projects"
+              >作品</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="playground"
+              href="/playground/"
+              data-i18n="nav.playground"
+              >小小嘗試</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="about"
+              href="/about/"
+              data-i18n="nav.about"
+              >關於</a
+            >
+          </li>
+          <li
+            class="nav-item language-switch-item d-flex gap-2 ms-lg-2 mt-3 mt-lg-0 me-lg-5"
+          >
+            <!-- 桌面版語系選單 -->
+            <div class="dropdown d-none d-lg-block">
+              <button
+                class="icon-button"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                aria-label="Choose language"
+                data-i18n-aria-label="language.choose"
+              >
+                <i class="bi bi-translate" aria-hidden="true"></i>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                  <button class="dropdown-item" type="button" data-lang="zh-TW">
+                    繁體中文
+                  </button>
+                </li>
+                <li>
+                  <button class="dropdown-item" type="button" data-lang="en">
+                    English
+                  </button>
+                </li>
+                <li>
+                  <button class="dropdown-item" type="button" data-lang="ja">
+                    日本語
+                  </button>
+                </li>
+              </ul>
+            </div>
+            <!-- 手機版語系選擇器 -->
+            <div class="mobile-choice d-lg-none" id="mobileLanguageChoice">
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-language-step="-1"
+                aria-label="上一個語言"
+                data-i18n-aria-label="language.previous"
+              >
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                class="mobile-choice__current"
+                id="mobileLanguageCurrent"
+                aria-live="polite"
+              >
+                繁體中文
+              </button>
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-language-step="+1"
+                aria-label="下一個語言"
+                data-i18n-aria-label="language.next"
+              >
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </li>
+
+          <li class="nav-item theme-switch-item">
+            <!-- 桌面版：貓掌燈 -->
+            <div class="lamp-switch d-none d-lg-flex">
+              <button
+                class="lamp-switch__button"
+                id="themeToggle"
+                type="button"
+                aria-label="Toggle color theme"
+                aria-pressed="false"
+                data-i18n-aria-label="theme.toggle"
+                title="拉下燈繩切換主題"
+                data-i18n-title="theme.lamp.tooltip"
+              >
+                <svg
+  class="lamp-switch__svg"
+  viewBox="0 0 80 140"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  focusable="false"
+>
+  <circle class="lamp-glow" cx="40" cy="34" r="43" />
+  <line class="lamp-switch__cord-top" x1="40" y1="0" x2="40" y2="12" />
+  <path
+    class="lamp-switch__shade"
+    d="M22 12 L58 12 L68 35 Q69 40 63 40 L17 40 Q11 40 12 35 Z"
+  />
+  <ellipse class="lamp-switch__rim" cx="40" cy="40" rx="23" ry="5" />
+  <g class="chain-container" id="pullChainGroup">
+    <line class="lamp-switch__chain" x1="40" y1="42" x2="40" y2="85" />
+    <circle class="lamp-switch__connector" cx="40" cy="87" r="3" />
+    <g class="cat-paw">
+      <path
+        class="cat-paw__arm"
+        d="
+          M27 136
+          L27 116
+          C27 105 31 98 36 95
+          C38 94 42 94 44 95
+          C49 98 53 105 53 116
+          L53 136
+          Z
+        "
+      />
+
+      <!-- 肉球 -->
+      <ellipse class="cat-paw__pad" cx="40" cy="112" rx="8" ry="6" />
+      <!-- 貓掌指頭 -->
+      <ellipse class="cat-paw__toe" cx="30" cy="104" rx="3.5" ry="4.5" />
+      <ellipse class="cat-paw__toe" cx="36.5" cy="101" rx="3.5" ry="4.5" />
+      <ellipse class="cat-paw__toe" cx="43.5" cy="101" rx="3.5" ry="4.5" />
+      <ellipse class="cat-paw__toe" cx="50" cy="104" rx="3.5" ry="4.5" />
+    </g>
+  </g>
+</svg>
+
+                <span class="visually-hidden" data-i18n="theme.toggle">
+                  切換深色與淺色模式
+                </span>
+              </button>
+            </div>
+            <!-- 手機版：主題選擇器 -->
+            <div class="mobile-choice d-lg-none" id="mobileThemeChoice">
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-theme-step="-1"
+                aria-label="Previous theme"
+                data-i18n-aria-label="theme.previous"
+              >
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                class="mobile-choice__current"
+                id="mobileThemeCurrent"
+                aria-live="polite"
+              >
+                淺色模式
+              </button>
+
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-theme-step="1"
+                aria-label="Next theme"
+                data-i18n-aria-label="theme.next"
+              >
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+
+    <main class="flex-grow-1"><article class="container article-container py-5">
+    <a href="/blog/" class="back-link">
+        <i class="bi bi-arrow-left"></i> <span data-i18n="post.back">ALL NOTES</span>
+    </a>
+    <header class="article-header">
+        <p class="eyebrow">LAB NOTES / 2026.12.07</p>
+        <h1>版本管理 | Hexo 網站資源快取管理：使用 SHA-256 自動產生 CSS 與 JS 版本號</h1>
+        
+        <div class="article-tags">
+            
+                <a href="/tags/CarrotLab/">CarrotLab</a>
+            
+                <a href="/tags/Hexo/">Hexo</a>
+            
+                <a href="/tags/%E8%87%AA%E5%8B%95%E7%89%88%E6%9C%AC%E8%99%9F/">自動版本號</a>
+            
+                <a href="/tags/%E7%80%8F%E8%A6%BD%E5%99%A8%E5%BF%AB%E5%8F%96/">瀏覽器快取</a>
+            
+                <a href="/tags/SHA-256/">SHA-256</a>
+            
+        </div>
+    </header>
+
+    <div class="article-content"><p>最近在更新個人網站時，發現了一個有點奇怪的問題。</p>
+<p>有些修改在本地端看起來都很正常，畫面也沒有問題，但正式部署之後，網站卻沒有顯示最新的樣式。</p>
+<p>一開始以為是哪裡的程式碼出了錯，於是從頭檢查修改過的檔案、CSS 設定，甚至重新確認部署流程，卻一直找不到問題。</p>
+<p>後來試著用無痕視窗開啟網站，結果一切正常了。這才想到，問題可能不是出在程式碼，而是瀏覽器快取。<br>因為瀏覽器可能還記得之前下載過的 CSS，認為檔案沒有變動，所以直接使用舊版本，而不是重新下載最新的檔案。</p>
+<p>雖然目前只要在自己的電腦清除快取，就能正常看到更新後的網站，但總不能每次網站更新，都跑到每個使用者家裡幫他們清除快取。所以這次決定研究一下，有沒有辦法讓網站在更新 CSS 或 JavaScript 時，自動通知瀏覽器下載新版檔案。</p>
+<h2 id="先來認識瀏覽器快取（Browser-Cache）"><a href="#先來認識瀏覽器快取（Browser-Cache）" class="headerlink" title="先來認識瀏覽器快取（Browser Cache）"></a>先來認識瀏覽器快取（Browser Cache）</h2><p>當我們第一次開啟網站時，瀏覽器會下載 HTML、CSS、JavaScript、圖片等資源。</p>
+<p>為了避免每次進入網站都重新下載相同的檔案，瀏覽器會依照快取規則暫存這些資源。</p>
+<p>這樣下次開啟網站時，就可以直接使用之前下載的檔案，減少載入時間，也能降低網路流量。</p>
+<p>但問題也出在這裡。當我修改了 CSS 並重新部署，瀏覽器可能還是使用之前暫存的版本，因此即使伺服器上的檔案已經更新，使用者看到的畫面卻不一定會同步更新。</p>
+<h2 id="解決方向：Cache-Busting"><a href="#解決方向：Cache-Busting" class="headerlink" title="解決方向：Cache Busting"></a>解決方向：Cache Busting</h2><p>查了一下資料，發現有一種常見的做法叫做 <strong>Cache Busting</strong>。</p>
+<p><strong>概念就是，讓瀏覽器知道這是一個新的資源網址，就能讓它重新下載檔案。</strong><br>其中一種方式是在 CSS 或 JS 的網址後面加上版本號。</p>
+<p>例如原本的 CSS：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;link rel=&quot;stylesheet&quot; href=&quot;/css/style.css&quot;&gt;</span><br></pre></td></tr></table></figure>
+
+<p>加上版本號後：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;link rel=&quot;stylesheet&quot; href=&quot;/css/style.css?v=20261204-1&quot;&gt;</span><br></pre></td></tr></table></figure>
+
+<p>當檔案更新時，只要改變後面的版本號，瀏覽器就會將它視為不同的網址。不過，這樣做的話，我必須要在每次修改 CSS 或 JS，都要記得手動更新版本號。</p>
+<p>我覺得太麻煩了，於是想要讓版本號可以自動產生。不要每次都一一手動更新。</p>
+<h2 id="使用-SHA-256-自動產生版本號"><a href="#使用-SHA-256-自動產生版本號" class="headerlink" title="使用 SHA-256 自動產生版本號"></a>使用 SHA-256 自動產生版本號</h2><p>於是我選擇使用 <code>Node.js</code> 內建的 <code>crypto 模組</code>，搭配 <code>SHA-256</code> 來產生版本號。</p>
+<p><code>SHA-256</code> 是一種 <strong>雜湊演算法</strong>，可以 <strong>將檔案內容轉換成固定長度的字串</strong>。</p>
+<p>只要檔案內容改變，產生的雜湊值通常也會跟著改變。因此，可以直接利用檔案內容來判斷版本，而不需要自己維護日期或流水號。</p>
+<h3 id="Step-1-建立-Hexo-Helper"><a href="#Step-1-建立-Hexo-Helper" class="headerlink" title="Step 1. 建立 Hexo Helper"></a>Step 1. 建立 Hexo Helper</h3><p>首先，在 Hexo 主題的 <code>scripts</code> 資料夾中建立一個 <code>JavaScript 檔案</code>，放入以下程式碼：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br></pre></td><td class="code"><pre><span class="line">// 載入 Node.js 內建模組</span><br><span class="line">const fs = require(&quot;fs&quot;);           // 讀取檔案</span><br><span class="line">const path = require(&quot;path&quot;);       // 處理檔案路徑</span><br><span class="line">const crypto = require(&quot;crypto&quot;);   // 產生雜湊值</span><br><span class="line"></span><br><span class="line">// 註冊 Hexo Helper，命名為 asset_version</span><br><span class="line">// 之後可以在 EJS 模板中呼叫 asset_version()</span><br><span class="line">hexo.extend.helper.register(&quot;asset_version&quot;, function (assetPath) &#123;</span><br><span class="line"></span><br><span class="line">  // 移除檔案路徑開頭的斜線</span><br><span class="line">  const relativePath = assetPath.replace(/^\/+/, &quot;&quot;);</span><br><span class="line"></span><br><span class="line">  // 組合實際檔案路徑</span><br><span class="line">  // 從目前 Hexo 主題的 source 資料夾尋找檔案</span><br><span class="line">  const filePath = path.join(hexo.theme_dir, &quot;source&quot;, relativePath);</span><br><span class="line"></span><br><span class="line">  // 確認檔案是否存在</span><br><span class="line">  // 如果找不到檔案，就回傳 missing</span><br><span class="line">  if (!fs.existsSync(filePath)) &#123;</span><br><span class="line">    return &quot;missing&quot;;</span><br><span class="line">  &#125;</span><br><span class="line"></span><br><span class="line">  // 讀取檔案內容</span><br><span class="line">  const fileContent = fs.readFileSync(filePath);</span><br><span class="line"></span><br><span class="line">  // 使用 SHA-256 產生檔案雜湊值</span><br><span class="line">  // 轉換成十六進位字串，並取前 10 個字元作為版本號</span><br><span class="line">  return crypto</span><br><span class="line">    .createHash(&quot;sha256&quot;)</span><br><span class="line">    .update(fileContent)</span><br><span class="line">    .digest(&quot;hex&quot;)</span><br><span class="line">    .slice(0, 10);</span><br><span class="line">&#125;);</span><br></pre></td></tr></table></figure>
+
+<h3 id="Step-2-把自動版本號套用到-CSS"><a href="#Step-2-把自動版本號套用到-CSS" class="headerlink" title="Step 2. 把自動版本號套用到 CSS"></a>Step 2. 把自動版本號套用到 CSS</h3><p>Helper 建立完成後，接著要修改網站引入 CSS 的地方。<br>原本：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;link rel=&quot;stylesheet&quot; href=&quot;&lt;%- url_for(&#x27;/css/style.css&#x27;) %&gt;&quot; /&gt;</span><br></pre></td></tr></table></figure>
+
+<p>修改成：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">&lt;link</span><br><span class="line">rel=&quot;stylesheet&quot;</span><br><span class="line">href=&quot;&lt;%- url_for(&#x27;/css/style.css&#x27;) %&gt;?v=&lt;%= asset_version(&#x27;/css/style.css&#x27;) %&gt;&quot;</span><br><span class="line">/&gt;</span><br></pre></td></tr></table></figure>
+
+<p>這裡的 <code>url_for()</code> 是 Hexo 原本提供的 <code>Helper</code>，負責處理網站資源路徑；<code>asset_version()</code> 則是我們剛剛自己建立的 <code>Helper</code>，負責產生版本號。</p>
+<p>當 Hexo 產生網站時，就會自動把版本號帶入網址。</p>
+<h3 id="Step-3-把自動版本號套用到-JS"><a href="#Step-3-把自動版本號套用到-JS" class="headerlink" title="Step 3. 把自動版本號套用到 JS"></a>Step 3. 把自動版本號套用到 JS</h3><p>JavaScript 也是同樣的處理方式，將原本的引入修改成 <code>&lt;script src=&quot;&lt;%- url_for(&#39;/js/main.js&#39;) %&gt;?v=&lt;%= asset_version(&#39;/js/main.js&#39;) %&gt;&quot;&gt;&lt;/script&gt;</code>。</p>
+<p>CSS 和 JS 是各自獨立計算雜湊值的。</p>
+<p>也就是說：</p>
+<ul>
+<li>修改 CSS，只會改變 CSS 的版本號。</li>
+<li>修改 JS，只會改變 JS 的版本號。</li>
+<li>沒有修改的檔案，版本號就維持不變。</li>
+</ul>
+<p>這樣就不用每次更新網站時，手動修改所有資源的版本號了。</p>
+<h3 id="Step-4-測試"><a href="#Step-4-測試" class="headerlink" title="Step 4. 測試"></a>Step 4. 測試</h3><p>程式修改完成後，要實際測試一下。<br>先用 Hexo 原本的指令：<code>hexo clean</code>、<code>hexo generate</code>，產生出檔案後，檢查產生的HTML是否有出現10 位數的雜湊值。</p>
+<p><code>grep -n &quot;style.css&quot; public/index.html</code></p>
+<p>JavaScript 也可以用相同方式檢查：<br><code>grep -n &quot;\.js?v=&quot; public/index.html</code></p>
+<p>確認產生的網址都有帶上版本號後，我們就可以部署上去了。</p>
+<hr>
+<h2 id="這次學到了什麼？"><a href="#這次學到了什麼？" class="headerlink" title="這次學到了什麼？"></a>這次學到了什麼？</h2><p>原本只是想解決網站部署後，CSS 沒有正常更新的問題，沒想到一路研究下來，又認識了幾個之前沒有實際使用過的概念。</p>
+<p>這次比較有收穫的地方是：</p>
+<h3 id="1-瀏覽器快取不一定是壞事"><a href="#1-瀏覽器快取不一定是壞事" class="headerlink" title="1. 瀏覽器快取不一定是壞事"></a>1. 瀏覽器快取不一定是壞事</h3><p>快取本來就是為了讓網站載入更有效率，只是開發者也需要考慮檔案更新後，如何讓使用者取得最新版本。</p>
+<h3 id="2-Cache-Busting-可以自動化"><a href="#2-Cache-Busting-可以自動化" class="headerlink" title="2. Cache Busting 可以自動化"></a>2. Cache Busting 可以自動化</h3><p>原本以為版本號需要自己手動管理，後來發現可以利用檔案雜湊值，讓版本號跟著檔案內容自動變動。</p>
+<h3 id="3-Hexo-Helper-的應用"><a href="#3-Hexo-Helper-的應用" class="headerlink" title="3. Hexo Helper 的應用"></a>3. Hexo Helper 的應用</h3><p>透過自訂 <code>Helper</code>，可以把 <code>Node.js</code> 的功能整合到 EJS 模板中，讓 Hexo 在產生網站時，自動完成一些原本需要手動處理的工作。</p>
+<h3 id="4-不只是解決眼前的問題，也要考慮後續維護"><a href="#4-不只是解決眼前的問題，也要考慮後續維護" class="headerlink" title="4. 不只是解決眼前的問題，也要考慮後續維護"></a>4. 不只是解決眼前的問題，也要考慮後續維護</h3><p>這次最初只需要清除快取就能解決問題，但如果希望網站的每個使用者都能順利看到最新內容，就不能只考慮自己的使用情境。</p>
+<p>與其每次部署後手動清除快取，不如從資源版本管理的角度，讓整個流程自動化。</p>
+<h2 id="結語"><a href="#結語" class="headerlink" title="結語"></a>結語</h2><p>雖然已經把網站好好地建立起來，也陸續增加了不少內容，但在持續維護與更新的過程中，總是會遇到新的問題，而每一次的排查與嘗試，也都讓我從中學到不少。</p>
+<p>接下來也會繼續維護這個網站，讓它慢慢長大。而我也會在這個過程中，持續學習、累積經驗，和它一起進化。</p>
+</div>
+
+    
+
+    
+    <section
+        class="related-posts section-pad mb-0"
+        aria-labelledby="related-posts-title"
+    >
+        <div class="container">
+        <!-- 區塊標題 -->
+        <div
+            class="section-heading mb-0 d-flex justify-content-between align-items-end gap-3"
+        >
+            <div>
+            <p class="eyebrow" data-i18n="post.keepExploring">KEEP EXPLORING</p>
+            <h2 id="related-posts-title">
+                <span data-i18n="post.relatedTitle">相關筆記</span><span class="title-dot">.</span>
+            </h2>
+            <p class="muted mt-2" data-i18n="post.relatedCopy">
+                繼續探索其他有趣的學習紀錄。
+            </p>
+            </div>
+            <span class="related-posts-count" data-i18n="post.relatedLabel">
+            RELATED NOTES
+            </span>
+        </div>
+
+        <!-- 相關文章卡片 -->
+        <div class="related-posts-track row g-4 mt-2">
+            
+            <div class="related-posts-slide col-12 col-md-6 ">
+                <article class="post-card h-100">
+                <a
+                    class="post-card-main-link"
+                    href="/2026/10/21/post-039/"
+                    aria-label="閱讀文章：語系切換｜使用 data-i18n 實現多國語系的流暢切換"
+                ></a>
+                <div class="post-card-inner">
+                    <!-- 文章編號與日期 -->
+                    <div class="post-card-top">
+                    <span class="post-index">
+                        039
+                    </span>
+                    <time
+                        class="post-date"
+                        datetime="2026-10-21T04:19:15.000Z"
+                    >
+                        2026.10.21
+                    </time>
+                    </div>
+                    <!-- 文章標題、摘要與標籤 -->
+                    <div class="post-card-body">
+                    <h3 class="post-card-title">
+                        <a
+                        class="post-card-title-link"
+                        href="/2026/10/21/post-039/"
+                        >
+                        語系切換｜使用 data-i18n 實現多國語系的流暢切換
+                        </a>
+                    </h3>
+                    <p class="post-card-excerpt">
+                        
+                        在開發網站時，如果希望網頁能夠同時支援多種語言切換，最經典的做法之一就是使用 data-i18n 屬性。 「i18n」代表 Internationalization（國際化） – 因為這個單字開頭是 i、結尾是 n，中間剛好有 18 個字母，所以簡稱為 i18n。覺得想出這個方式的人也是蠻幽默的，那…
+                    </p>
+                    <!-- 文章標籤 -->
+                    
+                        <div class="post-card-tags">
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/TaskTimer/"
+                            >
+                            TaskTimer
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/data-i18n/"
+                            >
+                            data-i18n
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/%E5%A4%9A%E8%AA%9E%E7%B3%BB%E5%88%87%E6%8F%9B/"
+                            >
+                            多語系切換
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/Bloom-Memories/"
+                            >
+                            Bloom Memories
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/CarrotLab/"
+                            >
+                            CarrotLab
+                            </a>
+                        
+                        </div>
+                    
+                    </div>
+                    <!-- 閱讀文章 -->
+                    <div class="post-card-bottom">
+                    <a
+                        class="post-card-read-link"
+                        href="/2026/10/21/post-039/"
+                    >
+                        <span data-i18n="post.readNote">READ</span>
+                        <i class="bi-carrot-arrow"></i>
+                    </a>
+                    </div>
+                </div>
+                </article>
+            </div>
+            
+        </div>
+        </div>
+    </section>
+    
+
+    <div class="article-end">
+        <a href="/blog/" class="text-link"><span data-i18n="latest.all">所有筆記</span>
+        <i class="bi-carrot-arrow"></i>
+        </a>
+    </div>
+</article>
+</main>
+
+    <footer class="site-footer mt-5">
+  <div
+    class="container py-4 d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3"
+  >
+    <!-- 品牌與標語 -->
+    <div>
+      <a class="brand-mark text-decoration-none" href="/">
+        <img src="/images/logo.webp" alt="logo" />
+        <span>Aria's CarrotLab</span>
+      </a>
+      <p class="small muted mb-0 mt-2" data-i18n="footer.note">
+        保持好奇，持續探索。
+      </p>
+    </div>
+
+    <!-- 聯絡方式、隱私權政策與版權 -->
+    <div class="footer-info">
+      <div class="footer-links">
+        <a href="mailto:aria.carrotlab@gmail.com" class="footer-contact me-2">
+          <i class="bi bi-envelope me-1"></i>
+          <span data-i18n="footer.contact" class="small">聯絡我</span>
+        </a>
+
+        <a
+          class="footer-policy-link small text-decoration-none"
+          href="/privacy-policy/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span data-i18n="footer.privacy" class="small">隱私權政策</span>
+        </a>
+      </div>
+      <span class="footer-copyright small muted">
+        Copyright © 2026 Aria's CarrotLab
+      </span>
+    </div>
+  </div>
+</footer>
+<!--axios JS-->
+<script src="https://cdn.jsdelivr.net/npm/axios@1.20.0/dist/axios.min.js"></script>
+
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- 語系字典：先載入 -->
+    <script src="/js/i18n/zh-TW.js?v=60d395c220"></script>
+
+    <script src="/js/i18n/en.js?v=09e18c9da1"></script>
+
+    <script src="/js/i18n/ja.js?v=9572654822"></script>
+
+    <!-- 語系切換管理 -->
+    <script src="/js/i18n.js?v=65d1c54ea2"></script>
+
+    <!-- 網站其他互動 -->
+    <script src="/js/main.js?v=024f4342ce"></script>
+
+    <!-- playground -->
+    <script
+      src="/js/playground.js?v=580cbf2152"
+      defer
+    ></script>
+  </body>
+</html>
