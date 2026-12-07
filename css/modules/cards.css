@@ -254,6 +254,23 @@
   position: relative;
   z-index: 3;
 }
+
+/* ========================================
+   Latest Posts — Card Count
+======================================== */
+
+/* Desktop: show 3 cards */
+.latest-posts-row > .latest-posts-col:nth-child(n + 4) {
+  display: none;
+}
+
+/* Tablet and mobile: show 4 cards */
+@media (max-width: 991.98px) {
+  .latest-posts-row > .latest-posts-col:nth-child(4) {
+    display: block;
+  }
+}
+
 /* ========================================
    Latest Posts — Horizontal Scroll
 ======================================== */

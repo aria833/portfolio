@@ -772,6 +772,18 @@ MODAL ANIMATION
 RESPONSIVE
 ======================================== */
 
+/* Desktop: show 3 cards */
+.playground-section .playground-grid > div:nth-child(n + 4) {
+  display: none;
+}
+
+/* Tablet and mobile: show 4 cards */
+@media (max-width: 991.98px) {
+  .playground-section .playground-grid > div:nth-child(4) {
+    display: block;
+  }
+}
+
 @media (max-width: 575.98px) {
   .playground-card__info {
     padding: 18px;
