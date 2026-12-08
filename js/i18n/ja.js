@@ -728,6 +728,13 @@ window.CarrotLabDictionaries["ja"] = {
   "playground.experiment004.note":
     "陳哲宇先生の『新媒体芸術講座』による応用練習および作品。",
 
+  "playground.experiment005.title": "海辺の花火",
+  "playground.experiment005.label": "インタラクティブアート",
+  "playground.experiment005.description":
+    "波の動きとパーティクル表現で海辺の夜景を描いたインタラクティブ作品です。画面をクリックすると花火が打ち上がり、Shiftキーを押しながらクリックすると一度に2発打ち上げられます。星の数や花火の大きさ、打ち上げ速度を調整して、水面に映るきらめく光とともに、自分だけの夜空を楽しめます。",
+  "playground.experiment004.note":
+    "陳哲宇先生の『新媒体芸術講座』による応用練習および作品。",
+
   "playground.restart": "再起動",
   "playground.fullscreen": "全画面表示",
   "playground.viewCode": "コードを見る",

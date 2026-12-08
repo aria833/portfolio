@@ -609,6 +609,13 @@ window.CarrotLabDictionaries["zh-TW"] = {
   "playground.experiment004.note":
     "陳哲宇老師《新媒體藝術全景》課程延伸練習與作品。",
 
+  "playground.experiment005.title": "海邊的煙火",
+  "playground.experiment005.label": "互動藝術",
+  "playground.experiment005.description":
+    "以動態波浪與粒子效果打造海邊夜景，點擊畫面即可施放煙火，按住 Shift 再點擊可以一次施放兩朵。也能調整星星數量、煙火大小與施放速度，欣賞煙火在海面上閃爍的倒影。",
+  "playground.experiment005.note":
+    "陳哲宇老師《新媒體藝術全景》課程延伸練習與作品。",
+
   "playground.restart": "重新開始",
   "playground.fullscreen": "全螢幕",
   "playground.viewCode": "查看程式碼",

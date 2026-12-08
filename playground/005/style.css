@@ -1,0 +1,321 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Page */
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #1e1e1e;
+}
+
+/* Canvas */
+main {
+  width: 100%;
+  height: 100%;
+}
+
+canvas {
+  display: block;
+}
+
+/* ========================================
+OPC CONTROL PANEL — COLLAPSIBLE NIGHT MODE
+======================================== */
+
+#opc-control-panel {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 1000;
+
+  width: 220px;
+  padding: 16px 18px;
+
+  background: rgba(10, 23, 38, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(180, 210, 230, 0.15);
+  border-radius: 16px;
+
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+
+  color: rgba(235, 244, 250, 0.85);
+  font-family: inherit;
+
+  transition:
+    width 0.3s ease,
+    padding 0.3s ease,
+    background 0.3s ease;
+}
+
+/* Toggle Button */
+
+#opc-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  padding: 2px 0;
+
+  background: none;
+  border: none;
+  color: rgba(225, 240, 250, 0.85);
+
+  font: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+
+  cursor: pointer;
+}
+
+#opc-toggle:hover {
+  color: #ffffff;
+}
+
+#opc-toggle .opc-toggle-icon {
+  font-size: 13px;
+  opacity: 0.7;
+  transition: transform 0.3s ease;
+}
+
+/* Content */
+
+#opc-content {
+  max-height: 300px;
+  overflow: hidden;
+
+  opacity: 1;
+  margin-top: 12px;
+
+  transition:
+    max-height 0.35s ease,
+    opacity 0.25s ease,
+    margin 0.3s ease;
+}
+
+/* Collapsed */
+
+#opc-control-panel.is-collapsed {
+  width: 145px;
+  padding: 13px 16px;
+}
+
+/* Completely hide controls when collapsed */
+
+#opc-control-panel.is-collapsed #opc-content {
+  display: none !important;
+}
+
+/* Expanded */
+
+#opc-control-panel:not(.is-collapsed) #opc-content {
+  display: block;
+  margin-top: 12px;
+}
+
+/* Arrow animation */
+
+#opc-toggle .opc-toggle-icon {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+#opc-control-panel.is-collapsed .opc-toggle-icon {
+  transform: rotate(0deg);
+}
+
+#opc-control-panel:not(.is-collapsed) .opc-toggle-icon {
+  transform: rotate(180deg);
+}
+
+#opc-control-panel.is-collapsed .opc-toggle-icon {
+  transform: rotate(-90deg);
+}
+
+/* Controls */
+
+#opc-control-panel .opc-control-wrapper {
+  padding: 10px 0;
+}
+
+#opc-control-panel .opc-control-wrapper + .opc-control-wrapper {
+  border-top: 1px solid rgba(180, 210, 230, 0.1);
+}
+
+#opc-control-panel .opc-control {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+#opc-control-panel label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: rgba(210, 228, 240, 0.75);
+}
+
+/* Number */
+
+#opc-control-panel input[type="number"] {
+  align-self: flex-end;
+  width: 48px;
+  padding: 2px 5px;
+
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(180, 210, 230, 0.12);
+  border-radius: 5px;
+
+  color: #e4f1fa;
+  font-size: 11px;
+  text-align: center;
+  outline: none;
+}
+
+/* Range */
+
+#opc-control-panel input[type="range"] {
+  width: 100%;
+  height: 3px;
+  margin: 3px 0;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  background: rgba(190, 215, 235, 0.2);
+  border-radius: 10px;
+  outline: none;
+  cursor: pointer;
+}
+
+#opc-control-panel input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 10px;
+  height: 10px;
+
+  background: #b9d9e9;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+
+  box-shadow: 0 0 8px rgba(150, 210, 240, 0.35);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+#opc-control-panel input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.3);
+  box-shadow: 0 0 12px rgba(150, 210, 240, 0.65);
+}
+
+#opc-control-panel input[type="range"]::-moz-range-thumb {
+  width: 8px;
+  height: 8px;
+  background: #b9d9e9;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+}
+
+/* Focus */
+
+#opc-control-panel input:focus-visible,
+#opc-toggle:focus-visible {
+  outline: 1px solid rgba(185, 217, 233, 0.6);
+  outline-offset: 3px;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  #opc-control-panel {
+    top: 12px;
+    right: 12px;
+  }
+}
+
+#opc-control-panel {
+  background: rgba(10, 20, 35, 0.5);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+/* ========================================
+   OPC CONTROL FIX
+======================================== */
+
+/* Prevent overflow */
+
+#opc-control-panel,
+#opc-control-panel * {
+  box-sizing: border-box;
+}
+
+#opc-control-panel {
+  width: 220px;
+  max-width: calc(100vw - 32px);
+}
+
+/* Control layout */
+
+#opc-control-panel .opc-control {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Number input */
+
+#opc-control-panel input[type="number"] {
+  width: 100%;
+  max-width: 58px;
+  min-width: 0;
+}
+
+/* Range slider */
+
+#opc-control-panel input[type="range"] {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 5px 0;
+}
+
+/* Collapsed panel */
+
+#opc-control-panel.is-collapsed {
+  width: 145px;
+}
+
+/* Toggle button */
+
+#opc-toggle {
+  box-sizing: border-box;
+  width: 100%;
+  cursor: pointer;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  #opc-control-panel {
+    right: 12px;
+    top: 12px;
+    max-width: calc(100vw - 24px);
+  }
+}

@@ -824,6 +824,13 @@ window.CarrotLabDictionaries["en"] = {
   "playground.experiment004.note":
     "Extended exercises and works from Che-Yu Wu's New Media Art course.",
 
+  "playground.experiment005.title": "Ocean Fireworks",
+  "playground.experiment005.label": "Interactive Art",
+  "playground.experiment005.description":
+    "An interactive seaside nightscape featuring animated ocean waves and particle-based fireworks. Click anywhere to launch fireworks, or hold Shift while clicking to launch two at once. Adjust the number of stars, firework size, and launch speed to create your own sparkling night sky, complete with shimmering reflections on the water.",
+  "playground.experiment004.note":
+    "Extended exercises and works from Che-Yu Wu's New Media Art course.",
+
   "playground.restart": "RESTART",
   "playground.fullscreen": "FULLSCREEN",
   "playground.viewCode": "VIEW CODE",
