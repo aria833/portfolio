@@ -828,7 +828,14 @@ window.CarrotLabDictionaries["en"] = {
   "playground.experiment005.label": "Interactive Art",
   "playground.experiment005.description":
     "An interactive seaside nightscape featuring animated ocean waves and particle-based fireworks. Click anywhere to launch fireworks, or hold Shift while clicking to launch two at once. Adjust the number of stars, firework size, and launch speed to create your own sparkling night sky, complete with shimmering reflections on the water.",
-  "playground.experiment004.note":
+  "playground.experiment005.note":
+    "Extended exercises and works from Che-Yu Wu's New Media Art course.",
+
+  "playground.experiment006.title": "Where the Breeze Brushes",
+  "playground.experiment006.label": "Interactive Art",
+  "playground.experiment006.description":
+    "Stems slowly seek out open space as they grow and bloom into small flowers. Moving your cursor across a bloom sends petals drifting down like a gentle breeze, gradually forming a petal path below. Swishing your cursor along the bottom lifts fallen petals lightly into the air. You can also adjust flower size and switch color palettes from the control panel.",
+  "playground.experiment006.note":
     "Extended exercises and works from Che-Yu Wu's New Media Art course.",
 
   "playground.restart": "RESTART",

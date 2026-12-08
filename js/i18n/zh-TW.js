@@ -616,6 +616,13 @@ window.CarrotLabDictionaries["zh-TW"] = {
   "playground.experiment005.note":
     "陳哲宇老師《新媒體藝術全景》課程延伸練習與作品。",
 
+  "playground.experiment006.title": "微風拂過的地方",
+  "playground.experiment006.label": "互動藝術",
+  "playground.experiment006.description":
+    "花莖會自己找空曠處慢慢長出並開出小花。滑鼠移過花朵時，花瓣會像被微風吹散一樣往下飄，漸漸在下方鋪成花路；在底部揮動滑鼠，地上的花瓣還會被風微微揚起。也能透過控制面板調整花朵大小與切換色系。",
+  "playground.experiment006.note":
+    "陳哲宇老師《新媒體藝術全景》課程延伸練習與作品。",
+
   "playground.restart": "重新開始",
   "playground.fullscreen": "全螢幕",
   "playground.viewCode": "查看程式碼",

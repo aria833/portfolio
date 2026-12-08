@@ -732,7 +732,14 @@ window.CarrotLabDictionaries["ja"] = {
   "playground.experiment005.label": "インタラクティブアート",
   "playground.experiment005.description":
     "波の動きとパーティクル表現で海辺の夜景を描いたインタラクティブ作品です。画面をクリックすると花火が打ち上がり、Shiftキーを押しながらクリックすると一度に2発打ち上げられます。星の数や花火の大きさ、打ち上げ速度を調整して、水面に映るきらめく光とともに、自分だけの夜空を楽しめます。",
-  "playground.experiment004.note":
+  "playground.experiment005.note":
+    "陳哲宇先生の『新媒体芸術講座』による応用練習および作品。",
+
+  "playground.experiment006.title": "そよ風が通り過ぎる場所",
+  "playground.experiment006.label": "インタラクティブアート",
+  "playground.experiment006.description":
+    "花茎が空きスペースを探しながらゆっくりと伸び、小さな花を咲かせます。カーソルを花に重ねるとそよ風に吹かれるように花びらが舞い落ち、やがて足元に花の道をつくります。下部でカーソルを動かすと、積もった花びらが風にふわりと舞い上がります。コントロールパネルから花の大きさやカラーパレットの変更も楽しめます。",
+  "playground.experiment006.note":
     "陳哲宇先生の『新媒体芸術講座』による応用練習および作品。",
 
   "playground.restart": "再起動",
