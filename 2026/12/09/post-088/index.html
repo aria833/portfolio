@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="zh-Hant" data-bs-theme="light">
+  <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- 基本 SEO 資訊 -->
+  <title>雜湊演算法 | 幫每份資料貼上專屬「指紋標籤」 — ARIA&#39;S CARROTLAB</title>
+  
+  <meta
+    name="description"
+    content="雜湊演算法（Hash Algorithm）」的核心概念就是：把任何長度的資料，透過一套固定規則，轉成一串固定長度的「摘要」或「編號」。 想像一間超大型的倉庫，裡面有幾萬個包裹。如果每次找東西都要從第一排走到最後一排翻找，一定會找到懷疑人生；但如果能根據編號，立刻算出它應該放在哪一個櫃子、哪一層，找東西就會快上許多。雜湊"
+  />
+  <meta name="author" content="Aria" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- 標準網址 -->
+  <link
+    rel="canonical"
+    href="https://portfolio.aria-carrotlab.com/2026/12/09/post-088/"
+  />
+
+  <!-- Favicon & 裝置圖示 -->
+  <link
+    rel="icon"
+    type="image/png"
+    href="/images/logo.webp"
+  />
+  <link rel="apple-touch-icon" href="/images/logo.webp" />
+
+  <!-- Open Graph (FB, Line, Discord 等社群分享卡片) -->
+  <meta
+    property="og:type"
+    content="article"
+  />
+  <meta
+    property="og:title"
+    content="雜湊演算法 | 幫每份資料貼上專屬「指紋標籤」 — ARIA&#39;S CARROTLAB"
+  />
+  <meta
+    property="og:description"
+    content="雜湊演算法（Hash Algorithm）」的核心概念就是：把任何長度的資料，透過一套固定規則，轉成一串固定長度的「摘要」或「編號」。 想像一間超大型的倉庫，裡面有幾萬個包裹。如果每次找東西都要從第一排走到最後一排翻找，一定會找到懷疑人生；但如果能根據編號，立刻算出它應該放在哪一個櫃子、哪一層，找東西就會快上許多。雜湊"
+  />
+  <meta property="og:url" content="https://portfolio.aria-carrotlab.com/2026/12/09/post-088/" />
+  <meta property="og:site_name" content="ARIA&#39;S CARROTLAB" />
+  <meta
+    property="og:image"
+    content="https://portfolio.aria-carrotlab.com/images/og-image.webp"
+  />
+  <meta property="og:locale" content="zh_TW" />
+
+  <!-- Twitter Card (X 社群分享) -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta
+    name="twitter:title"
+    content="雜湊演算法 | 幫每份資料貼上專屬「指紋標籤」 — ARIA&#39;S CARROTLAB"
+  />
+  <meta
+    name="twitter:description"
+    content="雜湊演算法（Hash Algorithm）」的核心概念就是：把任何長度的資料，透過一套固定規則，轉成一串固定長度的「摘要」或「編號」。 想像一間超大型的倉庫，裡面有幾萬個包裹。如果每次找東西都要從第一排走到最後一排翻找，一定會找到懷疑人生；但如果能根據編號，立刻算出它應該放在哪一個櫃子、哪一層，找東西就會快上許多。雜湊"
+  />
+  <meta
+    name="twitter:image"
+    content="https://portfolio.aria-carrotlab.com/images/og-image.webp"
+  />
+
+  <!-- GEO / AI 搜尋最佳化：Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Aria",
+      "jobTitle": "Product Designer",
+      "url": "https://portfolio.aria-carrotlab.com",
+      "knowsAbout": ["Product Design", "JavaScript", "UI/UX Design"],
+      "description": "記錄在程式、UI/UX、產品設計與 AI 領域的學習筆記，整理所學並持續累積自己的知識。"
+    }
+  </script>
+
+  
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BlogPosting","headline":"雜湊演算法 | 幫每份資料貼上專屬「指紋標籤」","description":"雜湊演算法（Hash Algorithm）」的核心概念就是：把任何長度的資料，透過一套固定規則，轉成一串固定長度的「摘要」或「編號」。 想像一間超大型的倉庫，裡面有幾萬個包裹。如果每次找東西都要從第一排走到最後一排翻找，一定會找到懷疑人生；但如果能根據編號，立刻算出它應該放在哪一個櫃子、哪一層，找東西就會快上許多。雜湊","datePublished":"2026-12-09T00:03:15+08:00","dateModified":"2026-12-08T23:14:03+08:00","author":{"@type":"Person","name":"Aria"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://portfolio.aria-carrotlab.com/2026/12/09/post-088/"},"image":"https://portfolio.aria-carrotlab.com/images/og-image.webp"}
+  </script>
+  
+
+  <!-- 外部資源載入 (CSS / Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/base.css?v=4f9035271f"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/pages.css?v=40d8b09012"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/motion-responsive.css?v=a57391ffd0"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/blog.css?v=f2653b820e"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/project-details.css?v=63bbdf71d9"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/project-bloom.css?v=0a9c0882ac"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/tasktimer.css?v=7fe957a98f"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/project-carrotlab.css?v=cbcb7df662"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/playground.css?v=c5a634d613"
+  />
+  
+
+  <!-- Google tag (gtag.js) -->
+  <script
+    async
+    src="https://www.googletagmanager.com/gtag/js?id=G-SZD9X7XMWG"
+  ></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag("js", new Date());
+    gtag("config", "G-SZD9X7XMWG");
+  </script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+  <body class="d-flex flex-column min-vh-100">
+    <header class="site-header sticky-top">
+  <nav class="navbar navbar-expand-lg py-3">
+    <div class="container">
+      <!-- icon -->
+      <a class="navbar-brand brand-mark" href="/">
+        <img src="/images/logo.webp" alt="logo" />
+        <span>Aria's CarrotLab</span>
+      </a>
+      <!-- 小燈牌 -->
+      <div class="lab-status mb-0 d-none d-lg-block">
+        <span class="lab-status__light"></span>
+        <span class="lab-status__text">LAB STATUS:</span>
+        <span class="lab-status__value">OPEN</span>
+      </div>
+
+      <!-- 導覽列 -->
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#siteNav"
+        aria-controls="siteNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="siteNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="home"
+              href="/"
+              data-i18n="nav.home"
+              >首頁</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="notes"
+              href="/blog/"
+              data-i18n="nav.notes"
+              >學習筆記</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="projects"
+              href="/projects/"
+              data-i18n="nav.projects"
+              >作品</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="playground"
+              href="/playground/"
+              data-i18n="nav.playground"
+              >小小嘗試</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="about"
+              href="/about/"
+              data-i18n="nav.about"
+              >關於</a
+            >
+          </li>
+          <li
+            class="nav-item language-switch-item d-flex gap-2 ms-lg-2 mt-3 mt-lg-0 me-lg-5"
+          >
+            <!-- 桌面版語系選單 -->
+            <div class="dropdown d-none d-lg-block">
+              <button
+                class="icon-button"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                aria-label="Choose language"
+                data-i18n-aria-label="language.choose"
+              >
+                <i class="bi bi-translate" aria-hidden="true"></i>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                  <button class="dropdown-item" type="button" data-lang="zh-TW">
+                    繁體中文
+                  </button>
+                </li>
+                <li>
+                  <button class="dropdown-item" type="button" data-lang="en">
+                    English
+                  </button>
+                </li>
+                <li>
+                  <button class="dropdown-item" type="button" data-lang="ja">
+                    日本語
+                  </button>
+                </li>
+              </ul>
+            </div>
+            <!-- 手機版語系選擇器 -->
+            <div class="mobile-choice d-lg-none" id="mobileLanguageChoice">
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-language-step="-1"
+                aria-label="上一個語言"
+                data-i18n-aria-label="language.previous"
+              >
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                class="mobile-choice__current"
+                id="mobileLanguageCurrent"
+                aria-live="polite"
+              >
+                繁體中文
+              </button>
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-language-step="+1"
+                aria-label="下一個語言"
+                data-i18n-aria-label="language.next"
+              >
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </li>
+
+          <li class="nav-item theme-switch-item">
+            <!-- 桌面版：貓掌燈 -->
+            <div class="lamp-switch d-none d-lg-flex">
+              <button
+                class="lamp-switch__button"
+                id="themeToggle"
+                type="button"
+                aria-label="Toggle color theme"
+                aria-pressed="false"
+                data-i18n-aria-label="theme.toggle"
+                title="拉下燈繩切換主題"
+                data-i18n-title="theme.lamp.tooltip"
+              >
+                <svg
+  class="lamp-switch__svg"
+  viewBox="0 0 80 140"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  focusable="false"
+>
+  <circle class="lamp-glow" cx="40" cy="34" r="43" />
+  <line class="lamp-switch__cord-top" x1="40" y1="0" x2="40" y2="12" />
+  <path
+    class="lamp-switch__shade"
+    d="M22 12 L58 12 L68 35 Q69 40 63 40 L17 40 Q11 40 12 35 Z"
+  />
+  <ellipse class="lamp-switch__rim" cx="40" cy="40" rx="23" ry="5" />
+  <g class="chain-container" id="pullChainGroup">
+    <line class="lamp-switch__chain" x1="40" y1="42" x2="40" y2="85" />
+    <circle class="lamp-switch__connector" cx="40" cy="87" r="3" />
+    <g class="cat-paw">
+      <path
+        class="cat-paw__arm"
+        d="
+          M27 136
+          L27 116
+          C27 105 31 98 36 95
+          C38 94 42 94 44 95
+          C49 98 53 105 53 116
+          L53 136
+          Z
+        "
+      />
+
+      <!-- 肉球 -->
+      <ellipse class="cat-paw__pad" cx="40" cy="112" rx="8" ry="6" />
+      <!-- 貓掌指頭 -->
+      <ellipse class="cat-paw__toe" cx="30" cy="104" rx="3.5" ry="4.5" />
+      <ellipse class="cat-paw__toe" cx="36.5" cy="101" rx="3.5" ry="4.5" />
+      <ellipse class="cat-paw__toe" cx="43.5" cy="101" rx="3.5" ry="4.5" />
+      <ellipse class="cat-paw__toe" cx="50" cy="104" rx="3.5" ry="4.5" />
+    </g>
+  </g>
+</svg>
+
+                <span class="visually-hidden" data-i18n="theme.toggle">
+                  切換深色與淺色模式
+                </span>
+              </button>
+            </div>
+            <!-- 手機版：主題選擇器 -->
+            <div class="mobile-choice d-lg-none" id="mobileThemeChoice">
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-theme-step="-1"
+                aria-label="Previous theme"
+                data-i18n-aria-label="theme.previous"
+              >
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                class="mobile-choice__current"
+                id="mobileThemeCurrent"
+                aria-live="polite"
+              >
+                淺色模式
+              </button>
+
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-theme-step="1"
+                aria-label="Next theme"
+                data-i18n-aria-label="theme.next"
+              >
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+
+    <main class="flex-grow-1"><article class="container article-container py-5">
+    <a href="/blog/" class="back-link">
+        <i class="bi bi-arrow-left"></i> <span data-i18n="post.back">ALL NOTES</span>
+    </a>
+    <header class="article-header">
+        <p class="eyebrow">LAB NOTES / 2026.12.09</p>
+        <h1>雜湊演算法 | 幫每份資料貼上專屬「指紋標籤」</h1>
+        
+        <div class="article-tags">
+            
+                <a href="/tags/%E9%9B%9C%E6%B9%8A%E6%BC%94%E7%AE%97%E6%B3%95/">雜湊演算法</a>
+            
+                <a href="/tags/%E6%BC%94%E7%AE%97%E6%B3%95/">演算法</a>
+            
+                <a href="/tags/%E8%B3%87%E6%96%99%E7%B5%90%E6%A7%8B/">資料結構</a>
+            
+                <a href="/tags/%E8%B3%87%E8%A8%8A%E5%AE%89%E5%85%A8/">資訊安全</a>
+            
+        </div>
+    </header>
+
+    <div class="article-content"><p>雜湊演算法（Hash Algorithm）」的核心概念就是：把任何長度的資料，透過一套固定規則，轉成一串固定長度的「摘要」或「編號」。</p>
+<p>想像一間超大型的倉庫，裡面有幾萬個包裹。如果每次找東西都要從第一排走到最後一排翻找，一定會找到懷疑人生；但如果能根據編號，立刻算出它應該放在哪一個櫃子、哪一層，找東西就會快上許多。雜湊演算法在電腦科學裡扮演的就是類似「快速定位」與「資料指紋」的角色。</p>
+<h2 id="雜湊演算法在做什麼？用「果汁機」來比喻"><a href="#雜湊演算法在做什麼？用「果汁機」來比喻" class="headerlink" title="雜湊演算法在做什麼？用「果汁機」來比喻"></a>雜湊演算法在做什麼？用「果汁機」來比喻</h2><p>可以把 <strong>雜湊函式（Hash Function）</strong> 想像成一台特別的「資料果汁機」。</p>
+<ul>
+<li><p><strong>不管丟進去多大的水果（輸入 Input）</strong>：可能是短短幾個字的密碼 123456，也可能是一整本小說，甚至是一部幾 GB 的影片檔案。</p>
+</li>
+<li><p><strong>出來都是固定杯子的大小（輸出 Output）</strong>：輸出的結果 <strong>長度通常是固定的</strong>（例如 64 個十六進位字元），這串結果常被稱為 <code>雜湊值（Hash Value）</code>、<code>摘要（Digest）</code> 或 <code>資料指紋</code>。</p>
+</li>
+</ul>
+<h2 id="雜湊演算法具備幾個重要特性"><a href="#雜湊演算法具備幾個重要特性" class="headerlink" title="雜湊演算法具備幾個重要特性"></a>雜湊演算法具備幾個重要特性</h2><h3 id="1-確定性（Deterministic）"><a href="#1-確定性（Deterministic）" class="headerlink" title="1. 確定性（Deterministic）"></a>1. 確定性（Deterministic）</h3><p>同樣的輸入丟進去，永遠會得到一模一樣的輸出。今天算出來是這樣，明天再算一次、換一台電腦算，結果都一樣。</p>
+<h3 id="2-雪崩效應（Avalanche-Effect）"><a href="#2-雪崩效應（Avalanche-Effect）" class="headerlink" title="2. 雪崩效應（Avalanche Effect）"></a>2. 雪崩效應（Avalanche Effect）</h3><p>輸入只要改動一丁點（例如把句子裡的一個逗號改成句號，或密碼多加一個空白），輸出的雜湊值就會變得面目全非，看不出關聯。</p>
+<h3 id="3-單向性／不可逆（One-way）"><a href="#3-單向性／不可逆（One-way）" class="headerlink" title="3. 單向性／不可逆（One-way）"></a>3. 單向性／不可逆（One-way）</h3><p>從「原始資料」算出「雜湊值」很快，但反過來想從「雜湊值」硬猜或推回「原始資料」，在計算上是極度困難甚至不可行的（特別是加密級雜湊演算法）。</p>
+<h3 id="4-快速計算"><a href="#4-快速計算" class="headerlink" title="4. 快速計算"></a>4. 快速計算</h3><p>算出一份資料的雜湊值速度很快，適合大量比對與查表。</p>
+<h2 id="雜湊演算法的兩大常見領域"><a href="#雜湊演算法的兩大常見領域" class="headerlink" title="雜湊演算法的兩大常見領域"></a>雜湊演算法的兩大常見領域</h2><h3 id="1-資料結構：雜湊表（Hash-Table-Map-物件）"><a href="#1-資料結構：雜湊表（Hash-Table-Map-物件）" class="headerlink" title="1. 資料結構：雜湊表（Hash Table &#x2F; Map &#x2F; 物件）"></a>1. 資料結構：雜湊表（Hash Table &#x2F; Map &#x2F; 物件）</h3><p>在寫程式時，常常需要用「鍵（Key）」快速找到對應的「值（Value）」，例如用學號查成績、用商品 ID 查價格。<br>雜湊表會先用雜湊函式把 Key 算成一個索引位置，直接跳到對應的儲存格拿資料，平均查詢速度非常快（時間複雜度常以 <code>$O(1)$</code> 表示）。</p>
+<p><strong>什麼是「雜湊碰撞（Hash Collision）」？</strong><br>因為輸入可能是無限多種，但輸出的固定長度空間是有限的，所以偶爾會發生 <strong>「兩個不同的輸入，算出了一樣的雜湊值」</strong>，這就叫做 <strong>「雜湊碰撞」</strong>。成熟的雜湊表都會有處理碰撞的機制（例如在同一個位置串接多個項目，或重新調整容量）。</p>
+<h3 id="2-資訊安全與檔案驗證：密碼儲存、檔案完整性檢查"><a href="#2-資訊安全與檔案驗證：密碼儲存、檔案完整性檢查" class="headerlink" title="2. 資訊安全與檔案驗證：密碼儲存、檔案完整性檢查"></a>2. 資訊安全與檔案驗證：密碼儲存、檔案完整性檢查</h3><p>在資安與檔案傳輸領域，雜湊值就像是檔案的「數位指紋」：</p>
+<ul>
+<li><p><strong>檢查檔案有沒有損毀或被偷改</strong>：下載軟體或大型檔案時，官網常會附上一串 <code>SHA-256</code> 雜湊值。我們下載完後在自己電腦算一次雜湊值，<strong>如果兩個完全一樣，代表檔案完整無缺</strong>；只要少了一個位元組，雜湊值就會完全不同。</p>
+</li>
+<li><p><strong>儲存使用者密碼</strong>：正規系統通常不會把明文密碼直接存進資料庫，而是經過<strong>雜湊處理</strong>（實務上還會加上 <strong>「加鹽（Salt）」</strong> 與 <strong>慢速雜湊演算法</strong>，例如 <code>bcrypt</code>、<code>Argon2</code>，來提高破解難度）。</p>
+</li>
+</ul>
+<h2 id="常見的雜湊家族與演算法名稱"><a href="#常見的雜湊家族與演算法名稱" class="headerlink" title="常見的雜湊家族與演算法名稱"></a>常見的雜湊家族與演算法名稱</h2><h3 id="MD5-SHA-1"><a href="#MD5-SHA-1" class="headerlink" title="MD5 &#x2F; SHA-1"></a>MD5 &#x2F; SHA-1</h3><p>比較早期的演算法。速度很快，但因為已經被發現存在碰撞漏洞，不建議再拿來做密碼或高安全性簽章，偶爾只會在非資安的檔案校驗或簡易識別看到。</p>
+<h3 id="SHA-2-家族（如-SHA-256、SHA-512）-SHA-3"><a href="#SHA-2-家族（如-SHA-256、SHA-512）-SHA-3" class="headerlink" title="SHA-2 家族（如 SHA-256、SHA-512） &#x2F; SHA-3"></a>SHA-2 家族（如 SHA-256、SHA-512） &#x2F; SHA-3</h3><p>目前主流的安全雜湊標準，廣泛用於 <strong>檔案校驗</strong>、<strong>數位簽章</strong>、<strong>版本控管</strong> 與 <strong>區塊鏈</strong> 等領域。</p>
+<h3 id="專用密碼雜湊（如-bcrypt、scrypt、Argon2）"><a href="#專用密碼雜湊（如-bcrypt、scrypt、Argon2）" class="headerlink" title="專用密碼雜湊（如 bcrypt、scrypt、Argon2）"></a>專用密碼雜湊（如 bcrypt、scrypt、Argon2）</h3><p>專門用來保護密碼，刻意設計得比較耗時、耗記憶體，用來對抗暴力破解。</p>
+<h2 id="最常搞混的-2-個觀念"><a href="#最常搞混的-2-個觀念" class="headerlink" title="最常搞混的 2 個觀念"></a>最常搞混的 2 個觀念</h2><h3 id="1-「雜湊（Hashing）」不是「加密（Encryption）」"><a href="#1-「雜湊（Hashing）」不是「加密（Encryption）」" class="headerlink" title="1. 「雜湊（Hashing）」不是「加密（Encryption）」"></a>1. 「雜湊（Hashing）」不是「加密（Encryption）」</h3><ul>
+<li><p><strong>加密</strong> 是 <strong>雙向的</strong>，有正確的「金鑰（Key）」就能把密文還原回原本的內容（像把信鎖進保險箱，有鑰匙就能打開）。</p>
+</li>
+<li><p><strong>雜湊</strong> 是 <strong>單向的摘要轉換</strong>，目的是比對、驗證或快速索引，不是為了「解開還原」。</p>
+</li>
+</ul>
+<h3 id="2-雜湊值變長，不代表原始檔案變大了"><a href="#2-雜湊值變長，不代表原始檔案變大了" class="headerlink" title="2. 雜湊值變長，不代表原始檔案變大了"></a>2. 雜湊值變長，不代表原始檔案變大了</h3><p>不管原始文字是 5 個字還是一萬個字，經過同一個雜湊函式後，產出的雜湊值長度是固定的。它只是一份「指紋摘要」，並不是把整份資料壓縮打包在裡面。</p>
+</div>
+
+    
+
+    
+
+    <div class="article-end">
+        <a href="/blog/" class="text-link"><span data-i18n="latest.all">所有筆記</span>
+        <i class="bi-carrot-arrow"></i>
+        </a>
+    </div>
+</article>
+</main>
+
+    <footer class="site-footer mt-5">
+  <div
+    class="container py-4 d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3"
+  >
+    <!-- 品牌與標語 -->
+    <div>
+      <a class="brand-mark text-decoration-none" href="/">
+        <img src="/images/logo.webp" alt="logo" />
+        <span>Aria's CarrotLab</span>
+      </a>
+      <p class="small muted mb-0 mt-2" data-i18n="footer.note">
+        保持好奇，持續探索。
+      </p>
+    </div>
+
+    <!-- 聯絡方式、隱私權政策與版權 -->
+    <div class="footer-info">
+      <div class="footer-links">
+        <a href="mailto:aria.carrotlab@gmail.com" class="footer-contact me-2">
+          <i class="bi bi-envelope me-1"></i>
+          <span data-i18n="footer.contact" class="small">聯絡我</span>
+        </a>
+
+        <a
+          class="footer-policy-link small text-decoration-none"
+          href="/privacy-policy/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span data-i18n="footer.privacy" class="small">隱私權政策</span>
+        </a>
+      </div>
+      <span class="footer-copyright small muted">
+        Copyright © 2026 Aria's CarrotLab
+      </span>
+    </div>
+  </div>
+</footer>
+<!--axios JS-->
+<script src="https://cdn.jsdelivr.net/npm/axios@1.20.0/dist/axios.min.js"></script>
+
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- 語系字典：先載入 -->
+    <script src="/js/i18n/zh-TW.js?v=0c6232d5e9"></script>
+
+    <script src="/js/i18n/en.js?v=0c1bace3d2"></script>
+
+    <script src="/js/i18n/ja.js?v=22e0e8fd9b"></script>
+
+    <!-- 語系切換管理 -->
+    <script src="/js/i18n.js?v=65d1c54ea2"></script>
+
+    <!-- 網站其他互動 -->
+    <script src="/js/main.js?v=024f4342ce"></script>
+
+    <!-- playground -->
+    <script
+      src="/js/playground.js?v=580cbf2152"
+      defer
+    ></script>
+  </body>
+</html>
