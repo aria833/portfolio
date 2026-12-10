@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="zh-Hant" data-bs-theme="light">
+  <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- 基本 SEO 資訊 -->
+  <title>SHA-256 | 資安與檔案界的防偽封條 — ARIA&#39;S CARROTLAB</title>
+  
+  <meta
+    name="description"
+    content="上一篇 聊到「雜湊演算法」時，有提到目前主流的安全雜湊標準其中一個是 SHA-256 ，下載軟體時有時候旁邊會附一串 SHA-256 校驗碼、講到區塊鏈或資安憑證也會提到它。 可以把 SHA-256 想像成「資安與檔案界的防偽封條」。只要原檔被動過任何一個小細節，封條上的編號就會瞬間改變，可以馬上辨識出來。 SHA-2"
+  />
+  <meta name="author" content="Aria" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- 標準網址 -->
+  <link
+    rel="canonical"
+    href="https://portfolio.aria-carrotlab.com/2026/12/10/post-089/"
+  />
+
+  <!-- Favicon & 裝置圖示 -->
+  <link
+    rel="icon"
+    type="image/png"
+    sizes="64x64"
+    href="/favicon.png?v=2"
+  />
+  <link rel="apple-touch-icon" href="/images/logo.webp" />
+
+  <!-- Open Graph (FB, Line, Discord 等社群分享卡片) -->
+  <meta
+    property="og:type"
+    content="article"
+  />
+  <meta
+    property="og:title"
+    content="SHA-256 | 資安與檔案界的防偽封條 — ARIA&#39;S CARROTLAB"
+  />
+  <meta
+    property="og:description"
+    content="上一篇 聊到「雜湊演算法」時，有提到目前主流的安全雜湊標準其中一個是 SHA-256 ，下載軟體時有時候旁邊會附一串 SHA-256 校驗碼、講到區塊鏈或資安憑證也會提到它。 可以把 SHA-256 想像成「資安與檔案界的防偽封條」。只要原檔被動過任何一個小細節，封條上的編號就會瞬間改變，可以馬上辨識出來。 SHA-2"
+  />
+  <meta property="og:url" content="https://portfolio.aria-carrotlab.com/2026/12/10/post-089/" />
+  <meta property="og:site_name" content="ARIA&#39;S CARROTLAB" />
+  <meta
+    property="og:image"
+    content="https://portfolio.aria-carrotlab.com/images/og-image.webp"
+  />
+  <meta property="og:locale" content="zh_TW" />
+
+  <!-- Twitter Card (X 社群分享) -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta
+    name="twitter:title"
+    content="SHA-256 | 資安與檔案界的防偽封條 — ARIA&#39;S CARROTLAB"
+  />
+  <meta
+    name="twitter:description"
+    content="上一篇 聊到「雜湊演算法」時，有提到目前主流的安全雜湊標準其中一個是 SHA-256 ，下載軟體時有時候旁邊會附一串 SHA-256 校驗碼、講到區塊鏈或資安憑證也會提到它。 可以把 SHA-256 想像成「資安與檔案界的防偽封條」。只要原檔被動過任何一個小細節，封條上的編號就會瞬間改變，可以馬上辨識出來。 SHA-2"
+  />
+  <meta
+    name="twitter:image"
+    content="https://portfolio.aria-carrotlab.com/images/og-image.webp"
+  />
+
+  <!-- GEO / AI 搜尋最佳化：Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Aria",
+      "jobTitle": "Product Designer",
+      "url": "https://portfolio.aria-carrotlab.com",
+      "knowsAbout": ["Product Design", "JavaScript", "UI/UX Design"],
+      "description": "記錄在程式、UI/UX、產品設計與 AI 領域的學習筆記，整理所學並持續累積自己的知識。"
+    }
+  </script>
+
+  
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BlogPosting","headline":"SHA-256 | 資安與檔案界的防偽封條","description":"上一篇 聊到「雜湊演算法」時，有提到目前主流的安全雜湊標準其中一個是 SHA-256 ，下載軟體時有時候旁邊會附一串 SHA-256 校驗碼、講到區塊鏈或資安憑證也會提到它。 可以把 SHA-256 想像成「資安與檔案界的防偽封條」。只要原檔被動過任何一個小細節，封條上的編號就會瞬間改變，可以馬上辨識出來。 SHA-2","datePublished":"2026-12-10T00:19:08+08:00","dateModified":"2026-12-10T23:10:52+08:00","author":{"@type":"Person","name":"Aria"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://portfolio.aria-carrotlab.com/2026/12/10/post-089/"},"image":"https://portfolio.aria-carrotlab.com/images/og-image.webp"}
+  </script>
+  
+
+  <!-- 外部資源載入 (CSS / Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/base.css?v=4f9035271f"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/pages.css?v=40d8b09012"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/motion-responsive.css?v=a57391ffd0"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/blog.css?v=f2653b820e"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/project-details.css?v=63bbdf71d9"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/project-bloom.css?v=0a9c0882ac"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/tasktimer.css?v=f9f0830ede"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/project-carrotlab.css?v=cbcb7df662"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/playground.css?v=d0e0d9ec24"
+  />
+  
+
+  <!-- Google tag (gtag.js) -->
+  <script
+    async
+    src="https://www.googletagmanager.com/gtag/js?id=G-SZD9X7XMWG"
+  ></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag("js", new Date());
+    gtag("config", "G-SZD9X7XMWG");
+  </script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+  <body class="d-flex flex-column min-vh-100">
+    <header class="site-header sticky-top">
+  <nav class="navbar navbar-expand-lg py-3">
+    <div class="container">
+      <!-- icon -->
+      <a class="navbar-brand brand-mark" href="/">
+        <img src="/images/logo.webp" alt="logo" />
+        <span>Aria's CarrotLab</span>
+      </a>
+      <!-- 小燈牌 -->
+      <div class="lab-status mb-0 d-none d-lg-block">
+        <span class="lab-status__light"></span>
+        <span class="lab-status__text">LAB STATUS:</span>
+        <span class="lab-status__value">OPEN</span>
+      </div>
+
+      <!-- 導覽列 -->
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#siteNav"
+        aria-controls="siteNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="siteNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="home"
+              href="/"
+              data-i18n="nav.home"
+              >首頁</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="notes"
+              href="/blog/"
+              data-i18n="nav.notes"
+              >學習筆記</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="projects"
+              href="/projects/"
+              data-i18n="nav.projects"
+              >作品</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="playground"
+              href="/playground/"
+              data-i18n="nav.playground"
+              >小小嘗試</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="about"
+              href="/about/"
+              data-i18n="nav.about"
+              >關於</a
+            >
+          </li>
+          <li
+            class="nav-item language-switch-item d-flex gap-2 ms-lg-2 mt-3 mt-lg-0 me-lg-5"
+          >
+            <!-- 桌面版語系選單 -->
+            <div class="dropdown d-none d-lg-block">
+              <button
+                class="icon-button"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                aria-label="Choose language"
+                data-i18n-aria-label="language.choose"
+              >
+                <i class="bi bi-translate" aria-hidden="true"></i>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                  <button class="dropdown-item" type="button" data-lang="zh-TW">
+                    繁體中文
+                  </button>
+                </li>
+                <li>
+                  <button class="dropdown-item" type="button" data-lang="en">
+                    English
+                  </button>
+                </li>
+                <li>
+                  <button class="dropdown-item" type="button" data-lang="ja">
+                    日本語
+                  </button>
+                </li>
+              </ul>
+            </div>
+            <!-- 手機版語系選擇器 -->
+            <div class="mobile-choice d-lg-none" id="mobileLanguageChoice">
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-language-step="-1"
+                aria-label="上一個語言"
+                data-i18n-aria-label="language.previous"
+              >
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                class="mobile-choice__current"
+                id="mobileLanguageCurrent"
+                aria-live="polite"
+              >
+                繁體中文
+              </button>
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-language-step="+1"
+                aria-label="下一個語言"
+                data-i18n-aria-label="language.next"
+              >
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </li>
+
+          <li class="nav-item theme-switch-item">
+            <!-- 桌面版：貓掌燈 -->
+            <div class="lamp-switch d-none d-lg-flex">
+              <button
+                class="lamp-switch__button"
+                id="themeToggle"
+                type="button"
+                aria-label="Toggle color theme"
+                aria-pressed="false"
+                data-i18n-aria-label="theme.toggle"
+                title="拉下燈繩切換主題"
+                data-i18n-title="theme.lamp.tooltip"
+              >
+                <svg
+  class="lamp-switch__svg"
+  viewBox="0 0 80 140"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  focusable="false"
+>
+  <circle class="lamp-glow" cx="40" cy="34" r="43" />
+  <line class="lamp-switch__cord-top" x1="40" y1="0" x2="40" y2="12" />
+  <path
+    class="lamp-switch__shade"
+    d="M22 12 L58 12 L68 35 Q69 40 63 40 L17 40 Q11 40 12 35 Z"
+  />
+  <ellipse class="lamp-switch__rim" cx="40" cy="40" rx="23" ry="5" />
+  <g class="chain-container" id="pullChainGroup">
+    <line class="lamp-switch__chain" x1="40" y1="42" x2="40" y2="85" />
+    <circle class="lamp-switch__connector" cx="40" cy="87" r="3" />
+    <g class="cat-paw">
+      <path
+        class="cat-paw__arm"
+        d="
+          M27 136
+          L27 116
+          C27 105 31 98 36 95
+          C38 94 42 94 44 95
+          C49 98 53 105 53 116
+          L53 136
+          Z
+        "
+      />
+
+      <!-- 肉球 -->
+      <ellipse class="cat-paw__pad" cx="40" cy="112" rx="8" ry="6" />
+      <!-- 貓掌指頭 -->
+      <ellipse class="cat-paw__toe" cx="30" cy="104" rx="3.5" ry="4.5" />
+      <ellipse class="cat-paw__toe" cx="36.5" cy="101" rx="3.5" ry="4.5" />
+      <ellipse class="cat-paw__toe" cx="43.5" cy="101" rx="3.5" ry="4.5" />
+      <ellipse class="cat-paw__toe" cx="50" cy="104" rx="3.5" ry="4.5" />
+    </g>
+  </g>
+</svg>
+
+                <span class="visually-hidden" data-i18n="theme.toggle">
+                  切換深色與淺色模式
+                </span>
+              </button>
+            </div>
+            <!-- 手機版：主題選擇器 -->
+            <div class="mobile-choice d-lg-none" id="mobileThemeChoice">
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-theme-step="-1"
+                aria-label="Previous theme"
+                data-i18n-aria-label="theme.previous"
+              >
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                class="mobile-choice__current"
+                id="mobileThemeCurrent"
+                aria-live="polite"
+              >
+                淺色模式
+              </button>
+
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-theme-step="1"
+                aria-label="Next theme"
+                data-i18n-aria-label="theme.next"
+              >
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+
+    <main class="flex-grow-1"><article class="container article-container py-5">
+    <a href="/blog/" class="back-link">
+        <i class="bi bi-arrow-left"></i> <span data-i18n="post.back">ALL NOTES</span>
+    </a>
+    <header class="article-header">
+        <p class="eyebrow">LAB NOTES / 2026.12.10</p>
+        <h1>SHA-256 | 資安與檔案界的防偽封條</h1>
+        
+        <div class="article-tags">
+            
+                <a href="/tags/SHA-256/">SHA-256</a>
+            
+                <a href="/tags/%E9%9B%9C%E6%B9%8A%E6%BC%94%E7%AE%97%E6%B3%95/">雜湊演算法</a>
+            
+                <a href="/tags/%E8%B3%87%E8%A8%8A%E5%AE%89%E5%85%A8/">資訊安全</a>
+            
+        </div>
+    </header>
+
+    <div class="article-content"><p><a href="https://portfolio.aria-carrotlab.com/2026/12/09/post-088/">上一篇</a> 聊到「雜湊演算法」時，有提到目前主流的安全雜湊標準其中一個是 SHA-256 ，下載軟體時有時候旁邊會附一串 SHA-256 校驗碼、講到區塊鏈或資安憑證也會提到它。</p>
+<p>可以把 SHA-256 想像成「資安與檔案界的防偽封條」。只要原檔被動過任何一個小細節，封條上的編號就會瞬間改變，可以馬上辨識出來。</p>
+<h2 id="SHA-256-是什麼？"><a href="#SHA-256-是什麼？" class="headerlink" title="SHA-256 是什麼？"></a>SHA-256 是什麼？</h2><p><code>SHA</code> 是 <strong>Secure Hash Algorithm（安全雜湊演算法）</strong> 的縮寫，由美國國家安全局設計、美國國家標準與技術研究院（NIST）發布，屬於 <strong>SHA-2</strong> 家族的一員；後面的 <code>256</code>，則代表它產出的雜湊值固定是 <code>256 位元（bits）</code>。</p>
+<p>如果用我們平常比較熟悉的表示法來看這串結果：</p>
+<ul>
+<li><p><strong>二進位</strong>：256 個 0 或 1。</p>
+</li>
+<li><p><strong>十六進位（Hex）</strong>：每 <code>4</code> 個位元可以合寫成 <code>1</code> 個十六進位字元（<code>0–9</code> 或 <code>a–f</code>），所以 <strong>256 ÷ 4 &#x3D; 64 個字元</strong>。</p>
+</li>
+</ul>
+<p>也就是說，不管丟進去的是短短一個字 <code>hi</code>，還是一整部幾 GB 的高清影片，經過 SHA-256 計算後，都會變成一串 <strong>固定 64 個字元的十六進位字串</strong>（例如 3639efcd08abb273b1619e4ab992729238e5f936788e1d86a2f158c3413d375b）。</p>
+<h2 id="SHA-256-的-3-個關鍵特性"><a href="#SHA-256-的-3-個關鍵特性" class="headerlink" title="SHA-256 的 3 個關鍵特性"></a>SHA-256 的 3 個關鍵特性</h2><h3 id="1-輸出長度永遠固定（64-個十六進位字元）"><a href="#1-輸出長度永遠固定（64-個十六進位字元）" class="headerlink" title="1. 輸出長度永遠固定（64 個十六進位字元）"></a>1. 輸出長度永遠固定（64 個十六進位字元）</h3><p>不會因為檔案很大就變得很長，方便比對與儲存。</p>
+<h3 id="2-改一個字就整串變樣（雪崩效應）"><a href="#2-改一個字就整串變樣（雪崩效應）" class="headerlink" title="2. 改一個字就整串變樣（雪崩效應）"></a>2. 改一個字就整串變樣（雪崩效應）</h3><p>輸入只從 <code>0000</code> 改成 <code>0001</code>，輸出的雜湊值就會完全改觀，肉眼看不出兩者有什麼關聯。</p>
+<h3 id="3-算出來容易、反推回去極難"><a href="#3-算出來容易、反推回去極難" class="headerlink" title="3. 算出來容易、反推回去極難"></a>3. 算出來容易、反推回去極難</h3><p>要從原始資料算出 <code>SHA-256</code> 非常快；但反過來想從一串 64 字元的雜湊值硬猜原本的內容，在現有算力下幾乎是不可能的任務。</p>
+<h2 id="日常與開發中最常見的-4-種應用"><a href="#日常與開發中最常見的-4-種應用" class="headerlink" title="日常與開發中最常見的 4 種應用"></a>日常與開發中最常見的 4 種應用</h2><h3 id="1-下載檔案時，確認「有沒有被改過或下載不完整」"><a href="#1-下載檔案時，確認「有沒有被改過或下載不完整」" class="headerlink" title="1. 下載檔案時，確認「有沒有被改過或下載不完整」"></a>1. 下載檔案時，確認「有沒有被改過或下載不完整」</h3><p>很多人下載安裝檔、映像檔或壓縮檔時，網站旁邊會提供一組 SHA-256 值。</p>
+<p>當我們在自己電腦上對下載好的檔案算一次 SHA-256，跟官網公布的值逐字比對。<strong>只要一模一樣，就代表檔案完整且未被竄改</strong>；如果連下載中斷漏掉一點點資料，算出來的值就會完全不同。</p>
+<h3 id="2-Git-版本控管與資料識別"><a href="#2-Git-版本控管與資料識別" class="headerlink" title="2. Git 版本控管與資料識別"></a>2. Git 版本控管與資料識別</h3><p>在寫程式用的 Git 版控系統裡，每一次提交（Commit）或物件內容都會透過類似的雜湊機制產生專屬編號。這樣一來，系統就能精準辨識「這份內容到底有沒有變過」，不會搞混。</p>
+<h3 id="3-區塊鏈與數位簽章的基礎積木"><a href="#3-區塊鏈與數位簽章的基礎積木" class="headerlink" title="3. 區塊鏈與數位簽章的基礎積木"></a>3. 區塊鏈與數位簽章的基礎積木</h3><p>在區塊鏈、加密貨幣或數位憑證（如 HTTPS 網站憑證）中，SHA-256 常被用來把交易紀錄、區塊資料或憑證內容打包成固定長度的摘要，再搭配其他密碼學機制確保資料難以偽造。</p>
+<h3 id="4-輔助比對資料（例如檢查兩份文字或檔案是否完全相同）"><a href="#4-輔助比對資料（例如檢查兩份文字或檔案是否完全相同）" class="headerlink" title="4. 輔助比對資料（例如檢查兩份文字或檔案是否完全相同）"></a>4. 輔助比對資料（例如檢查兩份文字或檔案是否完全相同）</h3><p>如果手邊有兩份很長的文件或設定檔，想快速知道它們內容是不是 100% 一樣，不用一行一行慢慢看，直接比對各自的 SHA-256 雜湊值就能快速判斷。</p>
+<h2 id="需要注意的兩個地方"><a href="#需要注意的兩個地方" class="headerlink" title="需要注意的兩個地方"></a>需要注意的兩個地方</h2><h3 id="1-存「使用者密碼」時，不能只靠單純的-SHA-256"><a href="#1-存「使用者密碼」時，不能只靠單純的-SHA-256" class="headerlink" title="1. 存「使用者密碼」時，不能只靠單純的 SHA-256"></a>1. 存「使用者密碼」時，不能只靠單純的 SHA-256</h3><p>雖然 SHA-256 很安全，但它的設計特色之一是「算得很快」。對駭客來說，如果密碼只有用單純的 SHA-256 算一次，搭配 GPU 算力與常見密碼字典，還是有可能用「暴力猜測」硬試出來。</p>
+<p>因此，實務上儲存使用者密碼時，通常會改用專門設計來 <strong>「刻意變慢、提高成本」</strong> 的密碼雜湊演算法（例如 <code>bcrypt</code>、<code>Argon2</code>），並搭配隨機的「鹽（Salt）」。</p>
+<h3 id="2-SHA-256-是「驗證指紋」，不是「加密保險箱」"><a href="#2-SHA-256-是「驗證指紋」，不是「加密保險箱」" class="headerlink" title="2. SHA-256 是「驗證指紋」，不是「加密保險箱」"></a>2. SHA-256 是「驗證指紋」，不是「加密保險箱」</h3><p>SHA-256 算出來的是一串摘要，不能拿鑰匙「解密」還原回原本的檔案。如果需求是「把機密檔案加密，之後還要解開來看」，那要用的是 <strong>加密演算法</strong>，而不是 SHA-256。</p>
+</div>
+
+    
+
+    
+    <section
+        class="related-posts section-pad mb-0"
+        aria-labelledby="related-posts-title"
+    >
+        <div class="container">
+        <!-- 區塊標題 -->
+        <div
+            class="section-heading mb-0 d-flex justify-content-between align-items-end gap-3"
+        >
+            <div>
+            <p class="eyebrow" data-i18n="post.keepExploring">KEEP EXPLORING</p>
+            <h2 id="related-posts-title">
+                <span data-i18n="post.relatedTitle">相關筆記</span><span class="title-dot">.</span>
+            </h2>
+            <p class="muted mt-2" data-i18n="post.relatedCopy">
+                繼續探索其他有趣的學習紀錄。
+            </p>
+            </div>
+            <span class="related-posts-count" data-i18n="post.relatedLabel">
+            RELATED NOTES
+            </span>
+        </div>
+
+        <!-- 相關文章卡片 -->
+        <div class="related-posts-track row g-4 mt-2">
+            
+            <div class="related-posts-slide col-12 col-md-6 ">
+                <article class="post-card h-100">
+                <a
+                    class="post-card-main-link"
+                    href="/2026/12/09/post-088/"
+                    aria-label="閱讀文章：雜湊演算法 | 幫每份資料貼上專屬「指紋標籤」"
+                ></a>
+                <div class="post-card-inner">
+                    <!-- 文章編號與日期 -->
+                    <div class="post-card-top">
+                    <span class="post-index">
+                        088
+                    </span>
+                    <time
+                        class="post-date"
+                        datetime="2026-12-08T16:03:15.000Z"
+                    >
+                        2026.12.09
+                    </time>
+                    </div>
+                    <!-- 文章標題、摘要與標籤 -->
+                    <div class="post-card-body">
+                    <h3 class="post-card-title">
+                        <a
+                        class="post-card-title-link"
+                        href="/2026/12/09/post-088/"
+                        >
+                        雜湊演算法 | 幫每份資料貼上專屬「指紋標籤」
+                        </a>
+                    </h3>
+                    <p class="post-card-excerpt">
+                        
+                        雜湊演算法（Hash Algorithm）」的核心概念就是：把任何長度的資料，透過一套固定規則，轉成一串固定長度的「摘要」或「編號」。 想像一間超大型的倉庫，裡面有幾萬個包裹。如果每次找東西都要從第一排走到最後一排翻找，一定會找到懷疑人生；但如果能根據編號，立刻算出它應該放在哪一個櫃子、哪一層，找東…
+                    </p>
+                    <!-- 文章標籤 -->
+                    
+                        <div class="post-card-tags">
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/%E9%9B%9C%E6%B9%8A%E6%BC%94%E7%AE%97%E6%B3%95/"
+                            >
+                            雜湊演算法
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/%E8%B3%87%E8%A8%8A%E5%AE%89%E5%85%A8/"
+                            >
+                            資訊安全
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/%E6%BC%94%E7%AE%97%E6%B3%95/"
+                            >
+                            演算法
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/%E8%B3%87%E6%96%99%E7%B5%90%E6%A7%8B/"
+                            >
+                            資料結構
+                            </a>
+                        
+                        </div>
+                    
+                    </div>
+                    <!-- 閱讀文章 -->
+                    <div class="post-card-bottom">
+                    <a
+                        class="post-card-read-link"
+                        href="/2026/12/09/post-088/"
+                    >
+                        <span data-i18n="post.readNote">READ</span>
+                        <i class="bi-carrot-arrow"></i>
+                    </a>
+                    </div>
+                </div>
+                </article>
+            </div>
+            
+            <div class="related-posts-slide col-12 col-md-6 ">
+                <article class="post-card h-100">
+                <a
+                    class="post-card-main-link"
+                    href="/2026/12/07/post-086/"
+                    aria-label="閱讀文章：版本管理 | Hexo 網站資源快取管理：使用 SHA-256 自動產生 CSS 與 JS 版本號"
+                ></a>
+                <div class="post-card-inner">
+                    <!-- 文章編號與日期 -->
+                    <div class="post-card-top">
+                    <span class="post-index">
+                        086
+                    </span>
+                    <time
+                        class="post-date"
+                        datetime="2026-12-07T15:00:10.000Z"
+                    >
+                        2026.12.07
+                    </time>
+                    </div>
+                    <!-- 文章標題、摘要與標籤 -->
+                    <div class="post-card-body">
+                    <h3 class="post-card-title">
+                        <a
+                        class="post-card-title-link"
+                        href="/2026/12/07/post-086/"
+                        >
+                        版本管理 | Hexo 網站資源快取管理：使用 SHA-256 自動產生 CSS 與 JS 版本號
+                        </a>
+                    </h3>
+                    <p class="post-card-excerpt">
+                        
+                        最近在更新個人網站時，發現了一個有點奇怪的問題。 有些修改在本地端看起來都很正常，畫面也沒有問題，但正式部署之後，網站卻沒有顯示最新的樣式。 一開始以為是哪裡的程式碼出了錯，於是從頭檢查修改過的檔案、CSS 設定，甚至重新確認部署流程，卻一直找不到問題。 後來試著用無痕視窗開啟網站，結果一切正常了。…
+                    </p>
+                    <!-- 文章標籤 -->
+                    
+                        <div class="post-card-tags">
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/CarrotLab/"
+                            >
+                            CarrotLab
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/Hexo/"
+                            >
+                            Hexo
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/%E8%87%AA%E5%8B%95%E7%89%88%E6%9C%AC%E8%99%9F/"
+                            >
+                            自動版本號
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/%E7%80%8F%E8%A6%BD%E5%99%A8%E5%BF%AB%E5%8F%96/"
+                            >
+                            瀏覽器快取
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/SHA-256/"
+                            >
+                            SHA-256
+                            </a>
+                        
+                        </div>
+                    
+                    </div>
+                    <!-- 閱讀文章 -->
+                    <div class="post-card-bottom">
+                    <a
+                        class="post-card-read-link"
+                        href="/2026/12/07/post-086/"
+                    >
+                        <span data-i18n="post.readNote">READ</span>
+                        <i class="bi-carrot-arrow"></i>
+                    </a>
+                    </div>
+                </div>
+                </article>
+            </div>
+            
+        </div>
+        </div>
+    </section>
+    
+
+    <div class="article-end">
+        <a href="/blog/" class="text-link"><span data-i18n="latest.all">所有筆記</span>
+        <i class="bi-carrot-arrow"></i>
+        </a>
+    </div>
+</article>
+</main>
+
+    <footer class="site-footer mt-5">
+  <div
+    class="container py-4 d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3"
+  >
+    <!-- 品牌與標語 -->
+    <div>
+      <a class="brand-mark text-decoration-none" href="/">
+        <img src="/images/logo.webp" alt="logo" />
+        <span>Aria's CarrotLab</span>
+      </a>
+      <p class="small muted mb-0 mt-2" data-i18n="footer.note">
+        保持好奇，持續探索。
+      </p>
+    </div>
+
+    <!-- 聯絡方式、隱私權政策與版權 -->
+    <div class="footer-info">
+      <div class="footer-links">
+        <a href="mailto:aria.carrotlab@gmail.com" class="footer-contact me-2">
+          <i class="bi bi-envelope me-1"></i>
+          <span data-i18n="footer.contact" class="small">聯絡我</span>
+        </a>
+
+        <a
+          class="footer-policy-link small text-decoration-none"
+          href="/privacy-policy/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span data-i18n="footer.privacy" class="small">隱私權政策</span>
+        </a>
+      </div>
+      <span class="footer-copyright small muted">
+        Copyright © 2026 Aria's CarrotLab
+      </span>
+    </div>
+  </div>
+</footer>
+<!--axios JS-->
+<script src="https://cdn.jsdelivr.net/npm/axios@1.20.0/dist/axios.min.js"></script>
+
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- 語系字典：先載入 -->
+    <script src="/js/i18n/zh-TW.js?v=cc968444b2"></script>
+
+    <script src="/js/i18n/en.js?v=9c7e03e600"></script>
+
+    <script src="/js/i18n/ja.js?v=5ade62dbce"></script>
+
+    <!-- Markdown formatting for selected translated content -->
+    <script src="/js/vendor/marked.umd.js?v=d7931d1cd7"></script>
+
+    <!-- 語系切換管理 -->
+    <script src="/js/i18n.js?v=b80593d5da"></script>
+
+    <!-- 網站其他互動 -->
+    <script src="/js/main.js?v=024f4342ce"></script>
+
+  </body>
+</html>
