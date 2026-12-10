@@ -173,20 +173,18 @@ Mobile navigation — Editorial Paper Style
     display: block;
     margin-bottom: 0.65rem;
     color: var(--muted);
-    font-family:
-      “DM Mono”,
-      monospace;
+    font-family: "DM Mono", monospace;
     font-size: 0.68rem;
     letter-spacing: 0.12em;
     text-align: center;
   }
 
   #siteNav .language-switch-item::before {
-    content: “LANGUAGE”;
+    content: "LANGUAGE";
   }
 
   #siteNav .theme-switch-item::before {
-    content: “APPEARANCE”;
+    content: "APPEARANCE";
   }
 
   /* 隱藏桌面版語言選單與檯燈 */

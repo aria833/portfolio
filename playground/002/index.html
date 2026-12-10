@@ -1,27 +1,889 @@
-
 <!doctype html>
-<html lang="zh-TW">
+<html lang="zh-Hant" data-bs-theme="light">
   <head>
-    <meta charset="UTF-8" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- 基本 SEO 資訊 -->
+  <title>TINKERING NO. 002 — ARIA&#39;S CARROTLAB</title>
+  
+  <meta
+    name="description"
+    content="記錄在程式、UI/UX、產品設計與 AI 領域的學習筆記，整理所學並持續累積自己的知識。"
+  />
+  <meta name="author" content="Aria" />
+  <meta name="robots" content="index, follow" />
 
-    <title>Rainbow Arc | CarrotLab</title>
+  <!-- 標準網址 -->
+  <link
+    rel="canonical"
+    href="/playground/002/"
+  />
 
-    <!-- p5.js -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.3/p5.min.js"></script>
+  <!-- Favicon & 裝置圖示 -->
+  <link
+    rel="icon"
+    type="image/png"
+    sizes="64x64"
+    href="/favicon.png?v=2"
+  />
+  <link rel="apple-touch-icon" href="/images/logo.webp" />
 
-    <!-- Custom Style -->
-    <link
-      rel="stylesheet"
-      href="<%- url_for('/css/style.css') %>?v=<%= asset_version('/css/style.css') %>"
-    />
-  </head>
+  <!-- Open Graph (FB, Line, Discord 等社群分享卡片) -->
+  <meta
+    property="og:type"
+    content="website"
+  />
+  <meta
+    property="og:title"
+    content="TINKERING NO. 002 — ARIA&#39;S CARROTLAB"
+  />
+  <meta
+    property="og:description"
+    content="記錄在程式、UI/UX、產品設計與 AI 領域的學習筆記，整理所學並持續累積自己的知識。"
+  />
+  <meta property="og:url" content="/playground/002/" />
+  <meta property="og:site_name" content="ARIA&#39;S CARROTLAB" />
+  <meta
+    property="og:image"
+    content="https://portfolio.aria-carrotlab.com/images/og-image.webp"
+  />
+  <meta property="og:locale" content="zh_TW" />
 
-  <body>
-    <main id="canvas-container"></main>
+  <!-- Twitter Card (X 社群分享) -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta
+    name="twitter:title"
+    content="TINKERING NO. 002 — ARIA&#39;S CARROTLAB"
+  />
+  <meta
+    name="twitter:description"
+    content="記錄在程式、UI/UX、產品設計與 AI 領域的學習筆記，整理所學並持續累積自己的知識。"
+  />
+  <meta
+    name="twitter:image"
+    content="https://portfolio.aria-carrotlab.com/images/og-image.webp"
+  />
 
-    <!-- Sketch -->
-    <script src="./sketch.js"></script>
+  <!-- GEO / AI 搜尋最佳化：Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Aria",
+      "jobTitle": "Product Designer",
+      "url": "https://portfolio.aria-carrotlab.com",
+      "knowsAbout": ["Product Design", "JavaScript", "UI/UX Design"],
+      "description": "記錄在程式、UI/UX、產品設計與 AI 領域的學習筆記，整理所學並持續累積自己的知識。"
+    }
+  </script>
+
+  
+
+  <!-- 外部資源載入 (CSS / Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/base.css?v=4f9035271f"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/pages.css?v=40d8b09012"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/motion-responsive.css?v=a57391ffd0"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/blog.css?v=f2653b820e"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/project-details.css?v=63bbdf71d9"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/project-bloom.css?v=0a9c0882ac"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/tasktimer.css?v=f9f0830ede"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/project-carrotlab.css?v=cbcb7df662"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/playground.css?v=d0e0d9ec24"
+  />
+  
+
+  <!-- Google tag (gtag.js) -->
+  <script
+    async
+    src="https://www.googletagmanager.com/gtag/js?id=G-SZD9X7XMWG"
+  ></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag("js", new Date());
+    gtag("config", "G-SZD9X7XMWG");
+  </script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+  <body class="d-flex flex-column min-vh-100">
+    <header class="site-header sticky-top">
+  <nav class="navbar navbar-expand-lg py-3">
+    <div class="container">
+      <!-- icon -->
+      <a class="navbar-brand brand-mark" href="/">
+        <img src="/images/logo.webp" alt="logo" />
+        <span>Aria's CarrotLab</span>
+      </a>
+      <!-- 小燈牌 -->
+      <div class="lab-status mb-0 d-none d-lg-block">
+        <span class="lab-status__light"></span>
+        <span class="lab-status__text">LAB STATUS:</span>
+        <span class="lab-status__value">OPEN</span>
+      </div>
+
+      <!-- 導覽列 -->
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#siteNav"
+        aria-controls="siteNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="siteNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="home"
+              href="/"
+              data-i18n="nav.home"
+              >首頁</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="notes"
+              href="/blog/"
+              data-i18n="nav.notes"
+              >學習筆記</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="projects"
+              href="/projects/"
+              data-i18n="nav.projects"
+              >作品</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="playground"
+              href="/playground/"
+              data-i18n="nav.playground"
+              >小小嘗試</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="about"
+              href="/about/"
+              data-i18n="nav.about"
+              >關於</a
+            >
+          </li>
+          <li
+            class="nav-item language-switch-item d-flex gap-2 ms-lg-2 mt-3 mt-lg-0 me-lg-5"
+          >
+            <!-- 桌面版語系選單 -->
+            <div class="dropdown d-none d-lg-block">
+              <button
+                class="icon-button"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                aria-label="Choose language"
+                data-i18n-aria-label="language.choose"
+              >
+                <i class="bi bi-translate" aria-hidden="true"></i>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                  <button class="dropdown-item" type="button" data-lang="zh-TW">
+                    繁體中文
+                  </button>
+                </li>
+                <li>
+                  <button class="dropdown-item" type="button" data-lang="en">
+                    English
+                  </button>
+                </li>
+                <li>
+                  <button class="dropdown-item" type="button" data-lang="ja">
+                    日本語
+                  </button>
+                </li>
+              </ul>
+            </div>
+            <!-- 手機版語系選擇器 -->
+            <div class="mobile-choice d-lg-none" id="mobileLanguageChoice">
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-language-step="-1"
+                aria-label="上一個語言"
+                data-i18n-aria-label="language.previous"
+              >
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                class="mobile-choice__current"
+                id="mobileLanguageCurrent"
+                aria-live="polite"
+              >
+                繁體中文
+              </button>
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-language-step="+1"
+                aria-label="下一個語言"
+                data-i18n-aria-label="language.next"
+              >
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </li>
+
+          <li class="nav-item theme-switch-item">
+            <!-- 桌面版：貓掌燈 -->
+            <div class="lamp-switch d-none d-lg-flex">
+              <button
+                class="lamp-switch__button"
+                id="themeToggle"
+                type="button"
+                aria-label="Toggle color theme"
+                aria-pressed="false"
+                data-i18n-aria-label="theme.toggle"
+                title="拉下燈繩切換主題"
+                data-i18n-title="theme.lamp.tooltip"
+              >
+                <svg
+  class="lamp-switch__svg"
+  viewBox="0 0 80 140"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  focusable="false"
+>
+  <circle class="lamp-glow" cx="40" cy="34" r="43" />
+  <line class="lamp-switch__cord-top" x1="40" y1="0" x2="40" y2="12" />
+  <path
+    class="lamp-switch__shade"
+    d="M22 12 L58 12 L68 35 Q69 40 63 40 L17 40 Q11 40 12 35 Z"
+  />
+  <ellipse class="lamp-switch__rim" cx="40" cy="40" rx="23" ry="5" />
+  <g class="chain-container" id="pullChainGroup">
+    <line class="lamp-switch__chain" x1="40" y1="42" x2="40" y2="85" />
+    <circle class="lamp-switch__connector" cx="40" cy="87" r="3" />
+    <g class="cat-paw">
+      <path
+        class="cat-paw__arm"
+        d="
+          M27 136
+          L27 116
+          C27 105 31 98 36 95
+          C38 94 42 94 44 95
+          C49 98 53 105 53 116
+          L53 136
+          Z
+        "
+      />
+
+      <!-- 肉球 -->
+      <ellipse class="cat-paw__pad" cx="40" cy="112" rx="8" ry="6" />
+      <!-- 貓掌指頭 -->
+      <ellipse class="cat-paw__toe" cx="30" cy="104" rx="3.5" ry="4.5" />
+      <ellipse class="cat-paw__toe" cx="36.5" cy="101" rx="3.5" ry="4.5" />
+      <ellipse class="cat-paw__toe" cx="43.5" cy="101" rx="3.5" ry="4.5" />
+      <ellipse class="cat-paw__toe" cx="50" cy="104" rx="3.5" ry="4.5" />
+    </g>
+  </g>
+</svg>
+
+                <span class="visually-hidden" data-i18n="theme.toggle">
+                  切換深色與淺色模式
+                </span>
+              </button>
+            </div>
+            <!-- 手機版：主題選擇器 -->
+            <div class="mobile-choice d-lg-none" id="mobileThemeChoice">
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-theme-step="-1"
+                aria-label="Previous theme"
+                data-i18n-aria-label="theme.previous"
+              >
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                class="mobile-choice__current"
+                id="mobileThemeCurrent"
+                aria-live="polite"
+              >
+                淺色模式
+              </button>
+
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-theme-step="1"
+                aria-label="Next theme"
+                data-i18n-aria-label="theme.next"
+              >
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+
+    <main class="flex-grow-1">
+<main class="playground-detail container section-pad">
+  <a class="playground-detail__back" href="/playground/">
+    <i class="bi bi-arrow-left" aria-hidden="true"></i>
+    <span data-i18n="playground.detail.back">返回 Playground</span>
+  </a>
+
+  <header class="playground-detail__header">
+    <p class="playground-detail__eyebrow">
+      <span>TINKERING NO. 002</span>
+      <span class="playground-detail__category" data-i18n="playground.tinkering002.label">playground.tinkering002.label</span>
+    </p>
+    <h1 data-i18n="playground.tinkering002.title">playground.tinkering002.title</h1>
+    <p class="playground-detail__intro" data-i18n="playground.tinkering002.description">playground.tinkering002.description</p>
+    <div class="playground-detail__tags" aria-label="Technologies">
+      
+        <span class="playground-detail__tag">p5.js</span>
+      
+        <span class="playground-detail__tag">JavaScript</span>
+      
+    </div>
+    <p class="playground-detail__note" data-i18n="playground.tinkering002.note">playground.tinkering002.note</p>
+  </header>
+
+  <a class="playground-detail__hero" href="/playground/002/fullscreen/" target="_blank" rel="noopener noreferrer" data-i18n-aria-label="playground.detail.open">
+    <img src="https://images.aria-carrotlab.com/raibow%20arc.webp" alt="" fetchpriority="high" />
+    <span class="playground-detail__hero-action"><span data-i18n="playground.detail.open">開啟互動作品</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+  </a>
+
+  <div class="playground-detail__sections">
+    
+      <section class="playground-detail__section">
+        <span class="playground-detail__section-number">01</span>
+        <div class="playground-detail__section-content">
+          
+          
+          
+          <p class="playground-detail__section-label" data-i18n="playground.tinkering002.coreConceptTitle">playground.tinkering002.coreConceptTitle</p>
+          
+          <div class="playground-detail__section-copy" data-i18n="playground.tinkering002.coreConcept" data-i18n-markdown>playground.tinkering002.coreConcept</div>
+          
+          
+        </div>
+      </section>
+    
+      <section class="playground-detail__section">
+        <span class="playground-detail__section-number">02</span>
+        <div class="playground-detail__section-content">
+          
+          
+          
+          <p class="playground-detail__section-label" data-i18n="playground.detail.techniqueTitle">playground.detail.techniqueTitle</p>
+          
+            <div class="playground-detail__swatches" aria-label="Color palette">
+              
+                <span class="playground-detail__swatch" style="--swatch-color: #141414" aria-label="#141414"></span>
+              
+                <span class="playground-detail__swatch" style="--swatch-color: #FF1A1A" aria-label="#FF1A1A"></span>
+              
+                <span class="playground-detail__swatch" style="--swatch-color: #FFB31A" aria-label="#FFB31A"></span>
+              
+                <span class="playground-detail__swatch" style="--swatch-color: #B3FF1A" aria-label="#B3FF1A"></span>
+              
+                <span class="playground-detail__swatch" style="--swatch-color: #1AFF8C" aria-label="#1AFF8C"></span>
+              
+                <span class="playground-detail__swatch" style="--swatch-color: #1A8CFF" aria-label="#1A8CFF"></span>
+              
+                <span class="playground-detail__swatch" style="--swatch-color: #8C1AFF" aria-label="#8C1AFF"></span>
+              
+                <span class="playground-detail__swatch" style="--swatch-color: #FF1A8C" aria-label="#FF1A8C"></span>
+              
+            </div>
+          
+          <div class="playground-detail__section-copy" data-i18n="playground.tinkering002.technique" data-i18n-markdown>playground.tinkering002.technique</div>
+          
+          
+        </div>
+      </section>
+    
+      <section class="playground-detail__section">
+        <span class="playground-detail__section-number">03</span>
+        <div class="playground-detail__section-content">
+          
+          
+          
+          <p class="playground-detail__section-label" data-i18n="playground.detail.usageTitle">playground.detail.usageTitle</p>
+          
+          <div class="playground-detail__section-copy" data-i18n="playground.tinkering002.usage" data-i18n-markdown>playground.tinkering002.usage</div>
+          
+          
+        </div>
+      </section>
+    
+      <section class="playground-detail__section">
+        <span class="playground-detail__section-number">04</span>
+        <div class="playground-detail__section-content">
+          
+          
+          
+          <p class="playground-detail__section-label" data-i18n="playground.detail.variantsTitle">playground.detail.variantsTitle</p>
+          
+          <div class="playground-detail__section-copy" data-i18n="playground.tinkering002.variants" data-i18n-markdown></div>
+          
+            <div class="playground-detail__image-grid playground-detail__image-grid--1">
+              
+                <figure class="playground-detail__image-card playground-detail__image-card--0">
+                  <button type="button" class="playground-image-open" data-playground-image-open data-i18n-aria-label="playground.detail.zoomImage">
+                    <img src="https://images.aria-carrotlab.com/playground/play2_varieties.webp" alt="" data-i18n-alt="playground.tinkering002.variants.image1Alt" loading="lazy" />
+                  </button>
+                  <figcaption data-i18n="playground.tinkering002.variants.image1"></figcaption>
+                </figure>
+              
+            </div>
+          
+          
+        </div>
+      </section>
+    
+  </div>
+
+  
+
+  <section class="container carrotlab-closing playground-detail__closing">
+    <div class="carrotlab-closing__inner">
+      <div class="closing-label">
+        <span class="closing-dot"></span>
+        <span data-i18n="playground.detail.try">TRY IT YOURSELF</span>
+      </div>
+      <div class="carrotlab-closing__decoration decoration-left" aria-hidden="true">✳</div>
+      <p data-i18n="playground.detail.openPrompt">準備好進入作品了嗎？</p>
+      <a
+        class="playground-detail__open-button"
+        href="/playground/002/fullscreen/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span data-i18n="playground.tinkering002.title">playground.tinkering002.title</span>
+      </a>
+      <div class="carrotlab-closing__decoration decoration-right" aria-hidden="true">
+        <span class="closing-spark">✦</span>
+      </div>
+      <span class="closing-footer" data-i18n="playground.detail.footer">CARROTLAB / PLAYGROUND</span>
+    </div>
+  </section>
+</main>
+
+<dialog class="playground-image-viewer" id="playground-image-viewer" data-i18n-aria-label="playground.detail.imageViewerLabel">
+  <button type="button" class="playground-image-viewer__close" data-playground-image-close data-i18n-aria-label="playground.detail.closeImageViewer">×</button>
+  <img class="playground-image-viewer__image" id="playground-image-viewer-image" alt="" />
+  <p class="playground-image-viewer__caption" id="playground-image-viewer-caption"></p>
+</dialog>
+
+
+
+  <section class="playground-section playground-related" aria-labelledby="playground-related-title">
+    <div class="container">
+    <div class="playground-related__heading">
+      <div>
+        <p class="eyebrow" data-i18n="playground.related.eyebrow">ANOTHER LITTLE TINKERING?</p>
+        <h2 id="playground-related-title" data-i18n="playground.related.title">要不要也玩玩其他作品？</h2>
+      </div>
+      <span class="playground-related__count">4 <span data-i18n="playground.related.count">RELATED WORKS</span></span>
+    </div>
+    <div class="row g-4 playground-grid">
+      
+        <div class="col-md-6 col-lg-4">
+          
+
+<article class="playground-card">
+
+<a
+
+  class="playground-card__link"
+
+  href="/playground/003/"
+
+  aria-label="playground.tinkering003.title"
+
+>
+
+<!-- Visual -->
+<div class="playground-card__visual playground-card__visual--three">
+  
+    <img
+      class="playground-card__image"
+      src="https://images.aria-carrotlab.com/raibow%20rect.webp"
+      alt=""
+      loading="lazy"
+      onerror="this.style.display='none'"
+    >
+  
+</div>
+<!-- Information -->
+<div class="playground-card__info">
+  <div class="playground-card__meta">
+    <span class="playground-card__number">
+      TINKERING NO. 003
+    </span>
+    
+      <time
+        class="playground-card__date"
+        datetime="2026-12-02"
+      >
+        2026.12.02
+      </time>
+    
+  </div>
+  <h3 data-i18n="playground.tinkering003.title">
+    playground.tinkering003.title
+  </h3>
+  <p
+    class="playground-card__description"
+    data-i18n="playground.tinkering003.description"
+  >
+    playground.tinkering003.description
+  </p>
+  <div class="playground-card__bottom">
+    <span>
+      p5.js
+    </span>
+    <span class="playground-card__arrow">
+      EXPLORE <i class="bi-carrot-arrow"></i>
+    </span>
+  </div>
+</div>
+  </a>
+</article>
+        </div>
+      
+        <div class="col-md-6 col-lg-4">
+          
+
+<article class="playground-card">
+
+<a
+
+  class="playground-card__link"
+
+  href="/playground/001/"
+
+  aria-label="playground.tinkering001.title"
+
+>
+
+<!-- Visual -->
+<div class="playground-card__visual playground-card__visual--one">
+  
+    <img
+      class="playground-card__image"
+      src="https://images.aria-carrotlab.com/face.webp"
+      alt=""
+      loading="lazy"
+      onerror="this.style.display='none'"
+    >
+  
+</div>
+<!-- Information -->
+<div class="playground-card__info">
+  <div class="playground-card__meta">
+    <span class="playground-card__number">
+      TINKERING NO. 001
+    </span>
+    
+      <time
+        class="playground-card__date"
+        datetime="2026-12-01"
+      >
+        2026.12.01
+      </time>
+    
+  </div>
+  <h3 data-i18n="playground.tinkering001.title">
+    playground.tinkering001.title
+  </h3>
+  <p
+    class="playground-card__description"
+    data-i18n="playground.tinkering001.description"
+  >
+    playground.tinkering001.description
+  </p>
+  <div class="playground-card__bottom">
+    <span>
+      p5.js
+    </span>
+    <span class="playground-card__arrow">
+      EXPLORE <i class="bi-carrot-arrow"></i>
+    </span>
+  </div>
+</div>
+  </a>
+</article>
+        </div>
+      
+        <div class="col-md-6 col-lg-4">
+          
+
+<article class="playground-card">
+
+<a
+
+  class="playground-card__link"
+
+  href="/playground/007/"
+
+  aria-label="playground.tinkering007.title"
+
+>
+
+<!-- Visual -->
+<div class="playground-card__visual playground-card__visual--seven">
+  
+    <img
+      class="playground-card__image"
+      src="https://images.aria-carrotlab.com/playground/play7-cover.webp"
+      alt=""
+      loading="lazy"
+      onerror="this.style.display='none'"
+    >
+  
+</div>
+<!-- Information -->
+<div class="playground-card__info">
+  <div class="playground-card__meta">
+    <span class="playground-card__number">
+      TINKERING NO. 007
+    </span>
+    
+      <time
+        class="playground-card__date"
+        datetime="2026-12-09"
+      >
+        2026.12.09
+      </time>
+    
+  </div>
+  <h3 data-i18n="playground.tinkering007.title">
+    playground.tinkering007.title
+  </h3>
+  <p
+    class="playground-card__description"
+    data-i18n="playground.tinkering007.description"
+  >
+    playground.tinkering007.description
+  </p>
+  <div class="playground-card__bottom">
+    <span>
+      p5.js
+    </span>
+    <span class="playground-card__arrow">
+      EXPLORE <i class="bi-carrot-arrow"></i>
+    </span>
+  </div>
+</div>
+  </a>
+</article>
+        </div>
+      
+        <div class="col-md-6 col-lg-4">
+          
+
+<article class="playground-card">
+
+<a
+
+  class="playground-card__link"
+
+  href="/playground/005/"
+
+  aria-label="playground.tinkering005.title"
+
+>
+
+<!-- Visual -->
+<div class="playground-card__visual playground-card__visual--five">
+  
+    <img
+      class="playground-card__image"
+      src="https://images.aria-carrotlab.com/ocean%20fireworks.webp"
+      alt=""
+      loading="lazy"
+      onerror="this.style.display='none'"
+    >
+  
+</div>
+<!-- Information -->
+<div class="playground-card__info">
+  <div class="playground-card__meta">
+    <span class="playground-card__number">
+      TINKERING NO. 005
+    </span>
+    
+      <time
+        class="playground-card__date"
+        datetime="2026-12-08"
+      >
+        2026.12.08
+      </time>
+    
+  </div>
+  <h3 data-i18n="playground.tinkering005.title">
+    playground.tinkering005.title
+  </h3>
+  <p
+    class="playground-card__description"
+    data-i18n="playground.tinkering005.description"
+  >
+    playground.tinkering005.description
+  </p>
+  <div class="playground-card__bottom">
+    <span>
+      p5.js
+    </span>
+    <span class="playground-card__arrow">
+      EXPLORE <i class="bi-carrot-arrow"></i>
+    </span>
+  </div>
+</div>
+  </a>
+</article>
+        </div>
+      
+    </div>
+    </div>
+  </section>
+
+
+<script src="/js/playground-image-viewer.js?v=c1a4e35221"></script>
+</main>
+
+    <footer class="site-footer mt-5">
+  <div
+    class="container py-4 d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3"
+  >
+    <!-- 品牌與標語 -->
+    <div>
+      <a class="brand-mark text-decoration-none" href="/">
+        <img src="/images/logo.webp" alt="logo" />
+        <span>Aria's CarrotLab</span>
+      </a>
+      <p class="small muted mb-0 mt-2" data-i18n="footer.note">
+        保持好奇，持續探索。
+      </p>
+    </div>
+
+    <!-- 聯絡方式、隱私權政策與版權 -->
+    <div class="footer-info">
+      <div class="footer-links">
+        <a href="mailto:aria.carrotlab@gmail.com" class="footer-contact me-2">
+          <i class="bi bi-envelope me-1"></i>
+          <span data-i18n="footer.contact" class="small">聯絡我</span>
+        </a>
+
+        <a
+          class="footer-policy-link small text-decoration-none"
+          href="/privacy-policy/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span data-i18n="footer.privacy" class="small">隱私權政策</span>
+        </a>
+      </div>
+      <span class="footer-copyright small muted">
+        Copyright © 2026 Aria's CarrotLab
+      </span>
+    </div>
+  </div>
+</footer>
+<!--axios JS-->
+<script src="https://cdn.jsdelivr.net/npm/axios@1.20.0/dist/axios.min.js"></script>
+
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- 語系字典：先載入 -->
+    <script src="/js/i18n/zh-TW.js?v=cc968444b2"></script>
+
+    <script src="/js/i18n/en.js?v=9c7e03e600"></script>
+
+    <script src="/js/i18n/ja.js?v=5ade62dbce"></script>
+
+    <!-- Markdown formatting for selected translated content -->
+    <script src="/js/vendor/marked.umd.js?v=d7931d1cd7"></script>
+
+    <!-- 語系切換管理 -->
+    <script src="/js/i18n.js?v=b80593d5da"></script>
+
+    <!-- 網站其他互動 -->
+    <script src="/js/main.js?v=024f4342ce"></script>
+
   </body>
 </html>

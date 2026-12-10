@@ -700,48 +700,237 @@ window.CarrotLabDictionaries["ja"] = {
   "playground.copy": "今学んでいることや、ちょっと試してみたい小さな実験。",
   "playground.all": "もっと見る",
 
-  "playground.experiment001.title": "マウスブラシ - まばたき四角フェイス",
-  "playground.experiment001.label": "インタラクティブアート",
-  "playground.experiment001.description":
-    "黒いキャンバス上でマウスを動かすと、ランダムに回転する小さな四角い顔が次々と現れます！色や視線の向き、口の大きさまで毎回ランダムに変わる表情豊かなブラシです。",
-  "playground.experiment001.note":
-    "陳哲宇先生の『新媒体芸術講座』による応用練習および作品。",
+  "playground.tinkering001.title": "マウスブラシ - まばたき四角フェイス",
+  "playground.tinkering001.label": "インタラクティブアート",
+  "playground.tinkering001.description":
+    "カーソルの通った場所に、角丸の小さな顔がくるくる回りながら現れます！毎秒10フレームの軽快なリズムで青や紫に輝き、目は左右をちらりと見て、口は驚いたり笑ったり。シンプルな図形で顔を並べる、授業で生まれた楽しい実験です。",
+  "playground.tinkering001.note":
+    "吳哲宇先生の『新媒体芸術講座』による応用練習および作品。",
 
-  "playground.experiment002.title": "マウスブラシ - 旋回する光の弧",
-  "playground.experiment002.label": "インタラクティブアート",
-  "playground.experiment002.description":
-    "虹色のグラデーションを帯びたC字型のラインが、マウスの動きに合わせて回転・拡大縮小します。黒いキャンバスをなぞるだけで、ネオンの光が重なり合うような残像が描けます。",
-  "playground.experiment002.note":
-    "陳哲宇先生の『新媒体芸術講座』による応用練習および作品。",
+  "playground.tinkering002.title": "マウスブラシ - 旋回する光の弧",
+  "playground.tinkering002.label": "インタラクティブアート",
+  "playground.tinkering002.description":
+    "暗いキャンバス上でカーソルを動かすと、色鮮やかな弧が時間とともに広がります。HSB の色相が frameCount に合わせて巡り、繊細な光跡を描きます。毎秒10フレームの落ち着いたリズムで、夜に虹の渦を描き、S キーでその軌跡を保存できます。",
+  "playground.tinkering002.note":
+    "吳哲宇先生の『新媒体芸術講座』による応用練習および作品。",
 
-  "playground.experiment003.title": "マウスブラシ - ゆらめく四角の光跡",
-  "playground.experiment003.label": "インタラクティブアート",
-  "playground.experiment003.description":
-    "マウスを滑らせると、色が変わりながら回転する角丸四角形の光の軌跡が描けます。マウスボタンを押したままにすると、四角の中を色で塗りつぶすこともできますよ。",
-  "playground.experiment003.note":
-    "陳哲宇先生の『新媒体芸術講座』による応用練習および作品。",
+  "playground.tinkering003.title": "マウスブラシ - ゆらめく四角の光跡",
+  "playground.tinkering003.label": "インタラクティブアート",
+  "playground.tinkering003.description":
+    "暗いキャンバスをカーソルが通ると、幾何学的な四角形が虹色に変わりながら回転して広がります。通常は輪郭線だけですが、マウスを押している間は同系色の半透明で塗りつぶされます。毎秒10フレームの光の実験を、s キーで保存できます。",
+  "playground.tinkering003.note":
+    "吳哲宇先生の『新媒体芸術講座』による応用練習および作品。",
 
-  "playground.experiment004.title": "ステンドグラス - 光と幾何学モザイク",
-  "playground.experiment004.label": "インタラクティブアート",
-  "playground.experiment004.description":
+  "playground.tinkering004.title": "ステンドグラス - 光と幾何学モザイク",
+  "playground.tinkering004.label": "インタラクティブアート",
+  "playground.tinkering004.description":
     "色鮮やかなステンドグラスを透過する光と影を表現しました。マウスをクリックすると全体の色調や明るさがランダムに変化し、Rキーを押すと幾何学模様の分割を再生成できます。",
-  "playground.experiment004.note":
-    "陳哲宇先生の『新媒体芸術講座』による応用練習および作品。",
+  "playground.tinkering004.note":
+    "吳哲宇先生の『新媒体芸術講座』による応用練習および作品。",
 
-  "playground.experiment005.title": "海辺の花火",
-  "playground.experiment005.label": "インタラクティブアート",
-  "playground.experiment005.description":
+  "playground.tinkering005.title": "海辺の花火",
+  "playground.tinkering005.label": "インタラクティブアート",
+  "playground.tinkering005.description":
     "波の動きとパーティクル表現で海辺の夜景を描いたインタラクティブ作品です。画面をクリックすると花火が打ち上がり、Shiftキーを押しながらクリックすると一度に2発打ち上げられます。星の数や花火の大きさ、打ち上げ速度を調整して、水面に映るきらめく光とともに、自分だけの夜空を楽しめます。",
-  "playground.experiment005.note":
-    "陳哲宇先生の『新媒体芸術講座』による応用練習および作品。",
+  "playground.tinkering005.note":
+    "吳哲宇先生の『新媒体芸術講座』による応用練習および作品。",
 
-  "playground.experiment006.title": "そよ風が通り過ぎる場所",
-  "playground.experiment006.label": "インタラクティブアート",
-  "playground.experiment006.description":
+  "playground.tinkering006.title": "そよ風が通り過ぎる場所",
+  "playground.tinkering006.label": "インタラクティブアート",
+  "playground.tinkering006.description":
     "花茎が空きスペースを探しながらゆっくりと伸び、小さな花を咲かせます。カーソルを花に重ねるとそよ風に吹かれるように花びらが舞い落ち、やがて足元に花の道をつくります。下部でカーソルを動かすと、積もった花びらが風にふわりと舞い上がります。コントロールパネルから花の大きさやカラーパレットの変更も楽しめます。",
-  "playground.experiment006.note":
-    "陳哲宇先生の『新媒体芸術講座』による応用練習および作品。",
+  "playground.tinkering006.note":
+    "吳哲宇先生の『新媒体芸術講座』による応用練習および作品。",
 
+  "playground.tinkering007.title": "深海のナイトクラブ",
+  "playground.tinkering007.label": "音に反応するアート",
+  "playground.tinkering007.description":
+    "ネオンに照らされた深海へ。ドラムのビートが光を脈打たせ、声はチンアナゴが吐き出す文字になり、MIDI の音符が海の生き物を呼び出します。サンゴや海藻、泡、波紋が音とともに呼吸する水中のダンスフロアです。",
+  "playground.tinkering007.note":
+    "吳哲宇先生の『新媒体芸術講座』による応用練習および作品。",
+
+  "playground.tinkering001.inspiration":
+    "絵文字やピクセルキャラクターを出発点に、カーソルを動かすたびに違う表情の顔を残します。",
+  "playground.tinkering001.technique":
+    "p5.js でフレームごとに描画し、色、回転、瞳の位置、口の形をランダムに組み合わせて表情を作ります。",
+  "playground.tinkering001.usage":
+    "カーソルを動かしてキャンバスに顔を描きます。速度や方向を変えて、表情や並び方の変化を楽しんでください。",
+  "playground.tinkering001.iteration":
+    "基本の図形から始め、顔のパーツ、ランダムな値、カーソル座標を加えて、ひとつの形を連続するブラシに発展させます。",
+  "playground.tinkering001.variants":
+    "描くたびに色、視線、回転、口の比率が変わり、キャンバスに新しいキャラクターが生まれます。",
+  "playground.tinkering001.inspiration.image1": "キャラクターの色と表情の参考",
+  "playground.tinkering001.inspiration.image2": "幾何学的な形と画面のリズム",
+  "playground.tinkering001.inspiration.image3":
+    "カバー画像を仮のムードボードとして使用",
+  "playground.tinkering001.inspiration.image1Alt":
+    "001 のムードボードのプレビュー",
+  "playground.tinkering001.inspiration.image2Alt":
+    "001 のムードボードのプレビュー",
+  "playground.tinkering001.inspiration.image3Alt":
+    "001 のムードボードのプレビュー",
+  "playground.tinkering001.variants.image1": "色のバリエーション",
+  "playground.tinkering001.variants.image2": "表情のバリエーション",
+  "playground.tinkering001.variants.image3": "回転と配置のバリエーション",
+  "playground.tinkering001.variants.image1Alt":
+    "001 のバリエーションのプレビュー",
+  "playground.tinkering001.variants.image2Alt":
+    "001 のバリエーションのプレビュー",
+  "playground.tinkering001.variants.image3Alt":
+    "001 のバリエーションのプレビュー",
+  "playground.tinkering001.iteration.version1Title": "基本のブロック顔",
+  "playground.tinkering001.iteration.version1Description":
+    "カバー画像を初期案のプレビューに使用し、キャラクターの比率と基本色を示しています。",
+  "playground.tinkering001.iteration.version2Title": "表情の変化を追加",
+  "playground.tinkering001.iteration.version2Description":
+    "カバー画像で、視線、口の形、回転の変化を加えた状態を示しています。",
+  "playground.tinkering001.iteration.version3Title": "インタラクティブブラシ",
+  "playground.tinkering001.iteration.version3Description":
+    "カバー画像で、カーソルの軌跡とランダムなキャラクター生成を示しています。",
+
+  "playground.tinkering002.inspiration":
+    "ネオンサインや長時間露光の光跡から着想し、カーソルの動きを色鮮やかな弧に変換します。",
+  "playground.tinkering002.technique":
+    "HSB モードで色相を循環させ、回転、拡大縮小、半透明の線を組み合わせて軌跡を重ねます。",
+  "playground.tinkering002.usage":
+    "画面上でカーソルを動かして弧を描きます。速度や経路を変えて、光の帯を重ねてみてください。",
+  "playground.tinkering002.iteration":
+    "ひとつの弧から始め、色相の循環とフレームごとの回転を加え、描画を消さずに軌跡を残します。",
+  "playground.tinkering002.variants":
+    "弧の大きさ、回転、移動距離、色が時間とともに変わり、経路ごとに異なる光を生みます。",
+  "playground.tinkering003.inspiration":
+    "蛍光ペンと幾何学ブロックの感覚をひとつの光跡にまとめ、押している間は線を塗りつぶします。",
+  "playground.tinkering003.technique":
+    "p5.js の HSB カラー、フレームごとの回転、角丸矩形の線を使い、マウスを押すと半透明の塗りに切り替えます。",
+  "playground.tinkering003.usage":
+    "カーソルを動かしてブロックの軌跡を描きます。押したままにすると塗りつぶし、S キーで画像を保存できます。",
+  "playground.tinkering003.iteration":
+    "弧のブラシを角丸ブロックに置き換え、押して塗る動作と保存ショートカットを追加しました。",
+  "playground.tinkering003.variants":
+    "ドラッグの経路、停止位置、押すタイミングで形の重なり方が変わり、塗りつぶしで軌跡の密度も変化します。",
+  "playground.tinkering002.variants.image1": "虹色の弧のバリエーション",
+  "playground.tinkering002.variants.image1Alt": "002 のバリエーション",
+  "playground.tinkering003.variants.image1": "色と形のバリエーション",
+  "playground.tinkering003.variants.image1Alt": "003 のバリエーション",
+  "playground.tinkering001.coreConceptTitle": "CONCEPT",
+  "playground.tinkering001.coreConcept":
+    "p5.js の授業課題として、基本的な2D座標変換（translate、scale、rotate）と乱数を組み合わせています。描画原点をカーソルに移し、回転や表情をランダムに変えることで、単純な矩形と円から低フレームレートならではの遊び心あるスタンプ風の顔を生み出します。",
+  "playground.tinkering002.coreConceptTitle": "CONCEPT",
+  "playground.tinkering002.coreConcept":
+    "p5.js の授業課題として、HSB の色相循環と連続的な座標変換を組み合わせ、虹色の弧の軌跡を描きます。frameCount とともに色相が滑らかに移り、暗い背景に半透明の弧が重なりながら、移動と回転で変化します。",
+  "playground.tinkering003.coreConceptTitle": "CONCEPT",
+  "playground.tinkering003.coreConcept":
+    "p5.js の授業課題として、HSB の色相循環、連続的な座標変換、マウスを押したときの塗りつぶしを組み合わせています。矩形は移動と回転に合わせて色を変え、マウスを押している間は半透明の塗りに切り替わります。",
+  "playground.tinkering004.coreConceptTitle": "CONCEPT",
+  "playground.tinkering004.coreConcept":
+    "サグラダ・ファミリアのステンドグラスが生む神聖な光から着想し、色の屈折と鉛線の幾何学的な秩序の重なりを探ります。不規則な格子、放射状のガラスのグラデーション、小さな気泡、切り替え可能な光源で、教会の窓を透過する光の奥行きを表現します。",
+  "playground.tinkering005.coreConceptTitle": "CONCEPT",
+  "playground.tinkering005.coreConcept":
+    "夏の海辺の花火大会をイメージし、一瞬の花火の爆発力と、波や潮の満ち引きが刻む永続的なリズムの対話を描きます。多層の花火と波紋のアルゴリズムで、空の光が海面に屈折し砕ける没入感のある情景をつくります。",
+  "playground.tinkering006.coreConceptTitle": "CONCEPT",
+  "playground.tinkering006.coreConcept":
+    "展示空間のフラワーウォールから着想し、有機的な成長と、触れた花びらが散り、積もり、再び舞い上がる循環を探ります。格子探索アルゴリズムで茎を画面に広げ、開花、落下、堆積を生命感のあるインタラクションに変えます。",
+  "playground.tinkering004.inspiration":
+    "ステンドグラスを通る光の色面と幾何学的な鉛線から着想した、抽象的な窓の風景です。",
+  "playground.tinkering004.technique":
+    "格子の点をランダムにずらし、多角形に分割します。半透明の色、グラデーション、小さな気泡でガラスの質感を表現します。",
+  "playground.tinkering004.usage":
+    "クリックすると全体の光の色が変わります。R キーで幾何学模様を再配置し、窓の構成を比べてみてください。",
+  "playground.tinkering004.iteration":
+    "格子と多角形のモザイクを作り、色ガラス、光の明暗、表面の気泡を加えて静的な構図に奥行きをつけました。",
+  "playground.tinkering004.variants":
+    "再生成すると三角形と四角形の比率が変わります。色相や明るさの変化で、同じ構図も異なる時間の光に見えます。",
+  "playground.tinkering005.inspiration":
+    "夜の海と祝祭の花火を重ね、空に咲く光が揺れる水面にも映る景色を描きます。",
+  "playground.tinkering005.technique":
+    "p5.js のパーティクルで花火の動き、軌跡、消散を描き、波を重ねます。OPC で星の数、花火の大きさ、速度を調整できます。",
+  "playground.tinkering005.usage":
+    "クリックで花火を打ち上げます。Shift キーを押しながらクリックすると二発同時に発射します。操作パネルで星や花火を調整できます。",
+  "playground.tinkering005.iteration":
+    "夜空と波から始め、パーティクルの爆発、水面の反射、調整可能な設定を加えて、場面のリズムに参加できるようにしました。",
+  "playground.tinkering005.variants":
+    "クリック位置、Shift キー、操作パネルの設定によって、花火の分布や大きさ、水面の反射が変化します。",
+  "playground.tinkering006.inspiration":
+    "風に舞う花びらと庭に広がる植物から着想した、自ら育っていく花の壁です。",
+  "playground.tinkering006.technique":
+    "パーティクルで茎を伸ばし、生育可能な場所を記録します。舞う花びらと地面の花びらは別々に扱い、OPC で花の大きさと色を調整します。",
+  "playground.tinkering006.usage":
+    "花が育つ様子を眺め、花の上にカーソルを動かして花びらを散らします。画面下部でカーソルを動かすと落ちた花びらが舞い上がり、操作パネルでサイズと色を変更できます。",
+  "playground.tinkering006.iteration":
+    "茎の成長と空間の回避を作り、開花、落下する粒子、地面の花びらを追加してから、風の操作と色設定を加えました。",
+  "playground.tinkering006.variants":
+    "花の大きさ、色、カーソルの経路、地面付近の風によって、花の壁の密度や花びらの分布が変化します。",
+  "playground.tinkering007.inspiration":
+    "深海の生態系をナイトクラブの舞台に。ビートが光を脈打たせ、音符や声が生き物を呼び、音そのものが景色の一部になります。",
+  "playground.tinkering007.inspiration.image1":
+    "音、光、海の生き物が出会う水中のダンスフロア",
+  "playground.tinkering007.inspiration.image1Alt":
+    "深海のナイトクラブのサンゴ礁とネオン",
+  "playground.tinkering007.technique": `**p5.js** と **OpenAudioVisual（\`oav-p5.js\`）** の音声インタラクション基盤を使い、リアルタイム音声解析と MIDI 信号で全画面の生成型生態系を動かします。
+
+- **リズムと音量への反応**：キック／スネア検出（\`kickDetected\` / \`snareDetected\`）とマイク音量（\`micLevel\`）を、全体の発光（\`drumGlow\`）、水中光線の揺らぎ、海草の動く速さ、泡の発生頻度にリアルタイムで反映します。
+- **MIDI の音域別操作とライフサイクル管理**：音高によって操作を分岐します。低音域では同心円状の波紋を発生させ、中高音域では7種類の発光する海洋生物を順番に生成します。数の上限とアルファフェードで画面の呼吸感を保ちます。
+- **音声を粒子に変換**：マイクの検出しきい値と文字キューを組み合わせています。話し声を検知するとチンアナゴが英字を連続して吐き出し、ドラム音には音符で反応します。見えない音を方向性のある視覚の軌跡に変えます。`,
+  "playground.tinkering007.usage":
+    "作品を開いたら音声機能を許可してください。ドラムで光やチンアナゴが動き、声で文字を吐き出し、MIDI 音符で生き物を呼び出します。1〜3 キーで表示レイヤー、C でリセット、P で画像保存。",
+  "playground.tinkering007.iteration":
+    "音に反応する基本の遊びから始まり、海底の生態系、チンアナゴによる音の翻訳、深海背景の奥行きへと発展しました。",
+  "playground.tinkering007.iteration.version1Title": "コア体験の試作",
+  "playground.tinkering007.iteration.version1Description":
+    "ドラムによる発光、MIDI 音高に応じた生き物の生成、低音の拡散波紋を組み合わせ、「音楽が生態系になる」基本体験を検証しました。",
+  "playground.tinkering007.iteration.version2Title": "海底の生態系を拡張",
+  "playground.tinkering007.iteration.version2Description":
+    "前景と背景を交差する帯状の海草や、枝サンゴ、扇状サンゴ、イソギンチャクを追加。生き物の泳ぐ軌跡や口から泡を出す動きも調整しました。",
+  "playground.tinkering007.iteration.version3Title": "チンアナゴによる音の翻訳",
+  "playground.tinkering007.iteration.version3Description":
+    "鮮やかな色分けのチンアナゴを海底に加え、音の翻訳役にしました。ドラムには音符で、話し声には吹き出しのない密集した英字で反応し、声とリズムの視覚表現を強めました。",
+  "playground.tinkering007.iteration.version4Title": "背景の奥行きを深化",
+  "playground.tinkering007.iteration.version4Description":
+    "単色背景を縦方向の深海グラデーションに変更し、幅広く柔らかな斜光を追加してビートに合わせて揺らしました。段階切り替えをなくし、生態系全体を初期状態から体験できるようにしました。",
+  "playground.tinkering007.variants":
+    "表示レイヤーや入力方法を変えて、異なる密度の生態系を探れます。MIDI の音程と強さによって現れる生き物や反応も変化します。",
+
+  "playground.tinkering007.coreConceptTitle": "CONCEPT",
+  "playground.tinkering007.guideTitle": "遊び方と操作ガイド",
+  "playground.tinkering007.coreConcept": `**深海の生態系**と**電子音響インタラクション**が出会う、リアルタイム生成の空間です。縦方向の深海グラデーションに光の筋と底部のシアンの光を重ね、海底の奥行きとナイトクラブの呼吸するような光を表現します。帯状の海草、サンゴ礁、鮮やかな色分けのチンアナゴが海底をつくります。
+
+音と操作によって、空間はリアルタイムに変化します。
+
+- **リズムと音量が雰囲気を動かす**：ドラムの音で全体の発光が強まり、光の筋や泡が動きます。マイク音量は水流を揺らし、泡を生み、環境の反応を引き起こします。
+- **生き物と生態系のインタラクション**：タツノオトシゴ、エビ、魚は水流に沿って泳ぎ、口や前方から泡を出します。呼び出せる生き物には上限があり、上限に達すると最も古い生き物からゆっくり消えて、画面をすっきり保ちます。
+- **音を翻訳するチンアナゴ**：海底の飾りにとどまらず、ドラムに合わせて音符（♪、♫、♬）を吐き出します。話し声を検知すると英字や短い単語を連続して吐き出し、揺れに沿って漂いながら消えていきます。`,
+  "playground.tinkering007.guide": `### 1. MIDI キーボード
+
+- **低音域**：画面にネオンの波紋を広げます。キーに合わせて音程や色が変わります。
+- **中高音域**：音程に応じて7種類の生き物（クラゲ、チョウチンアンコウ、タツノオトシゴ、エビ、小魚、光るクラゲの精霊、カメ）を順に呼び出します。色はランダムで、ベロシティによって大きさが少し変わります。上限に達すると最も古い生き物が消えていきます。
+
+### 2. ドラムとマイク
+
+- **Kick / Snare**：全体の発光、光の筋、泡の動きを強めます。スネアは波紋も生み、チンアナゴに音符を吐き出させます。
+- **話し声／マイク入力**：音量が上がると海草や生き物の動きが速まり、泡も増えます。話し声を検知すると、チンアナゴが英字や短い単語を続けて吐き出します。
+
+### 3. キーボードショートカット
+
+- **C**：呼び出した生き物、波紋、泡、文字を消してシーンをリセットします。
+- **P**：現在の画面を PNG 画像（deep-sea-club-fullscreen.png）として保存します。`,
+  "playground.detail.back": "Playground に戻る",
+  "playground.detail.open": "インタラクティブ作品を開く",
+  "playground.detail.zoomImage": "画像を拡大表示",
+  "playground.detail.closeImageViewer": "画像ビューアを閉じる",
+  "playground.detail.imageViewerLabel": "画像ビューア",
+  "playground.detail.openPrompt": "作品を体験してみませんか？",
+  "playground.detail.about": "ABOUT THIS TINKERING",
+  "playground.detail.ideaTitle": "CONCEPT",
+  "playground.detail.inspirationTitle": "MOOD BOARD",
+  "playground.detail.techniqueTitle": "OVERVIEW",
+  "playground.detail.usageTitle": "HOW TO PLAY",
+  "playground.detail.iterationTitle": "ITERATION",
+  "playground.detail.variantsTitle": "VARIATIONS",
+  "playground.detail.try": "TRY IT YOURSELF",
+  "playground.detail.footer": "CARROTLAB / PLAYGROUND",
+  "playground.related.eyebrow": "もうひとつ遊んでみる？",
+  "playground.related.title": "ほかの作品も遊んでみる？",
+  "playground.related.count": "RELATED WORKS",
   "playground.restart": "再起動",
   "playground.fullscreen": "全画面表示",
   "playground.viewCode": "コードを見る",

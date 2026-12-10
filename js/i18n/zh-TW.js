@@ -581,48 +581,316 @@ window.CarrotLabDictionaries["zh-TW"] = {
   "playground.copy": "一些正在學習的事物，以及那些單純想試試看的小實驗",
   "playground.all": "更多小嘗試",
 
-  "playground.experiment001.title": "滑鼠筆刷-眨眼小方塊",
-  "playground.experiment001.label": "互動藝術",
-  "playground.experiment001.description":
-    "在黑色畫布上滑動，就會冒出一連串隨機旋轉的小方塊臉！而且每張臉都很有戲，顏色、眼神看的方向跟嘴巴大小每次都會隨機變換。",
-  "playground.experiment001.note":
-    "陳哲宇老師《新媒體藝術全景》課程延伸練習與作品。",
+  "playground.tinkering001.title": "滑鼠筆刷-眨眼小方塊",
+  "playground.tinkering001.label": "互動藝術",
+  "playground.tinkering001.description":
+    "滑鼠所到之處，圓角小臉旋轉著蹦出來！每秒十格的俏皮節奏裡，臉龐變換藍紫光澤，眼珠左右偷瞄，嘴巴忽大忽小地驚呼或大笑。這是課堂上最活潑的小實驗，用簡單的幾何形狀，拼出滿桌鬼臉與歡樂。",
+  "playground.tinkering001.note":
+    "吳哲宇老師《新媒體藝術全景》課程延伸練習與作品。",
 
-  "playground.experiment002.title": "滑鼠筆刷-迴旋的弧形殘影",
-  "playground.experiment002.label": "互動藝術",
-  "playground.experiment002.description":
-    "帶著彩虹漸層的 C 字形線條會跟著你的滑鼠一起旋轉、縮放，在黑底畫布上移動幾下，就能交織出像霓虹光弧一樣的層疊殘影。",
-  "playground.experiment002.note":
-    "陳哲宇老師《新媒體藝術全景》課程延伸練習與作品。",
+  "playground.tinkering002.title": "滑鼠筆刷-迴旋的弧形殘影",
+  "playground.tinkering002.label": "互動藝術",
+  "playground.tinkering002.description":
+    "滑鼠在深色畫布上舞動，彩色的弧線隨時間一圈圈展開！HSB 色彩環繞著 frameCount 悄悄流轉，紅、橙、黃、綠、藍、紫交織出細膩的光軌。每秒十格的沉穩節奏裡，每一次滑動都像在暗夜畫下彩虹旋渦，按下 S 鍵，把這段光影軌跡留存下來。",
+  "playground.tinkering002.note":
+    "吳哲宇老師《新媒體藝術全景》課程延伸練習與作品。",
 
-  "playground.experiment003.title": "滑鼠筆刷-游移的方塊光軌",
-  "playground.experiment003.label": "互動藝術",
-  "playground.experiment003.description":
-    "滑動滑鼠就能畫出一條會自己變色、旋轉的圓角方塊光軌，也可以試著按按滑鼠把方塊填滿色彩。",
-  "playground.experiment003.note":
-    "陳哲宇老師《新媒體藝術全景》課程延伸練習與作品。",
+  "playground.tinkering003.title": "滑鼠筆刷-游移的方塊光軌",
+  "playground.tinkering003.label": "互動藝術",
+  "playground.tinkering003.description":
+    "滑鼠在深色畫布上穿行，幾何矩形帶著彩虹色相一格格旋轉展開！HSB 色彩隨 frameCount 悄悄流轉，平常只描出俐落線框，一旦按住滑鼠，便染上同色系半透明填色。每秒十格的沉穩節奏裡，按下 s 鍵，收錄這份課堂光影實驗。",
+  "playground.tinkering003.note":
+    "吳哲宇老師《新媒體藝術全景》課程延伸練習與作品。",
 
-  "playground.experiment004.title": "彩繪玻璃-光影幾何拼貼",
-  "playground.experiment004.label": "互動藝術",
-  "playground.experiment004.description":
-    "模擬陽光穿透彩色鑲嵌玻璃的通透光影，點擊滑鼠就能隨機切換整面玻璃的光線色調與明暗強度，也可以按 R 鍵重新排列幾何切割。",
-  "playground.experiment004.note":
-    "陳哲宇老師《新媒體藝術全景》課程延伸練習與作品。",
+  "playground.tinkering001.coreConceptTitle": "CONCEPT",
+  "playground.tinkering001.coreConcept": `這是一份 p5.js 課堂練習作品，核心在於**基礎二維座標變換（\`translate\`、\`scale\`、\`rotate\`）與隨機數（\`random\`）的組合應用**。透過將畫布原點移至滑鼠位置並搭配隨機旋轉與表情變化，讓簡單的矩形與圓形在低影格率下產生活潑、帶點無厘頭的「印章式鬼臉」視覺效果。`,
+  "playground.tinkering002.coreConceptTitle": "CONCEPT",
+  "playground.tinkering002.coreConcept": `這是一份 p5.js 課堂練習作品，核心在於**結合 HSB 色相循環與連續座標變換（\`translate\`、\`scale\`、\`rotate\`）繪製彩虹弧線軌跡**。透過讓色相隨 \`frameCount\` 平滑推移，並在深色背景上以半透明線條疊加圓弧，讓單一 \`arc()\` 在移動與旋轉中演化出具有律動感的彩虹光痕。`,
+  "playground.tinkering003.coreConceptTitle": "CONCEPT",
+  "playground.tinkering003.coreConcept": `這是一份 p5.js 課堂練習作品，核心在於**結合 HSB 色相循環、連續座標變換（\`translate\`、\`scale\`、\`rotate\`）與滑鼠按壓填色互動（\`mouseIsPressed\`）**。透過讓矩形在移動與旋轉中隨時間換色，並在按住滑鼠時切換為半透明填色，呈現出線條與色塊交織的課堂動態實驗。`,
 
-  "playground.experiment005.title": "海邊的煙火",
-  "playground.experiment005.label": "互動藝術",
-  "playground.experiment005.description":
-    "以動態波浪與粒子效果打造海邊夜景，點擊畫面即可施放煙火，按住 Shift 再點擊可以一次施放兩朵。也能調整星星數量、煙火大小與施放速度，欣賞煙火在海面上閃爍的倒影。",
-  "playground.experiment005.note":
-    "陳哲宇老師《新媒體藝術全景》課程延伸練習與作品。",
+  "playground.tinkering004.title": "彩繪玻璃",
+  "playground.tinkering004.label": "互動藝術",
+  "playground.tinkering004.description":
+    "走進光影交織的彩繪玻璃穹頂，陽光穿過金黃、赤紅與靛藍玻璃，在鉛條分割的幾何碎片間折射出斑斕彩虹。細微氣泡與斜向反光在玻璃表面閃爍，隨每一次點擊切換暖陽、冷藍或紫光。",
+  "playground.tinkering004.note":
+    "吳哲宇老師《新媒體藝術全景》課程延伸練習與作品。",
 
-  "playground.experiment006.title": "微風拂過的地方",
-  "playground.experiment006.label": "互動藝術",
-  "playground.experiment006.description":
-    "花莖會自己找空曠處慢慢長出並開出小花。滑鼠移過花朵時，花瓣會像被微風吹散一樣往下飄，漸漸在下方鋪成花路；在底部揮動滑鼠，地上的花瓣還會被風微微揚起。也能透過控制面板調整花朵大小與切換色系。",
-  "playground.experiment006.note":
-    "陳哲宇老師《新媒體藝術全景》課程延伸練習與作品。",
+  "playground.tinkering005.title": "海邊的煙火",
+  "playground.tinkering005.label": "互動藝術",
+  "playground.tinkering005.description":
+    "仰望靜謐海夜：繁星在深藍天幕呼吸，煙火於海平線綻放，化作金粉與流光。碎光墜入層疊海浪，隨潮汐起伏碎成粼粼倒影。點擊夜空，親手編織一場只屬於海與夜的夏日花火祭。",
+  "playground.tinkering005.note":
+    "吳哲宇老師《新媒體藝術全景》課程延伸練習與作品。",
 
+  "playground.tinkering006.title": "微風拂過的地方",
+  "playground.tinkering006.label": "互動藝術",
+  "playground.tinkering006.description":
+    "會生長的花牆，翠綠藤蔓沿著未被探索的角落蜿蜒分岔，在盡頭綻放繽紛花朵，隨呼吸微微顫動。當指尖輕觸花瓣，花雨紛飛飄落，在底部鋪成一片柔軟花毯；揮動手勢拂過地面，落花又隨微風輕輕揚起。",
+  "playground.tinkering006.note":
+    "吳哲宇老師《新媒體藝術全景》課程延伸練習與作品。",
+
+  "playground.tinkering007.title": "深海夜店",
+  "playground.tinkering007.label": "聲音互動藝術",
+  "playground.tinkering007.description":
+    "走進霓虹深海，鼓點讓光暈脈動，人聲化成花園鰻吐出的字串，音符則召喚海底生物。珊瑚、海草、氣泡與波紋共同構成一座會隨聲音呼吸的水下舞池。",
+  "playground.tinkering007.note":
+    "吳哲宇老師《新媒體藝術全景》課程延伸練習與作品。",
+
+  "playground.tinkering001.inspiration":
+    "以表情符號與像素角色為起點，讓每次移動都留下不同個性的臉。",
+  "playground.tinkering001.technique":
+    "使用 p5.js 在畫布上逐格繪製，透過隨機色彩、旋轉、瞳孔位置與嘴型，組合出不重複的表情。",
+  "playground.tinkering001.usage":
+    "移動滑鼠，在畫面不同位置留下方塊臉；調整速度與方向，觀察表情和排列如何改變。",
+  "playground.tinkering001.iteration":
+    "從基本幾何形狀開始，逐步加入五官、隨機參數與滑鼠座標，讓單一圖形變成連續筆刷。",
+  "playground.tinkering001.variants":
+    "每次繪製都會改變顏色、眼神、旋轉角度與嘴巴比例，因此畫面會持續長出新的角色。",
+  "playground.tinkering001.inspiration.image1": "圖片參考自 Pinterest",
+  "playground.tinkering001.inspiration.image2": "幾何造型與畫面節奏",
+  "playground.tinkering001.inspiration.image3": "封面暫作靈感素材示意",
+  "playground.tinkering001.inspiration.image1Alt": "001 靈感板封面預覽",
+  "playground.tinkering001.inspiration.image2Alt": "001 靈感板封面預覽",
+  "playground.tinkering001.inspiration.image3Alt": "001 靈感板封面預覽",
+  "playground.tinkering001.variants.image1": "色彩變化",
+  "playground.tinkering001.variants.image2": "表情變化",
+  "playground.tinkering001.variants.image3": "旋轉與排列變化",
+  "playground.tinkering001.variants.image1Alt": "001 變體預覽",
+  "playground.tinkering001.variants.image2Alt": "001 變體預覽",
+  "playground.tinkering001.variants.image3Alt": "001 變體預覽",
+  "playground.tinkering001.iteration.version1Title": "基本方塊臉",
+  "playground.tinkering001.iteration.version1Description":
+    "先以封面圖示意初版方向，建立角色比例與主要色彩。",
+  "playground.tinkering001.iteration.version2Title": "加入表情變化",
+  "playground.tinkering001.iteration.version2Description":
+    "沿用封面作為預覽圖，示意加入眼神、嘴型與旋轉變化。",
+  "playground.tinkering001.iteration.version3Title": "形成互動筆刷",
+  "playground.tinkering001.iteration.version3Description":
+    "沿用封面作為預覽圖，示意整合滑鼠軌跡與隨機生成。",
+
+  "playground.tinkering002.inspiration":
+    "從霓虹招牌與長曝光光軌取材，把滑鼠移動轉化成一段段彩色弧線。",
+  "playground.tinkering002.technique":
+    "以 HSB 色彩模式循環色相，結合旋轉、縮放與半透明描邊，在連續畫布上累積殘影。",
+  "playground.tinkering002.usage":
+    "在畫面上移動滑鼠，弧線會跟著游標出現；改變移動速度與路徑，試著交疊出不同光帶。",
+  "playground.tinkering002.iteration":
+    "先建立單一弧線，再加入色相循環與逐格旋轉，最後利用不清除畫布的方式保留運動軌跡。",
+  "playground.tinkering002.variants":
+    "弧線大小、旋轉方向、移動距離與色彩都會隨時間變化，每條路徑都形成不同的光感。",
+  "playground.tinkering003.inspiration":
+    "把螢光筆刷與幾何積木的感覺放進同一條光軌，讓線條也能在點擊時變得飽滿。",
+  "playground.tinkering003.technique":
+    "以 p5.js 的 HSB 色彩、逐格旋轉與圓角矩形描邊建立筆刷，按住滑鼠時切換為半透明填色。",
+  "playground.tinkering003.usage":
+    "移動滑鼠繪出方塊光軌；按住滑鼠可填滿形狀，按 S 可儲存畫面。",
+  "playground.tinkering003.iteration":
+    "從弧線筆刷延伸，將基本形狀改成圓角方塊，再加入按壓狀態與儲存快捷鍵。",
+  "playground.tinkering003.variants":
+    "拖曳路徑、停留位置和按壓時機都會改變形狀的重疊方式；填色也會讓光軌呈現不同密度。",
+  "playground.tinkering001.inspiration": `受到上課練習與塗鴉本鬼臉的啟發，想像課堂筆記本邊緣隨手畫出的俏皮小臉，帶著低影格率定格動畫般的跳動感、明亮的藍紫粉彩與誇張的表情變化，營造出輕鬆、實驗性又充滿童趣的創作氛圍。`,
+  "playground.tinkering001.technique": `這是一段基於 p5.js 撰寫的課堂基礎互動練習程式，設定每秒 10 格（\`frameRate(10)\`）讓隨機變化更容易被肉眼捕捉，並將繪製原點跟隨滑鼠移動。作品運用的主要技術包括：
+
+- **座標系變換（Coordinate Transformation）**：使用 \`translate(mouseX, mouseY)\` 移動原點、\`scale(0.5)\` 縮放尺寸，並結合 \`rotate(random(0, TWO_PI))\` 讓每張小臉以隨機角度出現。
+- **基礎幾何圖形與圓角控制（Primitives & Rounded Corners）**：運用 \`rect()\` 搭配圓角半徑繪製臉型與嘴巴，以 \`circle()\` 組合出眼白與黑眼珠。
+- **隨機變數驅動表情與色彩（Randomized Attributes）**：透過 \`random()\` 讓臉部色值、眼珠水平偏移量（\`panX\`）與嘴巴高度在每格產生不同組合。
+- **影格率控制（Frame Rate Throttling）**：將 \`frameRate(10)\` 放慢節奏，使跳動的表情與旋轉不會過於閃爍。`,
+  "playground.tinkering001.usage": `- **移動滑鼠**：控制小臉生成的基準位置，游標走到哪裡，小臉就會跟著旋轉出現並留下軌跡。
+- **觀察表情與顏色變化**：每一格畫面都會隨機改變臉部色調、旋轉角度、眼珠左右偏移位置以及嘴巴開合高度。`,
+  "playground.tinkering001.variants": ``,
+  "playground.tinkering002.inspiration": `受到上課色彩與動態軌跡練習的啟發，想像在暗色畫布上用細緻光筆描繪彩虹弧線，隨著時間推移色彩不斷輪轉、尺寸與角度微微起伏，營造出帶有實驗感、色彩流動且輕盈律動的課堂光影氛圍。`,
+  "playground.tinkering002.technique": `這是一段基於 p5.js 撰寫的課堂互動練習程式，切換至 HSB 色彩模式並設定 \`frameRate(10)\`，讓滑鼠移動時的旋轉角度與彩虹色相變化更容易觀察。作品運用的主要技術包括：
+
+- **HSB 色彩模式與色相循環（HSB Color Mode & Hue Cycling）**：使用 \`colorMode(HSB, 360, 100, 100, 100)\` 並以 \`(frameCount * 2) % 360\` 讓色相隨影格數循環變化，搭配高飽和度、高亮度與 \`60\` 透明度。
+- **連續座標變換（Continuous Coordinate Transform）**：將原點移至 \`(mouseX, mouseY)\`，每幀以 \`scale(random(0.2, 0.5))\` 縮放並以 \`rotate(frameCount * 0.2)\` 隨時間旋轉。
+- **開放圓弧繪製（Arc Geometry）**：以 \`noFill()\` 搭配 \`strokeWeight(2)\` 繪製 \`0\` 到 \`PI + HALF_PI\` 的圓弧，形成帶有開口的旋轉弧線。
+- **鍵盤匯出功能（Keyboard Save）**：按下 \`s\` 鍵可將當前畫面儲存為 raibow arc.jpg（目前程式嚴格比對小寫 \`'s'\`）。`,
+  "playground.tinkering002.usage": `- **移動滑鼠**：控制彩虹弧線的繪製位置，滑鼠移動時會沿途留下旋轉與縮放變化的彩色弧線。
+- **觀察色彩與弧線變化**：隨著 \`frameCount\` 推進，弧線顏色會沿著 HSB 色相環循環變換，旋轉角度也會持續推進。
+- **鍵盤 s 鍵**：將目前畫布畫面儲存為 raibow arc.jpg 圖片。`,
+  "playground.tinkering002.variants": ``,
+  "playground.tinkering003.inspiration": `受到上課色彩與幾何互動練習的啟發，想像在暗色畫布上用變色幾何形狀描繪軌跡，輕移滑鼠是細膩線條，按住滑鼠則化為透光色塊，營造出帶有實驗感、色彩流動且操作回饋直覺的課堂氛圍。`,
+  "playground.tinkering003.technique": `這是一段基於 p5.js 撰寫的課堂互動練習程式，切換至 HSB 色彩模式並設定 \`frameRate(10)\`，讓矩形的旋轉、縮放與色相變化更容易觀察。作品運用的主要技術包括：
+
+- **HSB 色彩模式與色相循環（HSB Color Mode & Hue Cycling）**：使用 \`colorMode(HSB, 360, 100, 100, 100)\` 並以 \`(frameCount * 2) % 360\` 讓色相隨影格數循環變化，搭配高飽和度、高亮度與 \`60\` 透明度。
+- **連續座標變換（Continuous Coordinate Transform）**：將原點移至 \`(mouseX, mouseY)\`，每幀以 \`scale(random(0.2, 0.5))\` 縮放並以 \`rotate(frameCount * 0.2)\` 隨時間旋轉。
+- **滑鼠按壓填色切換（mouseIsPressed Fill Toggle）**：預設使用 \`noFill()\` 描繪 \`strokeWeight(2)\` 外框；當 \`mouseIsPressed\` 為真時，改以相同的 HSB 色彩進行半透明填色。
+- **圓角矩形繪製與存檔（Rounded Rect & Keyboard Save）**：呼叫 \`rect(50, 50, 200, 200, 0, PI + HALF_PI)\` 繪製矩形；按下 \`s\` 鍵可將畫面存為 rect arc.jpg（目前為小寫 \`'s'\` 判斷）。`,
+  "playground.tinkering003.usage": `- **移動滑鼠**：控制矩形的繪製位置，滑鼠移動時會沿途留下旋轉與縮放變化的彩虹矩形外框。
+- **按住滑鼠左鍵並移動**：讓繪製中的矩形填滿與邊框相同的 HSB 半透明色彩，形成色塊疊加效果。
+- **鍵盤 s 鍵**：將目前畫布畫面儲存為 rect arc.jpg 圖片。`,
+  "playground.tinkering003.variants": ``,
+  "playground.tinkering002.variants.image1": "彩虹弧線變化",
+  "playground.tinkering002.variants.image1Alt": "作品 002 延伸變化",
+  "playground.tinkering003.variants.image1": "色彩與形狀變化",
+  "playground.tinkering003.variants.image1Alt": "作品 003 延伸變化",
+  "playground.tinkering004.inspiration":
+    "以教堂彩繪玻璃透光後的色塊與幾何鉛線為靈感，將整面畫布組成一扇抽象窗景。",
+  "playground.tinkering004.inspiration.image1": "圖片參考自 Pinterest",
+  "playground.tinkering004.technique":
+    "建立格點並隨機偏移頂點，再將相鄰區域切分成多邊形；以色彩透明度、漸層和細小氣泡營造玻璃質感。",
+  "playground.tinkering004.usage":
+    "點擊畫面改變整體光色；按 R 重新排列幾何切割，試著比較不同窗格組合。",
+  "playground.tinkering004.iteration":
+    "先完成格點與多邊形拼接，再加入彩色玻璃、光線明暗和表面氣泡，讓靜態構圖更接近透光材質。",
+  "playground.tinkering004.variants":
+    "重新排列會改變三角形與四邊形的比例；色相和明暗切換則讓同一構圖呈現不同時段的光線。",
+  "playground.tinkering005.inspiration":
+    "將海面夜色與節慶煙火並置，讓光點在天空綻放後，也能映回起伏的水面。",
+  "playground.tinkering005.inspiration.image1": "圖片參考自 Pinterest",
+  "playground.tinkering005.technique":
+    "以 p5.js 粒子模擬煙火速度、拖尾與消散，搭配多層波浪；透過 OPC 控制星星數、煙火大小和速度。",
+  "playground.tinkering005.usage":
+    "點擊畫面施放煙火；按住 Shift 再點擊可同時施放兩朵。使用控制面板調整星星數量、煙火大小與速度。",
+  "playground.tinkering005.iteration":
+    "由夜空與海浪的基礎場景出發，加入粒子爆發、光點倒影和可調參數，讓觀者能參與場景節奏。",
+  "playground.tinkering005.variants":
+    "點擊位置、是否按住 Shift，以及控制面板的參數組合，都會改變煙火分布、規模和海面反光。",
+  "playground.tinkering006.inspiration":
+    "從花園裡被微風吹動的花瓣與逐漸蔓延的植物出發，描繪一個會自行生長的花牆。",
+  "playground.tinkering006.inspiration.image1": "圖片參考自 Pinterest",
+  "playground.tinkering006.technique":
+    "以粒子逐步延伸花莖、記錄可生長區域並生成花朵；花瓣粒子與地面堆積層分別處理，花朵大小和色盤由 OPC 控制。",
+  "playground.tinkering006.usage":
+    "讓花朵持續生長，將滑鼠移過花朵吹散花瓣；在畫面底部移動滑鼠可揚起落瓣，並用面板調整花朵大小與色系。",
+  "playground.tinkering006.iteration":
+    "先建立花莖的生長與避讓，再加入開花、飄落粒子和地面花瓣，最後補上風的互動與可調色盤。",
+  "playground.tinkering006.variants":
+    "花朵大小、色盤選擇、滑鼠經過的位置和底部風向都會改變花牆的密度與花瓣分布。",
+  "playground.tinkering004.coreConceptTitle": "CONCEPT",
+  "playground.tinkering004.coreConcept": `作品以「聖家堂（Sagrada Família）」彩繪玻璃窗的光影神聖感為靈感，探索**色彩透光折射與鉛條幾何秩序的交織**。透過不規則網格拼接出手工玻璃碎片，並結合徑向漸層厚度、氣泡雜質紋理與可切換的全局光源，讓畫面呈現宛如陽光穿透教堂彩繪玻璃的通透與莊嚴。`,
+  "playground.tinkering004.inspiration": `受到巴塞隆納聖家堂彩繪玻璃的啟發，想像清晨或午後陽光斜射進高聳石造空間，暖金與寶石紅、鈷藍玻璃被光束點亮，鉛條勾勒出幾何光影，玻璃內的微小氣泡與反光帶隨著光線角度變換，營造出神聖、溫暖又充滿彩虹律動的光影氛圍。`,
+  "playground.tinkering004.technique": `以靜態重繪（\`noLoop()\` 搭配 \`redraw()\`）呈現手工彩繪玻璃窗的透光層次與鉛條結構。作品運用的主要技術包括：
+
+- **擾動網格與多邊形分割（Jittered Grid & Polygon Tiles）**：將畫布依 \`step = 65\` 劃分格點並加入隨機位移（\`jx\`、\`jy\`），依機率拆分為雙三角形或四邊形玻璃片（\`tiles\`）。
+- **Canvas 徑向漸層與透光混合（Radial Gradient & ADD Blend Mode）**：使用 \`drawingContext.createRadialGradient()\` 為每塊玻璃建立中心透亮、邊緣微暗的厚度感，並以 \`blendMode(ADD)\` 疊加整體光源洗色（\`washAlpha\`）。
+- **手工玻璃質感模擬（Glare Streaks & Glass Grain）**：繪製斜向反光帶與大量細微氣泡、暗部雜質（\`glassGrain\`），還原手工玻璃的微瑕與光澤。
+- **光線切換與重組互動（Light Presets & Rebuild）**：點擊滑鼠可隨機切換暖光、暖橘光、藍光、淡紫光或純白光預設組；按 \`R\` 鍵重建玻璃拼貼，按 \`S\` 鍵匯出影像。`,
+  "playground.tinkering004.usage": `- **滑鼠點擊**：隨機切換全局光線預設（包含色溫、光影強度、透光疊加與反光角度），並重新繪製畫面。
+- **鍵盤 R 鍵**：重新生成一組新的不規則彩繪玻璃拼貼結構與配色分佈。
+- **鍵盤 S 鍵**：將當前彩繪玻璃光影畫面儲存為 \`stained glass.jpg\` 圖片。`,
+  "playground.tinkering004.iteration":
+    "從不規則網格與多邊形玻璃片開始，逐步加入徑向透光、手工玻璃氣泡與反光，再補上光線預設切換和拼貼重組。",
+  "playground.tinkering004.variants": `玻璃窗的幾何結構與透光質感都能彈性變換，例如改變網格切分的細碎程度、三角形與四邊形的比例，或替換玻璃底色與氣泡雜質的多寡，就能做出不同工藝風格的拼貼；再搭配調整光線色調、透光強度與斜向反光角度，整面玻璃便會呈現出從清晨微光到午後艷陽的豐富層次。`,
+  "playground.tinkering005.coreConceptTitle": "CONCEPT",
+  "playground.tinkering005.coreConcept": `作品以「夏夜海濱花火祭」為靈感，探討**瞬逝的爆發力（煙火粒子物理）與永恆的律動感（海浪與潮汐週期）之間的視覺對話**。透過多層次煙火結構（主星、外環、垂柳、二次分裂）與海面波紋擾動演算法，讓空中綻放的光芒在海面產生動態折射與碎裂倒影，創造虛實交映的沉浸式音畫氛圍。`,
+  "playground.tinkering005.inspiration": `受到日本海上花火大會的啟發，想像夏夜微涼的海風吹過海面，遠方夜空接連綻放絢麗煙火，光芒灑落並碎裂在層疊起伏的波浪與薄霧之中，營造出既熱鬧浪漫又帶著靜謐療癒感的夏日海夜氛圍。`,
+  "playground.tinkering005.technique": `畫面以三分之二處為海平線劃分星空與海面，開場會自動依序施放數發煙火作為序曲，之後使用者可以透過滑鼠與參數滑桿自由創作。作品運用的主要技術包括：
+
+- **離屏快取繪製（Offscreen Graphics Buffer）**：使用 \`createGraphics()\` 預先繪製天空、海平線與深海漸層底圖（\`lerpColor\`），減輕每幀重繪負擔。
+- **多層次粒子系統（Multi-Layer Particle System）**：拆分為 Main、Outer、Willow、Mini（二次分裂）四種粒子與 Flash / Halo 光暈，並結合拖尾陣列（Trail）、閃爍正弦波（Twinkle）與色彩線性插值（\`lerpRgb\`）。
+- **柏林噪聲與三角波浪疊加（Perlin Noise & Wave Layers）**：以 140 層波浪結合 \`sin()\`、\`cos()\` 與 \`noise()\` 模擬潮汐湧動（Surge）與海面泡沫分佈。
+- **動態水面反射映射（Dynamic Water Reflection）**：將海平線上的煙火座標投影至海面下方，疊加波浪水平擾動（\`waveJitterX\`）與隨高度衰減的透明度。
+- **參數控制與匯出互動（OPC Sliders & Keyboard/Mouse Events）**：透過 \`OPC.slider\` 即時調整星星數量、煙火大小與速度，支援點擊 \`Shift\` 雙連發施放與按 \`S\` 鍵匯出 JPG 影像。`,
+  "playground.tinkering005.usage": `- **滑鼠左鍵點擊**：在游標位置施放一朵隨機配色的多層次煙火（主星＋外環＋金色垂柳＋中心光暈）。
+- **按住 Shift 再點擊**：施放雙連發煙火，在點擊處旁額外觸發一朵鄰近煙火，營造齊發效果。
+- **參數滑桿（OPC Sliders）**：
+  - \`starCount\`：即時增減夜空中的閃爍星星數量（0–250 顆）。
+  - \`fireworkScale\`：控制煙火爆裂半徑與粒子大小（0.7–1.5 倍）。
+  - \`fireworkSpeed\`：調整煙火擴散初速、重力墜落與消散節奏（0.3–1.2 倍）。
+- **鍵盤 S 鍵**：將當前花火與海浪交織的瞬間儲存為 \`ocean fireworks.jpg\` 圖片。`,
+  "playground.tinkering005.iteration":
+    "煙火作品的迭代暫時沿用作品七的 V1–V4，之後可替換成各版本的煙火畫面與說明。",
+  "playground.tinkering005.variants": `透過調整煙火的規模、施放速度與夜空星星數量，就能營造出從寧靜微光到盛大慶典的截然不同氣氛。`,
+  "playground.tinkering006.coreConceptTitle": "CONCEPT",
+  "playground.tinkering006.coreConcept": `作品以「展覽花牆」為靈感，探索**有機生長的蔓延感與觀者觸碰後的消散、堆積循環**。透過網格探索演算法讓花莖自然鋪滿畫面並開出花朵，再將「花朵綻放 → 觸碰飄落 → 地面堆積與揚起」轉化為可互動的動態生態，讓整面數位花牆充滿生命力與觸覺回饋。`,
+  "playground.tinkering006.inspiration": `受到大型展覽花牆的啟發，想像走入沉浸式展場時，綠意藤蔓與繁花層層蔓生包圍視線，花朵在微光中綻放，隨著觀者走近或輕拂，花瓣如雪般落下並聚攏在腳邊，交織出浪漫、生機盎然又帶點詩意的展演氛圍。`,
+  "playground.tinkering006.technique": `這是一幅基於 p5.js 開發的互動式生成藝術作品，初始以 5×5 網格在畫面中撒下放射狀花莖種子，並透過控制面板調整花朵尺寸與花色主題。作品運用的主要技術包括：
+
+- **網格拜訪度探索演算法（Visit Grid Exploration）**：將畫布切分為 \`48×48\` 網格統計造訪次數，引導花莖優先往較少經過的方向轉向（\`getLeastVisitedAngle\`），並結合 Perlin Noise 產生自然蜿蜒的分岔生長（\`split\`）。
+- **離屏花莖畫布快取（Offscreen Stem Layer）**：使用 \`createGraphics()\` 獨立繪製累積的花莖軌跡，避免每幀重算大量已長出的枝條。
+- **多階段花瓣生命週期（Bloom → Falling → Ground Petals）**：花朵以三次方緩動（Ease-Out）綻放，滑鼠靠近會觸發花瓣散落與重力搖曳，落地後轉為堆積花瓣並支援滑鼠揮動揚起。
+- **參數控制與影像匯出（OPC Controls & Key Save）**：透過 \`OPC.slider\` 調整 \`flowerSize\`、\`OPC.palette\` 切換三組花色盤。`,
+  "playground.tinkering006.usage": `- **滑鼠靠近或劃過花朵**：觸發花朵凋謝散落，化作片片花瓣隨重力與風向飄落至畫面底部。
+- **快速揮動滑鼠靠近底部花瓣**：讓已堆積在底部的花瓣受氣流擾動而微微揚起、旋轉並重新落回地面。
+- **控制面板（OPC Controls）**：
+  - \`flowerSize\`：調整花朵綻放的目標尺寸（12–64）。
+  - \`currentPalette\`：切換三組不同的花朵色彩配置。
+- **鍵盤 S 鍵**：將當前花牆與落花畫面儲存為 \`flower wall.jpg\` 圖片。`,
+  "playground.tinkering006.iteration":
+    "從花莖蔓延到花朵綻放，再到經由觸碰花瓣飄落，最後花瓣堆積於地面與揚起的三個階段。",
+  "playground.tinkering006.iteration.version1Title": "產生出花莖跟花朵",
+  "playground.tinkering006.iteration.version1Description":
+    "花莖延伸到盡頭或分岔時，會在節點開出花朵，花瓣數與尺寸略有差異，並以平滑的緩動效果慢慢撐開，隨後帶點輕微的呼吸起伏。",
+  "playground.tinkering006.iteration.version2Title": "產生更多花莖",
+  "playground.tinkering006.iteration.version2Description":
+    "當滑鼠游標靠近或劃過花朵時，花朵會散開並化作多片花瓣，受重力往下掉的同時，還會隨著左右搖擺與旋轉慢慢飄散。",
+  "playground.tinkering006.iteration.version3Title":
+    "把消散的效果改為粒子消散的感覺",
+  "playground.tinkering006.iteration.version3Description":
+    "飄到畫面底部的花瓣會停留在地面累積成一層落花；當滑鼠快速揮動靠近這群落花時，花瓣會被氣流帶起、微微翻轉再落回地面。",
+
+  "playground.tinkering006.variants": `可以透過切換花色盤與調整花朵大小外，來微調花牆的茂密程度與色彩氛圍。`,
+  "playground.tinkering007.inspiration":
+    "靈感來自參觀水族館時的觀察，參考了水箱裡的前後景佈局、從上方斜射進深藍水層的光線，以及生物悠游互動的狀態。把這種暗室水光感結合夜店的霓虹色彩，讓原本慵懶休閒的水族箱變成一座會跟著鼓聲、音樂和說話聲一起律動的「深海夜店」。",
+  "playground.tinkering007.inspiration.image1": "圖片參考自 Pinterest",
+  "playground.tinkering007.inspiration.image1Alt": "深海夜店珊瑚礁與霓虹光景",
+  "playground.tinkering007.technique": `本作品基於 **p5.js** 與 **OpenAudioVisual（\`oav-p5.js\`）** 音訊互動架構開發，透過即時音訊分析與 MIDI 訊號驅動整座全螢幕生態場域：
+
+- **音訊節奏與音量響應**：串接即時鼓聲偵測（\`kickDetected\` / \`snareDetected\`）與麥克風音量（\`micLevel\`），動態映射至全場發光度（\`drumGlow\`）、水下光束呼吸幅度、海草擺動速度與氣泡生成頻率。
+- **MIDI 雙音域互動與生命週期管理**：依據 MIDI 音高分流互動行為——低音域觸發同心擴散波紋；中高音域則循環生成 7 種程式化繪製的發光海洋生物，並透過數量上限與漸隱（Alpha Fade-out）機制維持畫面呼吸感。
+- **語音轉譯粒子系統**：將麥克風收音門檻與字元佇列（Speech Queue）結合，讓海底花園鰻在偵測到人聲時依序吐出密集的英文字母串，敲鼓時則釋放音符，將無形的聲音轉化為具方向性的動態視覺軌跡。`,
+  "playground.tinkering007.usage":
+    "開啟作品後允許音訊功能。鼓點驅動花園鰻和光暈，人聲讓花園鰻吐出字串，MIDI 鍵盤可召喚生物。按 1、2、3 切換場景層級，按 C 重置，按 P 儲存畫面。",
+  "playground.tinkering007.iteration":
+    "作品從聲音驅動的核心玩法出發，逐步擴展海床生態、花園鰻聲音轉譯與深海背景層次。",
+  "playground.tinkering007.iteration.version1Title": "核心概念雛形",
+  "playground.tinkering007.iteration.version1Description":
+    "建立深海夜店的基本互動框架，串接鼓聲發光反應、MIDI 音高對應生物生成與低音擴散波紋，驗證「音樂即生態」的核心玩法。",
+  "playground.tinkering007.iteration.version2Title": "豐富海床生態",
+  "playground.tinkering007.iteration.version2Description":
+    "擴充海床視覺細節，加入前後景交錯的飄帶狀海草、多樣化珊瑚叢（鹿角珊瑚、扇形珊瑚、海葵），並優化生物游動軌跡與嘴部吐氣泡的物理動態。",
+  "playground.tinkering007.iteration.version3Title": "加入花園鰻與聲音轉譯",
+  "playground.tinkering007.iteration.version3Description":
+    "在海床加入鮮豔分段配色的花園鰻群，賦予牠們「聲音翻譯器」的角色：敲鼓時吐出音符，說話時連續吐出沒有氣泡框的密集字母串，強化人聲與節奏的視覺回饋。",
+  "playground.tinkering007.iteration.version4Title": "深化背景空間縱深",
+  "playground.tinkering007.iteration.version4Description":
+    "將純色背景升級為垂直深海漸層，疊加寬幅斜向柔和光束，讓光束隨節奏微幅呼吸擺動。",
+  "playground.tinkering007.variants":
+    "切換場景層級或改變輸入來源，就能探索不同密度的海底生態；MIDI 音高與力度也會帶來不同的生物和反應。",
+
+  "playground.tinkering007.coreConceptTitle": "CONCEPT",
+  "playground.tinkering007.guideTitle": "玩法與操作指南",
+  "playground.tinkering007.coreConcept": `一座結合**深海生態**與**電子音訊互動**的即時生成場域。背景採用垂直深海漸層，搭配光束與底部青光，營造兼具海底縱深與夜店光影呼吸感的空間；海床由多層次飄帶海草、珊瑚礁叢，以及鮮豔配色的花園鰻群組成。
+
+整個場域會隨著聲音與操作即時變化：
+
+- **節奏與音量驅動氛圍**：鼓聲會拉高整體發光度，帶動光束與氣泡律動；麥克風音量則會讓水流晃動、生成氣泡，並觸發環境反應。
+- **生物與生態互動**：海馬、蝦與魚會隨水流游動，並從嘴巴或前方吐出氣泡。創造的生物有數量上限；超過上限時，最早出現的生物會逐漸透明淡出。
+- **花園鰻的聲音轉譯**：花園鰻不只是海床裝飾。敲鼓時會吐出音符（♪、♫、♬）；偵測到說話時，則會密集吐出英文字母串或單字，像是在舞池中唱歌、對話。`,
+  "playground.tinkering007.guide": `### **1. MIDI 鍵盤互動**
+
+- **低音區**：在畫面中觸發霓虹擴散波紋，音高與色票會隨按鍵變化。
+- **中高音區**：依音高循環召喚 7 種生物：水母、燈籠魚、海馬、蝦子、小魚、發光精靈與海龜。顏色隨機，大小會依力度微調；超過數量上限時，最早生成的生物會漸隱消失。
+
+### **2. 鼓與麥克風互動**
+
+- **鼓聲（Kick / Snare）**：提升全場發光度、光束亮度與氣泡活躍度；小鼓還會帶出波紋，同時讓花園鰻吐出音符。
+- **說話／麥克風收音**：音量提升時會加快海草與生物游動、增加氣泡；偵測到說話時，花園鰻會連續吐出英文字母或短字。
+
+### **3. 鍵盤快捷鍵**
+
+- **\`C\`**：清空目前召喚的生物、波紋、氣泡與字元，重設場景。
+- **\`P\`**：將目前畫面存成 PNG 圖檔（\`deep-sea-club-fullscreen.png\`）。`,
+  "playground.detail.back": "返回 Playground",
+  "playground.detail.open": "開啟互動作品",
+  "playground.detail.zoomImage": "放大檢視圖片",
+  "playground.detail.closeImageViewer": "關閉圖片檢視",
+  "playground.detail.imageViewerLabel": "圖片檢視視窗",
+  "playground.detail.openPrompt": "準備好進入作品了嗎？",
+  "playground.detail.about": "ABOUT THIS TINKERING",
+  "playground.detail.ideaTitle": "CONCEPT",
+  "playground.detail.inspirationTitle": "MOOD BOARD",
+  "playground.detail.techniqueTitle": "OVERVIEW",
+  "playground.detail.usageTitle": "HOW TO PLAY",
+  "playground.detail.iterationTitle": "ITERATION",
+  "playground.detail.variantsTitle": "VARIATIONS",
+  "playground.detail.try": "TRY IT YOURSELF",
+  "playground.detail.footer": "CARROTLAB / PLAYGROUND",
+  "playground.related.eyebrow": "ANOTHER LITTLE TINKERING",
+  "playground.related.title": "要不要也玩玩其他作品？",
+  "playground.related.count": "RELATED WORKS",
   "playground.restart": "重新開始",
   "playground.fullscreen": "全螢幕",
   "playground.viewCode": "查看程式碼",

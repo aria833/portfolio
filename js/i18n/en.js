@@ -796,48 +796,239 @@ window.CarrotLabDictionaries["en"] = {
     "Small experiments, playful ideas, and things I'm learning along the way.",
   "playground.all": "Explore More",
 
-  "playground.experiment001.title": "Mouse Brush - Blinking Little Blocks",
-  "playground.experiment001.label": "Interactive Art",
-  "playground.experiment001.description":
-    "Move your cursor across the dark canvas to leave a trail of spinning little block faces! Each one has its own personality, randomly changing colors, eye directions, and mouth sizes every time.",
-  "playground.experiment001.note":
+  "playground.tinkering001.title": "Mouse Brush - Blinking Little Blocks",
+  "playground.tinkering001.label": "Interactive Art",
+  "playground.tinkering001.description":
+    "Rounded little faces spin into view wherever the cursor goes! At a playful ten frames per second, they shimmer in blue and violet while their eyes glance side to side and their mouths shift between surprise and laughter. This lively class experiment uses simple geometry to fill the page with cheerful faces.",
+  "playground.tinkering001.note":
     "Extended exercises and works from Che-Yu Wu's New Media Art course.",
 
-  "playground.experiment002.title": "Mouse Brush - Swirling Arc Trails",
-  "playground.experiment002.label": "Interactive Art",
-  "playground.experiment002.description":
-    "Rainbow-gradient C-shaped lines spin and scale along with your mouse. Wave your cursor across the dark canvas to weave layered, neon-like light trails.",
-  "playground.experiment002.note":
+  "playground.tinkering002.title": "Mouse Brush - Swirling Arc Trails",
+  "playground.tinkering002.label": "Interactive Art",
+  "playground.tinkering002.description":
+    "Colorful arcs unfurl as the cursor dances across a dark canvas. HSB hues circle through the spectrum with frameCount, weaving delicate light trails. At a steady ten frames per second, each movement draws a rainbow vortex in the night; press S to save the trail.",
+  "playground.tinkering002.note":
     "Extended exercises and works from Che-Yu Wu's New Media Art course.",
 
-  "playground.experiment003.title": "Mouse Brush - Drifting Block Trails",
-  "playground.experiment003.label": "Interactive Art",
-  "playground.experiment003.description":
-    "Slide your mouse to draw a trail of spinning, color-shifting rounded blocks—or try clicking and holding the mouse button to fill them in with solid color.",
-  "playground.experiment003.note":
+  "playground.tinkering003.title": "Mouse Brush - Drifting Block Trails",
+  "playground.tinkering003.label": "Interactive Art",
+  "playground.tinkering003.description":
+    "Geometric rectangles rotate and spread in rainbow hues as the cursor crosses a dark canvas. Their outlines stay crisp until you hold the mouse, when they fill with translucent color. At ten frames per second, press s to save this classroom light experiment.",
+  "playground.tinkering003.note":
     "Extended exercises and works from Che-Yu Wu's New Media Art course.",
 
-  "playground.experiment004.title": "Stained Glass - Light & Geometric Mosaic",
-  "playground.experiment004.label": "Interactive Art",
-  "playground.experiment004.description":
+  "playground.tinkering004.title": "Stained Glass - Light & Geometric Mosaic",
+  "playground.tinkering004.label": "Interactive Art",
+  "playground.tinkering004.description":
     "Simulates sunlight shining through colorful stained glass. Click the mouse to randomly shift the overall light hue and brightness, or press the R key to regenerate the geometric mosaic layout.",
-  "playground.experiment004.note":
+  "playground.tinkering004.note":
     "Extended exercises and works from Che-Yu Wu's New Media Art course.",
 
-  "playground.experiment005.title": "Ocean Fireworks",
-  "playground.experiment005.label": "Interactive Art",
-  "playground.experiment005.description":
+  "playground.tinkering005.title": "Ocean Fireworks",
+  "playground.tinkering005.label": "Interactive Art",
+  "playground.tinkering005.description":
     "An interactive seaside nightscape featuring animated ocean waves and particle-based fireworks. Click anywhere to launch fireworks, or hold Shift while clicking to launch two at once. Adjust the number of stars, firework size, and launch speed to create your own sparkling night sky, complete with shimmering reflections on the water.",
-  "playground.experiment005.note":
+  "playground.tinkering005.note":
     "Extended exercises and works from Che-Yu Wu's New Media Art course.",
 
-  "playground.experiment006.title": "Where the Breeze Brushes",
-  "playground.experiment006.label": "Interactive Art",
-  "playground.experiment006.description":
+  "playground.tinkering006.title": "Where the Breeze Brushes",
+  "playground.tinkering006.label": "Interactive Art",
+  "playground.tinkering006.description":
     "Stems slowly seek out open space as they grow and bloom into small flowers. Moving your cursor across a bloom sends petals drifting down like a gentle breeze, gradually forming a petal path below. Swishing your cursor along the bottom lifts fallen petals lightly into the air. You can also adjust flower size and switch color palettes from the control panel.",
-  "playground.experiment006.note":
+  "playground.tinkering006.note":
     "Extended exercises and works from Che-Yu Wu's New Media Art course.",
 
+  "playground.tinkering007.title": "Deep Sea Club",
+  "playground.tinkering007.label": "Audio-reactive Art",
+  "playground.tinkering007.description":
+    "Enter a neon-lit deep sea: drum beats pulse through the glow, voice becomes letters released by garden eels, and MIDI notes summon sea creatures. Coral, seaweed, bubbles, and ripples form an underwater dance floor that breathes with sound.",
+  "playground.tinkering007.note":
+    "A live audiovisual experiment connecting p5.js with Open Audio Visualizer (OAV), microphone input, and MIDI.",
+
+  "playground.tinkering001.inspiration":
+    "Starting with emoji and pixel characters, each cursor movement leaves behind a face with a different personality.",
+  "playground.tinkering001.technique":
+    "Draw frame by frame with p5.js, combining randomized color, rotation, pupil position, and mouth shape to make every expression unique.",
+  "playground.tinkering001.usage":
+    "Move the cursor to leave block faces across the canvas. Change your speed and direction to see how the expressions and arrangement shift.",
+  "playground.tinkering001.iteration":
+    "Begin with basic geometry, then add facial features, random parameters, and cursor coordinates to turn a single shape into a continuous brush.",
+  "playground.tinkering001.variants":
+    "Each mark changes its color, gaze, rotation, and mouth proportions, so new characters keep appearing across the canvas.",
+  "playground.tinkering001.inspiration.image1":
+    "Character color and expression references",
+  "playground.tinkering001.inspiration.image2":
+    "Geometric shapes and visual rhythm",
+  "playground.tinkering001.inspiration.image3":
+    "Cover image used as a temporary moodboard sample",
+  "playground.tinkering001.inspiration.image1Alt":
+    "Project 001 moodboard preview",
+  "playground.tinkering001.inspiration.image2Alt":
+    "Project 001 moodboard preview",
+  "playground.tinkering001.inspiration.image3Alt":
+    "Project 001 moodboard preview",
+  "playground.tinkering001.variants.image1": "Color variations",
+  "playground.tinkering001.variants.image2": "Expression variations",
+  "playground.tinkering001.variants.image3":
+    "Rotation and arrangement variations",
+  "playground.tinkering001.variants.image1Alt": "Project 001 variation preview",
+  "playground.tinkering001.variants.image2Alt": "Project 001 variation preview",
+  "playground.tinkering001.variants.image3Alt": "Project 001 variation preview",
+  "playground.tinkering001.iteration.version1Title": "Basic block face",
+  "playground.tinkering001.iteration.version1Description":
+    "The cover image temporarily previews the first direction: character proportions and core colors.",
+  "playground.tinkering001.iteration.version2Title": "Adding expressions",
+  "playground.tinkering001.iteration.version2Description":
+    "The cover image previews the addition of gaze, mouth, and rotation changes.",
+  "playground.tinkering001.iteration.version3Title": "An interactive brush",
+  "playground.tinkering001.iteration.version3Description":
+    "The cover image previews the cursor trail and randomized character generation.",
+
+  "playground.tinkering002.inspiration":
+    "Inspired by neon signs and long-exposure light trails, cursor movement becomes a series of colorful arcs.",
+  "playground.tinkering002.technique":
+    "Cycle hues in HSB color mode, combining rotation, scaling, and translucent strokes to build trails on a persistent canvas.",
+  "playground.tinkering002.usage":
+    "Move the cursor to draw arcs. Change your speed and path to weave different bands of light.",
+  "playground.tinkering002.iteration":
+    "Start with a single arc, add cycling hues and frame-by-frame rotation, then keep the canvas uncleared so the motion trail builds up.",
+  "playground.tinkering002.variants":
+    "Arc size, rotation, travel distance, and color shift over time, giving every path a different glow.",
+  "playground.tinkering003.inspiration":
+    "Combine the feel of a fluorescent marker and geometric blocks in one light trail, with strokes that can turn solid on press.",
+  "playground.tinkering003.technique":
+    "Use p5.js HSB color, frame-by-frame rotation, and rounded rectangle strokes; holding the mouse switches to translucent fill.",
+  "playground.tinkering003.usage":
+    "Move the cursor to draw block trails. Hold the mouse to fill the shapes, or press S to save the canvas.",
+  "playground.tinkering003.iteration":
+    "Extend the arc brush by changing its shape to a rounded block, then add press-to-fill behavior and a save shortcut.",
+  "playground.tinkering003.variants":
+    "Dragging paths, pausing, and pressing at different moments change how shapes overlap; fills create trails with different densities.",
+  "playground.tinkering002.variants.image1": "Rainbow arc variations",
+  "playground.tinkering002.variants.image1Alt": "Project 002 variations",
+  "playground.tinkering003.variants.image1": "Color and shape variations",
+  "playground.tinkering003.variants.image1Alt": "Project 003 variations",
+  "playground.tinkering001.coreConceptTitle": "CONCEPT",
+  "playground.tinkering001.coreConcept":
+    "A p5.js class exercise combining basic 2D transforms (translate, scale, rotate) with random values. Moving the canvas origin to the cursor and varying rotation and expressions turns simple rectangles and circles into playful stamp-like faces at a deliberately low frame rate.",
+  "playground.tinkering002.coreConceptTitle": "CONCEPT",
+  "playground.tinkering002.coreConcept":
+    "A p5.js class exercise combining HSB hue cycling with continuous coordinate transforms to draw rainbow arc trails. As hue moves smoothly with frameCount, translucent arcs overlap on a dark background and evolve through movement and rotation.",
+  "playground.tinkering003.coreConceptTitle": "CONCEPT",
+  "playground.tinkering003.coreConcept":
+    "A p5.js class exercise combining HSB hue cycling, continuous coordinate transforms, and mouse-press fill interaction. Rectangles shift color as they move and rotate, switching to translucent fills while the mouse is held.",
+  "playground.tinkering004.coreConceptTitle": "CONCEPT",
+  "playground.tinkering004.coreConcept":
+    "Inspired by the sacred light of Sagrada Família’s stained glass, this work explores the interplay of refracted color and the geometry of lead lines. An irregular grid, radial glass gradients, tiny bubbles, and switchable global lighting create the luminous depth of sunlight passing through a cathedral window.",
+  "playground.tinkering005.coreConceptTitle": "CONCEPT",
+  "playground.tinkering005.coreConcept":
+    "Inspired by a summer fireworks festival by the sea, this work stages a visual dialogue between the fleeting force of fireworks and the enduring rhythm of waves and tides. Layered bursts and rippling water reflections create an immersive scene where sky and sea meet.",
+  "playground.tinkering006.coreConceptTitle": "CONCEPT",
+  "playground.tinkering006.coreConcept":
+    "Inspired by exhibition flower walls, this work explores organic growth and the cycle of petals falling, gathering, and lifting after a visitor touches them. A grid exploration algorithm grows stems across the canvas, turning bloom, scatter, and accumulation into a living interactive wall.",
+  "playground.tinkering004.inspiration":
+    "Inspired by the colors and geometric lead lines of light passing through stained glass, the canvas becomes an abstract window.",
+  "playground.tinkering004.technique":
+    "Build a grid and randomly offset its points, then split neighboring areas into polygons. Translucency, gradients, and tiny bubbles suggest glass.",
+  "playground.tinkering004.usage":
+    "Click to shift the overall light color. Press R to rearrange the geometric divisions and compare the window patterns.",
+  "playground.tinkering004.iteration":
+    "Build the grid and polygon mosaic first, then add colored glass, changing light, and surface bubbles to bring the still composition to life.",
+  "playground.tinkering004.variants":
+    "Regeneration changes the balance of triangles and quadrilaterals; hue and brightness shifts make the same layout feel lit at different times.",
+  "playground.tinkering005.inspiration":
+    "Pair a night sea with celebratory fireworks, letting points of light bloom in the sky and reflect across the moving water.",
+  "playground.tinkering005.technique":
+    "Use p5.js particles for firework motion, trails, and fade-out over layered waves. OPC controls star count, firework size, and speed.",
+  "playground.tinkering005.usage":
+    "Click to launch fireworks. Hold Shift while clicking to launch two. Use the control panel to adjust the stars, firework size, and speed.",
+  "playground.tinkering005.iteration":
+    "Start with a night sky and waves, then add particle bursts, shimmering reflections, and adjustable controls so visitors can shape the scene's rhythm.",
+  "playground.tinkering005.variants":
+    "Click position, the Shift key, and control-panel settings change the fireworks' distribution, scale, and reflections.",
+  "playground.tinkering006.inspiration":
+    "Inspired by windblown petals and plants gradually spreading through a garden, this piece imagines a wall of flowers that grows on its own.",
+  "playground.tinkering006.technique":
+    "Particles extend stems and track open growing areas. Separate systems handle drifting petals and ground buildup; OPC controls flower size and palettes.",
+  "playground.tinkering006.usage":
+    "Let the flowers grow. Move over blooms to scatter petals; sweep the cursor near the bottom to lift fallen petals. Adjust size and palette in the panel.",
+  "playground.tinkering006.iteration":
+    "Establish stem growth and avoidance, then add blooms, falling particles, and ground petals before introducing cursor-driven wind and palette controls.",
+  "playground.tinkering006.variants":
+    "Flower size, palette, cursor path, and wind near the ground all change the wall's density and the distribution of petals.",
+  "playground.tinkering007.inspiration":
+    "Turn a deep-sea ecosystem into a nightclub stage: beats pulse the glow, while notes and voice summon creatures and become part of the scene.",
+  "playground.tinkering007.inspiration.image1":
+    "An underwater dance floor where sound, light, and sea life meet",
+  "playground.tinkering007.inspiration.image1Alt":
+    "Coral reef and neon lights at Deep Sea Club",
+  "playground.tinkering007.technique": `Built with **p5.js** and the **OpenAudioVisual (\`oav-p5.js\`)** audio interaction framework, this work uses real-time audio analysis and MIDI signals to drive a full-screen generative ecosystem:
+
+- **Audio rhythm and volume response**: Live kick and snare detection (\`kickDetected\` / \`snareDetected\`) and microphone level (\`micLevel\`) dynamically control scene glow (\`drumGlow\`), the breathing range of underwater beams, seaweed motion speed, and bubble frequency.
+- **Dual-register MIDI interaction and lifecycle management**: MIDI pitch routes input into different behaviors. Low notes trigger expanding concentric ripples; mid and high notes cycle through seven procedurally drawn glowing sea creatures. A population cap and alpha fade-out keep the scene breathing without becoming crowded.
+- **Speech-to-particle system**: Microphone thresholds work with a speech queue. When speech is detected, garden eels release dense strings of English letters; drum hits release musical notes. Sound becomes a directional trail of moving visuals.`,
+  "playground.tinkering007.usage":
+    "Allow audio features when the artwork opens. Beats animate the eels and glow; voice makes them release text; MIDI notes summon creatures. Press 1–3 to change scene layers, C to reset, or P to save an image.",
+  "playground.tinkering007.iteration":
+    "The work grows from its sound-driven interaction into a richer seafloor ecosystem, garden eel sound translation, and a deeper underwater setting.",
+  "playground.tinkering007.iteration.version1Title": "Core Interaction Sketch",
+  "playground.tinkering007.iteration.version1Description":
+    "Established the basic deep-sea club framework: drum-driven glow, MIDI-pitch creature spawning, and low-note ripple waves to test the idea of music as an ecosystem.",
+  "playground.tinkering007.iteration.version2Title": "A Richer Seafloor",
+  "playground.tinkering007.iteration.version2Description":
+    "Expanded the seafloor with ribbon seaweed crossing the foreground and background, varied coral forms such as staghorn, fan coral, and anemones, plus refined swimming paths and bubble-breath motion.",
+  "playground.tinkering007.iteration.version3Title":
+    "Garden Eels Translate Sound",
+  "playground.tinkering007.iteration.version3Description":
+    "Added brightly segmented garden eels as sound translators. They release notes to drum hits and dense, unframed letter strings to speech, strengthening the visual response to voice and rhythm.",
+  "playground.tinkering007.iteration.version4Title":
+    "Greater Depth in the Background",
+  "playground.tinkering007.iteration.version4Description":
+    "Replaced the flat background with a vertical deep-sea gradient and broad, soft diagonal beams that sway with the beat. Removed stage-switching limits so the complete ecosystem is active by default.",
+  "playground.tinkering007.variants":
+    "Switch scene layers or input sources to explore different ecosystem densities. MIDI pitch and velocity also change which creatures appear and how they react.",
+
+  "playground.tinkering007.coreConceptTitle": "CONCEPT",
+  "playground.tinkering007.guideTitle": "How to Play",
+  "playground.tinkering007.coreConcept": `A real-time generative environment where **deep-sea ecology** meets **electronic audio interaction**. A vertical ocean gradient, shafts of light, and cyan glow create depth and a breathing nightclub atmosphere. Ribbon-like seaweed, coral reefs, and brightly segmented garden eels shape the seafloor.
+
+Sound and interaction continuously transform the scene:
+
+- **Rhythm and volume shape the atmosphere**: Drum hits raise the overall glow and animate light beams and bubbles. Microphone volume sways the current, creates bubbles, and triggers ambient reactions.
+- **Living creatures and ecology**: Seahorses, shrimp, and fish swim with the current and release bubbles from their mouths or fronts. Summoned creatures have a population limit; when it is reached, the oldest slowly fades away to keep the scene clear.
+- **Garden eels translate sound**: They are more than decoration. Drum hits make them release musical notes (♪, ♫, ♬); when speech is detected, they emit streams of letters or short words that drift along with their movement and fade away.`,
+  "playground.tinkering007.guide": `### 1. MIDI Keyboard
+
+- **Low notes** trigger expanding neon ripples. Their pitch and colors change with the keys you play.
+- **Mid and high notes** cycle through seven creatures: jellyfish, anglerfish, seahorses, shrimp, small fish, glowing jelly sprites, and turtles. Color is random and velocity slightly changes size. When the limit is reached, the oldest creature fades out.
+
+### 2. Drums and Microphone
+
+- **Kick / snare** increases the scene glow, beam brightness, and bubble activity. Snare hits also create ripples and make garden eels release notes.
+- **Speech / microphone input** makes seaweed and creatures move faster and creates more bubbles as volume rises. When speech is detected, garden eels release continuous strings of letters or short words.
+
+### 3. Keyboard Shortcuts
+
+- **C** clears summoned creatures, ripples, bubbles, and text, then resets the scene.
+- **P** saves the current scene as a PNG file (deep-sea-club-fullscreen.png).`,
+  "playground.detail.back": "Back to Playground",
+  "playground.detail.open": "Open the interactive artwork",
+  "playground.detail.zoomImage": "View image larger",
+  "playground.detail.closeImageViewer": "Close image viewer",
+  "playground.detail.imageViewerLabel": "Image viewer",
+  "playground.detail.openPrompt": "Ready to step into the artwork?",
+  "playground.detail.about": "ABOUT THIS TINKERING",
+  "playground.detail.ideaTitle": "CONCEPT",
+  "playground.detail.inspirationTitle": "MOOD BOARD",
+  "playground.detail.techniqueTitle": "OVERVIEW",
+  "playground.detail.usageTitle": "HOW TO PLAY",
+  "playground.detail.iterationTitle": "ITERATION",
+  "playground.detail.variantsTitle": "VARIATIONS",
+  "playground.detail.try": "TRY IT YOURSELF",
+  "playground.detail.footer": "CARROTLAB / PLAYGROUND",
+  "playground.related.eyebrow": "ANOTHER LITTLE TINKERING?",
+  "playground.related.title": "Want to try another?",
+  "playground.related.count": "RELATED WORKS",
   "playground.restart": "RESTART",
   "playground.fullscreen": "FULLSCREEN",
   "playground.viewCode": "VIEW CODE",

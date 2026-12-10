@@ -179,6 +179,10 @@
 .tasktimer-case {
   background: var(--paper);
 }
+.tasktimer-case > .container {
+  max-width: 1080px;
+  margin-inline: auto;
+}
 .tasktimer-origin-panel {
   display: grid;
   grid-template-columns: 0.65fr 1.5fr;
@@ -272,6 +276,8 @@
   line-height: 1.8;
 }
 .tasktimer-case-body {
+  max-width: 1080px;
+  margin-inline: auto;
   padding-top: clamp(2rem, 4vw, 3.5rem);
 }
 .tasktimer-case-body .case-section {

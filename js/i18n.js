@@ -161,8 +161,13 @@
         return;
       }
 
-      // 以 data-i18n-html 明確標示允許 HTML 的翻譯
-      if (element.hasAttribute("data-i18n-html")) {
+      // 以 data-i18n-markdown 明確標示需要格式化的 Markdown 翻譯
+      if (element.hasAttribute("data-i18n-markdown") && window.marked) {
+        element.innerHTML = window.marked.parse(translation, {
+          breaks: true,
+          gfm: true,
+        });
+      } else if (element.hasAttribute("data-i18n-html")) {
         element.innerHTML = translation;
       } else {
         element.textContent = translation;
@@ -185,6 +190,15 @@
 
       if (translation !== undefined) {
         element.setAttribute("title", translation);
+      }
+    });
+
+    document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
+      const key = element.dataset.i18nAlt;
+      const translation = dictionary[key];
+
+      if (translation !== undefined) {
+        element.setAttribute("alt", translation);
       }
     });
     // 翻譯 Placeholder

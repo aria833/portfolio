@@ -1,0 +1,29 @@
+
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Rainbow Arc | CarrotLab</title>
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=2" />
+    <link rel="apple-touch-icon" href="/images/logo.webp" />
+
+    <!-- p5.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.3/p5.min.js"></script>
+
+    <!-- Custom Style -->
+    <link
+      rel="stylesheet"
+      href="<%- url_for('/css/style.css') %>?v=<%= asset_version('/css/style.css') %>"
+    />
+  </head>
+
+  <body>
+    <main id="canvas-container"></main>
+
+    <!-- Sketch -->
+    <script src="../sketch.js"></script>
+  </body>
+</html>
