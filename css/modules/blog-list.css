@@ -325,3 +325,16 @@
     display: contents;
   }
 }
+
+/* Pagination Ellipsis */
+.pagination-ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 24px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  user-select: none;
+}

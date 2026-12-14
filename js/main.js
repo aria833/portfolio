@@ -1,3 +1,7 @@
+/**
+ * main.js
+ */
+
 (() => {
   "use strict";
 
@@ -10,9 +14,8 @@
   // 手機版主題選擇器
   const mobileThemeCurrent = document.getElementById("mobileThemeCurrent");
 
-  /**
-   * 取得目前語系字典
-   */
+  // 取得目前語系字典
+
   function getCurrentDictionary() {
     return (
       window.CarrotLabI18n?.getDictionaries?.()[
@@ -21,9 +24,7 @@
     );
   }
 
-  /**
-   * 取得目前主題的翻譯
-   */
+  //取得目前主題的翻譯
   function getThemeLabel(theme) {
     const dictionary = getCurrentDictionary();
 
@@ -38,10 +39,6 @@
     window.matchMedia &&
     window.matchMedia("(prefers-color-scheme: dark)").matches;
 
-  /**
-
-* 套用網站主題
-    */
   /**
    * 依照網站目前的主題切換作品圖片
    *
