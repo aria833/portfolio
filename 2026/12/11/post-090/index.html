@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="zh-Hant" data-bs-theme="light">
+  <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- 基本 SEO 資訊 -->
+  <title>彩虹表(Rainbow Table) | 關於密碼的小抄本 — ARIA&#39;S CARROTLAB</title>
+  
+  <meta
+    name="description"
+    content="前幾篇在查詢雜湊演算法與 SHA-256 相關資料時，接觸到幾個特別的名詞，像是「加鹽」、「彩虹表」。這種感覺很少在一般程式裡出現、有點生活化、帶點畫面感的詞彙。 接下來聊聊什麼是彩虹表、為什麼叫彩虹表？ 彩虹表在做什麼？前面在介紹 雜湊演算法 時，有用果汁機來比喻雜湊函式，透過演算法把資料加工，「單向」的把蘋果(資料"
+  />
+  <meta name="author" content="Aria" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- 標準網址 -->
+  <link
+    rel="canonical"
+    href="https://portfolio.aria-carrotlab.com/2026/12/11/post-090/"
+  />
+
+  <!-- Favicon & 裝置圖示 -->
+  <link
+    rel="icon"
+    type="image/png"
+    sizes="64x64"
+    href="/favicon.png?v=2"
+  />
+  <link rel="apple-touch-icon" href="/images/logo.webp" />
+
+  <!-- Open Graph (FB, Line, Discord 等社群分享卡片) -->
+  <meta
+    property="og:type"
+    content="article"
+  />
+  <meta
+    property="og:title"
+    content="彩虹表(Rainbow Table) | 關於密碼的小抄本 — ARIA&#39;S CARROTLAB"
+  />
+  <meta
+    property="og:description"
+    content="前幾篇在查詢雜湊演算法與 SHA-256 相關資料時，接觸到幾個特別的名詞，像是「加鹽」、「彩虹表」。這種感覺很少在一般程式裡出現、有點生活化、帶點畫面感的詞彙。 接下來聊聊什麼是彩虹表、為什麼叫彩虹表？ 彩虹表在做什麼？前面在介紹 雜湊演算法 時，有用果汁機來比喻雜湊函式，透過演算法把資料加工，「單向」的把蘋果(資料"
+  />
+  <meta property="og:url" content="https://portfolio.aria-carrotlab.com/2026/12/11/post-090/" />
+  <meta property="og:site_name" content="ARIA&#39;S CARROTLAB" />
+  <meta
+    property="og:image"
+    content="https://portfolio.aria-carrotlab.com/images/og-image.webp"
+  />
+  <meta property="og:locale" content="zh_TW" />
+
+  <!-- Twitter Card (X 社群分享) -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta
+    name="twitter:title"
+    content="彩虹表(Rainbow Table) | 關於密碼的小抄本 — ARIA&#39;S CARROTLAB"
+  />
+  <meta
+    name="twitter:description"
+    content="前幾篇在查詢雜湊演算法與 SHA-256 相關資料時，接觸到幾個特別的名詞，像是「加鹽」、「彩虹表」。這種感覺很少在一般程式裡出現、有點生活化、帶點畫面感的詞彙。 接下來聊聊什麼是彩虹表、為什麼叫彩虹表？ 彩虹表在做什麼？前面在介紹 雜湊演算法 時，有用果汁機來比喻雜湊函式，透過演算法把資料加工，「單向」的把蘋果(資料"
+  />
+  <meta
+    name="twitter:image"
+    content="https://portfolio.aria-carrotlab.com/images/og-image.webp"
+  />
+
+  <!-- GEO / AI 搜尋最佳化：Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Aria",
+      "jobTitle": "Product Designer",
+      "url": "https://portfolio.aria-carrotlab.com",
+      "knowsAbout": ["Product Design", "JavaScript", "UI/UX Design"],
+      "description": "記錄在程式、UI/UX、產品設計與 AI 領域的學習筆記，整理所學並持續累積自己的知識。"
+    }
+  </script>
+
+  
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BlogPosting","headline":"彩虹表(Rainbow Table) | 關於密碼的小抄本","description":"前幾篇在查詢雜湊演算法與 SHA-256 相關資料時，接觸到幾個特別的名詞，像是「加鹽」、「彩虹表」。這種感覺很少在一般程式裡出現、有點生活化、帶點畫面感的詞彙。 接下來聊聊什麼是彩虹表、為什麼叫彩虹表？ 彩虹表在做什麼？前面在介紹 雜湊演算法 時，有用果汁機來比喻雜湊函式，透過演算法把資料加工，「單向」的把蘋果(資料","datePublished":"2026-12-11T15:49:50+08:00","dateModified":"2026-12-14T17:28:53+08:00","author":{"@type":"Person","name":"Aria"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://portfolio.aria-carrotlab.com/2026/12/11/post-090/"},"image":"https://portfolio.aria-carrotlab.com/images/og-image.webp"}
+  </script>
+  
+
+  <!-- 外部資源載入 (CSS / Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/base.css?v=4f9035271f"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/pages.css?v=40d8b09012"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/motion-responsive.css?v=a57391ffd0"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/blog.css?v=f2653b820e"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/project-details.css?v=63bbdf71d9"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/project-bloom.css?v=0a9c0882ac"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/tasktimer.css?v=f9f0830ede"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/project-carrotlab.css?v=cbcb7df662"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/playground.css?v=d0e0d9ec24"
+  />
+  
+
+  <!-- Google tag (gtag.js) -->
+  <script
+    async
+    src="https://www.googletagmanager.com/gtag/js?id=G-SZD9X7XMWG"
+  ></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag("js", new Date());
+    gtag("config", "G-SZD9X7XMWG");
+  </script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+  <body class="d-flex flex-column min-vh-100">
+    <header class="site-header sticky-top">
+  <nav class="navbar navbar-expand-lg py-3">
+    <div class="container">
+      <!-- icon -->
+      <a class="navbar-brand brand-mark" href="/">
+        <img src="/images/logo.webp" alt="logo" />
+        <span>Aria's CarrotLab</span>
+      </a>
+      <!-- 小燈牌 -->
+      <div class="lab-status mb-0 d-none d-lg-block">
+        <span class="lab-status__light"></span>
+        <span class="lab-status__text">LAB STATUS:</span>
+        <span class="lab-status__value">OPEN</span>
+      </div>
+
+      <!-- 導覽列 -->
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#siteNav"
+        aria-controls="siteNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="siteNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="home"
+              href="/"
+              data-i18n="nav.home"
+              >首頁</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="notes"
+              href="/blog/"
+              data-i18n="nav.notes"
+              >學習筆記</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="projects"
+              href="/projects/"
+              data-i18n="nav.projects"
+              >作品</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="playground"
+              href="/playground/"
+              data-i18n="nav.playground"
+              >小小嘗試</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="about"
+              href="/about/"
+              data-i18n="nav.about"
+              >關於</a
+            >
+          </li>
+          <li
+            class="nav-item language-switch-item d-flex gap-2 ms-lg-2 mt-3 mt-lg-0 me-lg-5"
+          >
+            <!-- 桌面版語系選單 -->
+            <div class="dropdown d-none d-lg-block">
+              <button
+                class="icon-button"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                aria-label="Choose language"
+                data-i18n-aria-label="language.choose"
+              >
+                <i class="bi bi-translate" aria-hidden="true"></i>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                  <button class="dropdown-item" type="button" data-lang="zh-TW">
+                    繁體中文
+                  </button>
+                </li>
+                <li>
+                  <button class="dropdown-item" type="button" data-lang="en">
+                    English
+                  </button>
+                </li>
+                <li>
+                  <button class="dropdown-item" type="button" data-lang="ja">
+                    日本語
+                  </button>
+                </li>
+              </ul>
+            </div>
+            <!-- 手機版語系選擇器 -->
+            <div class="mobile-choice d-lg-none" id="mobileLanguageChoice">
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-language-step="-1"
+                aria-label="上一個語言"
+                data-i18n-aria-label="language.previous"
+              >
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                class="mobile-choice__current"
+                id="mobileLanguageCurrent"
+                aria-live="polite"
+              >
+                繁體中文
+              </button>
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-language-step="+1"
+                aria-label="下一個語言"
+                data-i18n-aria-label="language.next"
+              >
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </li>
+
+          <li class="nav-item theme-switch-item">
+            <!-- 桌面版：貓掌燈 -->
+            <div class="lamp-switch d-none d-lg-flex">
+              <button
+                class="lamp-switch__button"
+                id="themeToggle"
+                type="button"
+                aria-label="Toggle color theme"
+                aria-pressed="false"
+                data-i18n-aria-label="theme.toggle"
+                title="拉下燈繩切換主題"
+                data-i18n-title="theme.lamp.tooltip"
+              >
+                <svg
+  class="lamp-switch__svg"
+  viewBox="0 0 80 140"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  focusable="false"
+>
+  <circle class="lamp-glow" cx="40" cy="34" r="43" />
+  <line class="lamp-switch__cord-top" x1="40" y1="0" x2="40" y2="12" />
+  <path
+    class="lamp-switch__shade"
+    d="M22 12 L58 12 L68 35 Q69 40 63 40 L17 40 Q11 40 12 35 Z"
+  />
+  <ellipse class="lamp-switch__rim" cx="40" cy="40" rx="23" ry="5" />
+  <g class="chain-container" id="pullChainGroup">
+    <line class="lamp-switch__chain" x1="40" y1="42" x2="40" y2="85" />
+    <circle class="lamp-switch__connector" cx="40" cy="87" r="3" />
+    <g class="cat-paw">
+      <path
+        class="cat-paw__arm"
+        d="
+          M27 136
+          L27 116
+          C27 105 31 98 36 95
+          C38 94 42 94 44 95
+          C49 98 53 105 53 116
+          L53 136
+          Z
+        "
+      />
+
+      <!-- 肉球 -->
+      <ellipse class="cat-paw__pad" cx="40" cy="112" rx="8" ry="6" />
+      <!-- 貓掌指頭 -->
+      <ellipse class="cat-paw__toe" cx="30" cy="104" rx="3.5" ry="4.5" />
+      <ellipse class="cat-paw__toe" cx="36.5" cy="101" rx="3.5" ry="4.5" />
+      <ellipse class="cat-paw__toe" cx="43.5" cy="101" rx="3.5" ry="4.5" />
+      <ellipse class="cat-paw__toe" cx="50" cy="104" rx="3.5" ry="4.5" />
+    </g>
+  </g>
+</svg>
+
+                <span class="visually-hidden" data-i18n="theme.toggle">
+                  切換深色與淺色模式
+                </span>
+              </button>
+            </div>
+            <!-- 手機版：主題選擇器 -->
+            <div class="mobile-choice d-lg-none" id="mobileThemeChoice">
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-theme-step="-1"
+                aria-label="Previous theme"
+                data-i18n-aria-label="theme.previous"
+              >
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                class="mobile-choice__current"
+                id="mobileThemeCurrent"
+                aria-live="polite"
+              >
+                淺色模式
+              </button>
+
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-theme-step="1"
+                aria-label="Next theme"
+                data-i18n-aria-label="theme.next"
+              >
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+
+    <main class="flex-grow-1"><article class="container article-container py-5">
+    <a href="/blog/" class="back-link">
+        <i class="bi bi-arrow-left"></i> <span data-i18n="post.back">ALL NOTES</span>
+    </a>
+    <header class="article-header">
+        <p class="eyebrow">LAB NOTES / 2026.12.11</p>
+        <h1>彩虹表(Rainbow Table) | 關於密碼的小抄本</h1>
+        
+        <div class="article-tags">
+            
+                <a href="/tags/%E8%B3%87%E8%A8%8A%E5%AE%89%E5%85%A8/">資訊安全</a>
+            
+                <a href="/tags/%E5%BD%A9%E8%99%B9%E8%A1%A8/">彩虹表</a>
+            
+        </div>
+    </header>
+
+    <div class="article-content"><p>前幾篇在查詢雜湊演算法與 SHA-256 相關資料時，接觸到幾個特別的名詞，像是「加鹽」、「彩虹表」。這種感覺很少在一般程式裡出現、有點生活化、帶點畫面感的詞彙。</p>
+<p>接下來聊聊什麼是彩虹表、為什麼叫彩虹表？</p>
+<h2 id="彩虹表在做什麼？"><a href="#彩虹表在做什麼？" class="headerlink" title="彩虹表在做什麼？"></a>彩虹表在做什麼？</h2><p>前面在介紹 <a href="https://portfolio.aria-carrotlab.com/2026/12/09/post-088/">雜湊演算法</a> 時，有用果汁機來比喻雜湊函式，透過演算法把資料加工，「單向」的把蘋果(資料)打成果汁，沒辦法把果汁變回蘋果。所以當拿到一串雜湊值時，不能直接「解開」它，只能用猜的。</p>
+<p>但如果每次拿到一串雜湊值，有心人士才開始從 <code>000000</code>、<code>123456</code>、<code>password</code> 一個一個算、一個一個對，會很耗時耗力，因此就有人想出，可以 <strong>先把幾億個常見密碼通通算好雜湊值，整理成一本超厚的對照表</strong>，以後如果拿到資料庫裡的雜湊值，就可以直接搜尋這個對照表，馬上查出本來的密碼是什麼。這份對照表就是所謂的 <strong>彩虹表</strong>。</p>
+<h2 id="為什麼要叫「彩虹表（Rainbow-Table）」？"><a href="#為什麼要叫「彩虹表（Rainbow-Table）」？" class="headerlink" title="為什麼要叫「彩虹表（Rainbow Table）」？"></a>為什麼要叫「彩虹表（Rainbow Table）」？</h2><p>如果真的把「幾億個密碼」跟「幾億串雜湊值」一筆一筆全部存下來，數量實在是太多了。</p>
+<p>所以早期的密碼學專家想出了一套壓縮空間的算式，把好幾組計算步驟串在一起，在技術論文裡畫示意圖時，用了不同顏色（像彩虹一樣）來標記不同的步驟，因此就有了 <strong>「彩虹表（Rainbow Table）」</strong> 這個名稱。</p>
+<p><strong><em>論文資訊如下</em></strong></p>
+<ul>
+<li><p><strong>論文名稱</strong>：Making a Faster Cryptanalytic Time-Memory Trade-Off</p>
+</li>
+<li><p><strong>作者</strong>：Philippe Oechslin（瑞士洛桑聯邦理工學院 EPFL 的密碼學研究員）</p>
+</li>
+<li><p><strong>發表年份</strong>：2003 年（發表於國際密碼學頂尖會議 CRYPTO 2003）</p>
+</li>
+</ul>
+<hr>
+<h2 id="彩虹表跟「暴力破解法」有什麼不一樣？"><a href="#彩虹表跟「暴力破解法」有什麼不一樣？" class="headerlink" title="彩虹表跟「暴力破解法」有什麼不一樣？"></a>彩虹表跟「暴力破解法」有什麼不一樣？</h2><p>除了彩虹表之外，一般常見的猜密碼方法還有 <strong>暴力破解法（Brute-Force Attack）</strong>，但他們的做法和花時間的時機點完全不同。</p>
+<p><strong>彩虹表</strong> 如同上面說明的，事先花大量時間跟硬碟空間，把常見密碼與雜湊值配對好存成對照表；等拿到目標雜湊值時，不用從頭慢慢算，直接去表裡查有沒有一樣的結果，速度非常快。</p>
+<p>而 <strong>暴力破解法</strong> 則是拿到目標雜湊值後，當下直接用電腦程式從 <code>0000</code>、<code>0001</code>……或常見密碼字典裡，每試一個字就當場算一次雜湊來比對。不用事先建超大表格，但破解當下非常吃即時算力與時間。</p>
+<p>不過不管是彩虹表還是暴力破解法，一旦遇到資料有 <strong>「加鹽（Salt）」</strong>，彩虹表會直接失效，暴力破解也得針對每個帳號從頭重算，破解難度會瞬間大幅提高。</p>
+</div>
+
+    
+
+    
+    <section
+        class="related-posts section-pad mb-0"
+        aria-labelledby="related-posts-title"
+    >
+        <div class="container">
+        <!-- 區塊標題 -->
+        <div
+            class="section-heading mb-0 d-flex justify-content-between align-items-end gap-3"
+        >
+            <div>
+            <p class="eyebrow" data-i18n="post.keepExploring">KEEP EXPLORING</p>
+            <h2 id="related-posts-title">
+                <span data-i18n="post.relatedTitle">相關筆記</span><span class="title-dot">.</span>
+            </h2>
+            <p class="muted mt-2" data-i18n="post.relatedCopy">
+                繼續探索其他有趣的學習紀錄。
+            </p>
+            </div>
+            <span class="related-posts-count" data-i18n="post.relatedLabel">
+            RELATED NOTES
+            </span>
+        </div>
+
+        <!-- 相關文章卡片 -->
+        <div class="related-posts-track row g-4 mt-2">
+            
+            <div class="related-posts-slide col-12 col-md-6 ">
+                <article class="post-card h-100">
+                <a
+                    class="post-card-main-link"
+                    href="/2026/12/10/post-089/"
+                    aria-label="閱讀文章：SHA-256 | 資安與檔案界的防偽封條"
+                ></a>
+                <div class="post-card-inner">
+                    <!-- 文章編號與日期 -->
+                    <div class="post-card-top">
+                    <span class="post-index">
+                        089
+                    </span>
+                    <time
+                        class="post-date"
+                        datetime="2026-12-09T16:19:08.000Z"
+                    >
+                        2026.12.10
+                    </time>
+                    </div>
+                    <!-- 文章標題、摘要與標籤 -->
+                    <div class="post-card-body">
+                    <h3 class="post-card-title">
+                        <a
+                        class="post-card-title-link"
+                        href="/2026/12/10/post-089/"
+                        >
+                        SHA-256 | 資安與檔案界的防偽封條
+                        </a>
+                    </h3>
+                    <p class="post-card-excerpt">
+                        
+                        上一篇 聊到「雜湊演算法」時，有提到目前主流的安全雜湊標準其中一個是 SHA-256 ，下載軟體時有時候旁邊會附一串 SHA-256 校驗碼、講到區塊鏈或資安憑證也會提到它。 可以把 SHA-256 想像成「資安與檔案界的防偽封條」。只要原檔被動過任何一個小細節，封條上的編號就會瞬間改變，可以馬上辨…
+                    </p>
+                    <!-- 文章標籤 -->
+                    
+                        <div class="post-card-tags">
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/%E9%9B%9C%E6%B9%8A%E6%BC%94%E7%AE%97%E6%B3%95/"
+                            >
+                            雜湊演算法
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/%E8%B3%87%E8%A8%8A%E5%AE%89%E5%85%A8/"
+                            >
+                            資訊安全
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/SHA-256/"
+                            >
+                            SHA-256
+                            </a>
+                        
+                        </div>
+                    
+                    </div>
+                    <!-- 閱讀文章 -->
+                    <div class="post-card-bottom">
+                    <a
+                        class="post-card-read-link"
+                        href="/2026/12/10/post-089/"
+                    >
+                        <span data-i18n="post.readNote">READ</span>
+                        <i class="bi-carrot-arrow"></i>
+                    </a>
+                    </div>
+                </div>
+                </article>
+            </div>
+            
+            <div class="related-posts-slide col-12 col-md-6 ">
+                <article class="post-card h-100">
+                <a
+                    class="post-card-main-link"
+                    href="/2026/12/09/post-088/"
+                    aria-label="閱讀文章：雜湊演算法 | 幫每份資料貼上專屬「指紋標籤」"
+                ></a>
+                <div class="post-card-inner">
+                    <!-- 文章編號與日期 -->
+                    <div class="post-card-top">
+                    <span class="post-index">
+                        088
+                    </span>
+                    <time
+                        class="post-date"
+                        datetime="2026-12-08T16:03:15.000Z"
+                    >
+                        2026.12.09
+                    </time>
+                    </div>
+                    <!-- 文章標題、摘要與標籤 -->
+                    <div class="post-card-body">
+                    <h3 class="post-card-title">
+                        <a
+                        class="post-card-title-link"
+                        href="/2026/12/09/post-088/"
+                        >
+                        雜湊演算法 | 幫每份資料貼上專屬「指紋標籤」
+                        </a>
+                    </h3>
+                    <p class="post-card-excerpt">
+                        
+                        雜湊演算法（Hash Algorithm）」的核心概念就是：把任何長度的資料，透過一套固定規則，轉成一串固定長度的「摘要」或「編號」。 想像一間超大型的倉庫，裡面有幾萬個包裹。如果每次找東西都要從第一排走到最後一排翻找，一定會找到懷疑人生；但如果能根據編號，立刻算出它應該放在哪一個櫃子、哪一層，找東…
+                    </p>
+                    <!-- 文章標籤 -->
+                    
+                        <div class="post-card-tags">
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/%E9%9B%9C%E6%B9%8A%E6%BC%94%E7%AE%97%E6%B3%95/"
+                            >
+                            雜湊演算法
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/%E6%BC%94%E7%AE%97%E6%B3%95/"
+                            >
+                            演算法
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/%E8%B3%87%E6%96%99%E7%B5%90%E6%A7%8B/"
+                            >
+                            資料結構
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/%E8%B3%87%E8%A8%8A%E5%AE%89%E5%85%A8/"
+                            >
+                            資訊安全
+                            </a>
+                        
+                        </div>
+                    
+                    </div>
+                    <!-- 閱讀文章 -->
+                    <div class="post-card-bottom">
+                    <a
+                        class="post-card-read-link"
+                        href="/2026/12/09/post-088/"
+                    >
+                        <span data-i18n="post.readNote">READ</span>
+                        <i class="bi-carrot-arrow"></i>
+                    </a>
+                    </div>
+                </div>
+                </article>
+            </div>
+            
+        </div>
+        </div>
+    </section>
+    
+
+    <div class="article-end">
+        <a href="/blog/" class="text-link"><span data-i18n="latest.all">所有筆記</span>
+        <i class="bi-carrot-arrow"></i>
+        </a>
+    </div>
+</article>
+</main>
+
+    <footer class="site-footer mt-5">
+  <div
+    class="container py-4 d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3"
+  >
+    <!-- 品牌與標語 -->
+    <div>
+      <a class="brand-mark text-decoration-none" href="/">
+        <img src="/images/logo.webp" alt="logo" />
+        <span>Aria's CarrotLab</span>
+      </a>
+      <p class="small muted mb-0 mt-2" data-i18n="footer.note">
+        保持好奇，持續探索。
+      </p>
+    </div>
+
+    <!-- 聯絡方式、隱私權政策與版權 -->
+    <div class="footer-info">
+      <div class="footer-links">
+        <a href="mailto:aria.carrotlab@gmail.com" class="footer-contact me-2">
+          <i class="bi bi-envelope me-1"></i>
+          <span data-i18n="footer.contact" class="small">聯絡我</span>
+        </a>
+
+        <a
+          class="footer-policy-link small text-decoration-none"
+          href="/privacy-policy/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span data-i18n="footer.privacy" class="small">隱私權政策</span>
+        </a>
+      </div>
+      <span class="footer-copyright small muted">
+        Copyright © 2026 Aria's CarrotLab
+      </span>
+    </div>
+  </div>
+</footer>
+<!--axios JS-->
+<script src="https://cdn.jsdelivr.net/npm/axios@1.20.0/dist/axios.min.js"></script>
+
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- 語系字典：先載入 -->
+    <script src="/js/i18n/zh-TW.js?v=cc968444b2"></script>
+
+    <script src="/js/i18n/en.js?v=9c7e03e600"></script>
+
+    <script src="/js/i18n/ja.js?v=5ade62dbce"></script>
+
+    <!-- Markdown formatting for selected translated content -->
+    <script src="/js/vendor/marked.umd.js?v=d7931d1cd7"></script>
+
+    <!-- 語系切換管理 -->
+    <script src="/js/i18n.js?v=b80593d5da"></script>
+
+    <!-- 網站其他互動 -->
+    <script src="/js/main.js?v=024f4342ce"></script>
+
+  </body>
+</html>
