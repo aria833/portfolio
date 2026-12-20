@@ -894,5 +894,60 @@ window.CarrotLabDictionaries["zh-TW"] = {
   "playground.restart": "重新開始",
   "playground.fullscreen": "全螢幕",
   "playground.viewCode": "查看程式碼",
+  "playground.tinkering008.title": "貓咪的生日動態海報",
+  "playground.tinkering008.label": "TouchDesigner 作品紀錄",
+  "playground.tinkering008.inspiration.image1": "圖片參考自 Pinterest",
+  "playground.tinkering008.description":
+    "把貓咪的生日片刻編排成一張會呼吸的動態海報，讓文字、主角與蛋糕在畫面中一起慶祝。",
+  "playground.tinkering008.note":
+    "吳哲宇老師《新媒體藝術全景》課程延伸練習與作品。",
+  "playground.tinkering008.section.inspiration": "MOOD BOARD",
+  "playground.tinkering008.inspiration": `以貓咪的生日和動態海報為主題，透過影片捕捉動作，搭配蠟燭、蛋糕與文字。`,
+  "playground.tinkering008.section.process": "PROCESS",
+  "playground.tinkering008.process": `1. **從即時捕捉轉為預錄影片**：起初計畫用 Video Device In 讓貓咪即時動態進入畫面，但她罷演了，於是改採用影片素材。
+2. **設定海報尺寸與圖層排布**：使用 960 × 1280 的海報比例，並預設為「文字 → 主角貓咪 → 蛋糕」的順序。
+3. **文字顏色與圖層疊加整合**：調整文字顏色，讓它和蛋糕有所呼應；同時調整疊合位置，讓動態蠟燭火光和蛋糕保持適當距離。
+4. **捨棄粒子效果**：原本想在文字跳動和蠟燭火光之外加入亮粉效果，但調整 Noise 時電腦持續卡頓，因此這次沒有加入。
+5. **畫面適配與 MP4 影片匯出**：透過 Fit TOP 和 Null TOP 整理輸出訊號，再接入 Movie File Out TOP。`,
+  "playground.tinkering008.section.settings": "SETUP",
+  "playground.tinkering008.settings": "製作節點與海報畫面的設定紀錄。",
+  "playground.tinkering008.section.result": "RESULT",
+  "playground.tinkering008.result": "貓咪生日動態海報成果預覽。",
+
+  "playground.tinkering009.title": "Dance Till Dawn",
+  "playground.tinkering009.label": "音訊互動視覺紀錄",
+  "playground.tinkering009.description":
+    "以鮮明鼓點帶動畫面節奏，搭配視覺呈現非洲民謠中的生命力。",
+  "playground.tinkering009.note":
+    "吳哲宇老師《新媒體藝術全景》課程延伸練習與作品。",
+  "playground.tinkering009.section.inspiration": "INSPIRATION",
+  "playground.tinkering009.inspiration": `為了用一首歌串起三種階段性的視覺變化，起初其實想以「水」為主題：從開場的霧氣瀰漫、凝聚成雨滴落下，最後轉為放晴與彩虹粒子。但實際測試音訊互動時，發現鼓聲配上水元素有些突兀；經過幾次嘗試後，決定改選鼓點鮮明、充滿律動感的非洲音樂，並把色彩與視覺意象調整成更有溫度與生命力的暖色調能量。`,
+  "playground.tinkering009.section.visuals": "VISUALS",
+  "playground.tinkering009.visuals": "作品中三種隨音樂推進而變化的視覺階段。",
+  "playground.tinkering009.section.result": "RESULT",
+  "playground.tinkering009.result": "Dance Till Dawn 動態成果預覽。",
+  "playground.tinkering009.section.touchdesigner": "SETUP",
+  "playground.tinkering009.touchdesigner":
+    "音訊分析、節奏反應與視覺合成的節點紀錄。",
+  "playground.tinkering009.section.improvement": "WHAT COULD BE BETTER",
+  "playground.tinkering009.improvement": `目前鼓聲會帶動方形框線躍動。若繼續深化，希望能在框線中加入更多非洲傳統幾何圖騰細節，讓視覺紋樣和非洲鼓的節奏產生更緊密的呼應。`,
+
+  "playground.tinkering010.title": "數位顯影室",
+  "playground.tinkering010.label": "TouchDesigner 作品紀錄",
+  "playground.tinkering010.description":
+    "以手勢作為顯影開關，讓影像從全黑、輪廓、彩色粒子，逐步浮現為完整成像。",
+  "playground.tinkering010.note":
+    "吳哲宇老師《新媒體藝術全景》課程延伸練習與作品。",
+  "playground.tinkering010.section.inspiration": "INSPIRATION",
+  "playground.tinkering010.inspiration": `想模擬傳統暗房裡，影像從底片慢慢浮現的過程。使用手勢辨識作為顯影觸發開關，在全黑畫面中舉起手並張開手掌，每一次「展開」都像把相紙浸入顯影液更深一分，讓影像經歷輪廓、粒子到色彩的層層顯影。`,
+  "playground.tinkering010.section.stages": "VISUAL STAGES",
+  "playground.tinkering010.stages": `1. **暗房待機（全黑與手部節點）**：畫面維持全黑，只顯示即時偵測到的手部節點；張開手掌即可觸發下一階段。
+2. **輪廓初現（黑白線條）**：透過「原始相機 → Bloom → Mono → Edge」處理流程，將影像轉成帶有微光的黑白線稿，模擬底片剛浮出輪廓。
+3. **色點聚集（彩色粒子）**：經由「原始相機 → Pixelate → Pointillize → Convolve」拆解影像的色彩與形體，讓畫面轉成帶有輪廓感的彩色粒子，像顏色在紙面上逐步暈開、凝聚。
+4. **顯影完成（油畫感彩色成像）**：疊加原始相機影像、黑白線條與 Convolve 處理後的層次。經過 Pixelate 與 Pointillize 轉換後，呈現介於油畫質感和線條人物畫之間的效果。`,
+  "playground.tinkering010.section.improvement": "WHAT COULD BE BETTER",
+  "playground.tinkering010.improvement": `目前四個顯影階段以直接切換為主。若要更貼合「將相紙浸入顯影液」的概念，可以在場景轉換間加入細膩的過渡，例如透過漸層變化，或讓前後兩個階段的影像短暫部分重疊，模擬顯影液漫過紙面、影像一層層緩慢浮現。`,
+  "playground.tinkering010.section.records": "RESULT",
+  "playground.tinkering010.records": "數位顯影室的作品畫面與動態成果。",
   "playground.tinkering": "個小小嘗試",
 };

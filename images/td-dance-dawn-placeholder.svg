@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs><linearGradient id="bg" x2=".8" y2="1"><stop stop-color="#251832"/><stop offset=".48" stop-color="#a93e48"/><stop offset="1" stop-color="#f0a450"/></linearGradient><radialGradient id="sun"><stop stop-color="#ffe6a2"/><stop offset="1" stop-color="#f07a50" stop-opacity="0"/></radialGradient></defs>
+  <rect width="1200" height="800" rx="40" fill="url(#bg)"/><circle cx="600" cy="400" r="260" fill="url(#sun)"/>
+  <g fill="none" stroke="#ffd28f" stroke-opacity=".8" stroke-width="3"><path d="M50 530 240 270 430 530 620 220 810 530 1000 290 1180 530"/><path d="M50 570 240 310 430 570 620 260 810 570 1000 330 1180 570"/></g>
+  <g fill="#ffe09c"><circle cx="240" cy="270" r="10"/><circle cx="620" cy="220" r="12"/><circle cx="1000" cy="290" r="10"/></g>
+  <text x="600" y="100" text-anchor="middle" fill="#fff3dc" font-family="sans-serif" font-size="42" font-weight="700" letter-spacing="10">DANCE TILL DAWN</text>
+  <text x="600" y="745" text-anchor="middle" fill="#fff3dc" font-family="sans-serif" font-size="24" letter-spacing="4">TOUCHDESIGNER / MEDIA PREVIEW</text>
+</svg>

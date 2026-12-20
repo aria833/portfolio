@@ -934,5 +934,101 @@ window.CarrotLabDictionaries["ja"] = {
   "playground.restart": "再起動",
   "playground.fullscreen": "全画面表示",
   "playground.viewCode": "コードを見る",
+  "playground.tinkering008.title": "猫の誕生日モーションポスター",
+  "playground.tinkering008.label": "PROCESS",
+  "playground.tinkering008.description":
+    "猫の誕生日のひとときを、猫とケーキ、文字が一緒に祝うモーションポスターにしました。",
+  "playground.tinkering008.note":
+    "吳哲宇先生の『新媒体芸術講座』による応用練習および作品。",
+  "playground.tinkering008.section.inspiration": "MOOD BOARD",
+  "playground.tinkering008.section.process": "PROCESS",
+  "playground.tinkering008.section.settings": "SETUP",
+  "playground.tinkering008.section.result": "RESULT",
+  "playground.tinkering009.title": "Dance Till Dawn",
+  "playground.tinkering009.label": "音に反応するビジュアル記録",
+  "playground.tinkering009.description":
+    "力強いドラムのリズムで映像のテンポを生み出し、アフリカの民謡が持つ生命力をビジュアルで表現しています。",
+  "playground.tinkering009.note":
+    "吳哲宇先生の『新媒体芸術講座』による応用練習および作品。",
+  "playground.tinkering009.section.inspiration": "INSPIRATION",
+  "playground.tinkering009.section.visuals": "VISUALS",
+  "playground.tinkering009.section.result": "RESULT",
+  "playground.tinkering009.section.touchdesigner": "SETUP",
+  "playground.tinkering009.section.improvement": "WHAT COULD BE BETTER",
+  "playground.tinkering010.title": "デジタル暗室",
+  "playground.tinkering010.label": "TouchDesigner 制作記録",
+  "playground.tinkering010.description":
+    "手のジェスチャーで、暗闇から輪郭、色の粒子、完成した映像へと四段階で画像を浮かび上がらせます。",
+  "playground.tinkering010.note":
+    "吳哲宇先生の『新媒体芸術講座』による応用練習および作品。",
+  "playground.tinkering010.section.inspiration": "INSPIRATION",
+  "playground.tinkering010.section.stages": "VISUAL STAGES",
+  "playground.tinkering010.section.improvement": "WHAT COULD BE BETTER",
+  "playground.tinkering010.section.records": "RESULT",
+  "playground.tinkering008.inspiration":
+    "猫の誕生日と動くポスターをテーマに、動画で彼女の表情を捉え、揺れるロウソクのケーキとテキストを組み合わせています。",
+  "playground.tinkering008.process": `1. **ライブ撮影から録画映像へ**：Video Device In で猫の動きをリアルタイムに取り込む予定でしたが、出演してくれなかったため、録画した映像に切り替えました。
+2. **ポスターのサイズとレイヤー順**：960 × 1280 のポスターに設定し、文字、猫、ケーキの順に重ねました。
+3. **文字色と合成の調整**：文字色をケーキに合わせ、動くキャンドルの炎とケーキの間隔も整えました。
+4. **パーティクル表現を見送り**：文字の動きと炎に加えてラメのような効果も考えましたが、Noise の調整中にパソコンが重くなったため今回は追加しませんでした。
+5. **画面調整と MP4 書き出し**：Fit TOP と Null TOP で出力を整え、Movie File Out TOP に接続しました。`,
+  "playground.tinkering008.settings":
+    "TouchDesigner のノード構成とポスター画面の設定記録です。",
+  "playground.tinkering008.result":
+    "猫の誕生日モーションポスターのプレビューです。",
+  "playground.tinkering009.inspiration":
+    "一曲を通して三段階のビジュアル変化をつなぐため、最初は水をテーマに考えました。冒頭の霧から雨粒が落ち、最後に晴れて虹色の粒子が現れる構成です。しかし音に反応する表現を試すと、ドラムと水の組み合わせに違和感がありました。何度か試した後、リズムのはっきりしたアフリカ音楽を選び、暖かく生命力のある色とイメージに方向転換しました。",
+  "playground.tinkering009.visuals":
+    "音楽の進行に合わせて変化する三つのビジュアル段階です。",
+  "playground.tinkering009.result":
+    "Dance Till Dawn の映像成果プレビューです。",
+  "playground.tinkering009.touchdesigner":
+    "音声解析、ビートへの反応、ビジュアル合成を示す TouchDesigner の画面です。",
+  "playground.tinkering009.improvement":
+    "現在はドラムの音に合わせて四角い枠線が動きます。さらに発展させるなら、枠線にアフリカの伝統的な幾何学模様を取り入れ、視覚パターンとドラムのリズムをより密接に結びつけたいです。",
+  "playground.tinkering010.inspiration":
+    "従来の暗室で、フィルムの画像がゆっくり浮かび上がる過程を表現します。手の認識を現像のスイッチにし、暗い画面で手を上げて手のひらを開くたびに、輪郭、粒子、色彩の順に画像が現れます。写真用紙を現像液に少しずつ浸していくイメージです。",
+  "playground.tinkering010.stages": `1. **暗室の待機（黒画面と手のランドマーク）**：画面は黒のまま、検出した手のランドマークだけを表示します。手のひらを開くと次の段階へ進みます。
+2. **輪郭の出現（白黒の線）**：「Raw Camera → Bloom → Mono → Edge」の処理で、映像をほのかに光る白黒の線画に変換します。
+3. **色の粒子（カラーパーティクル）**：「Raw Camera → Pixelate → Pointillize → Convolve」で色と形を分解し、輪郭のあるカラーパーティクルとして表現します。
+4. **現像完了（絵画のようなカラー画像）**：カメラ映像、白黒の線、Convolve のレイヤーを合成します。Pixelate と Pointillize を通した、油絵と線画ポートレートの中間のような質感です。`,
+  "playground.tinkering010.improvement":
+    "現在は四つの現像段階が直接切り替わります。グラデーションや前後の映像を短時間重ねる演出を加えれば、現像液が紙面を覆い、画像がゆっくり浮かぶ様子に近づけられそうです。",
+  "playground.tinkering010.records": "デジタル暗室の静止画と映像成果です。",
+  "playground.tinkering008.inspiration.image1Alt":
+    "猫の誕生日ポスターのムードボード",
+  "playground.tinkering008.inspiration.image1": "ムードボード画像",
+  "playground.tinkering008.settings.image1Alt":
+    "猫の誕生日ポスターの設定画面 1",
+  "playground.tinkering008.settings.image2Alt":
+    "猫の誕生日ポスターの設定画面 2",
+  "playground.tinkering008.settings.image3Alt":
+    "猫の誕生日ポスターの設定画面 3",
+  "playground.tinkering008.settings.image1": "TouchDesigner 設定画面 01",
+  "playground.tinkering008.settings.image2": "TouchDesigner 設定画面 02",
+  "playground.tinkering008.settings.image3": "TouchDesigner 設定画面 03",
+  "playground.tinkering008.result.image1Alt":
+    "猫の誕生日モーションポスターの成果 GIF",
+  "playground.tinkering008.result.image1": "成果 GIF",
+  "playground.tinkering009.visuals.image1Alt": "Dance Till Dawn のビジュアル 1",
+  "playground.tinkering009.visuals.image2Alt": "Dance Till Dawn のビジュアル 2",
+  "playground.tinkering009.visuals.image3Alt": "Dance Till Dawn のビジュアル 3",
+  "playground.tinkering009.visuals.image1": "ビジュアル段階 01",
+  "playground.tinkering009.visuals.image2": "ビジュアル段階 02",
+  "playground.tinkering009.visuals.image3": "ビジュアル段階 03",
+  "playground.tinkering009.result.image1Alt": "Dance Till Dawn の成果 GIF",
+  "playground.tinkering009.result.image1": "成果 GIF",
+  "playground.tinkering009.touchdesigner.image1Alt": "TouchDesigner の画面 1",
+  "playground.tinkering009.touchdesigner.image2Alt": "TouchDesigner の画面 2",
+  "playground.tinkering009.touchdesigner.image3Alt": "TouchDesigner の画面 3",
+  "playground.tinkering009.touchdesigner.image4Alt": "TouchDesigner の画面 4",
+  "playground.tinkering009.touchdesigner.image1": "TouchDesigner 画面 01",
+  "playground.tinkering009.touchdesigner.image2": "TouchDesigner 画面 02",
+  "playground.tinkering009.touchdesigner.image3": "TouchDesigner 画面 03",
+  "playground.tinkering009.touchdesigner.image4": "TouchDesigner 画面 04",
+  "playground.tinkering010.records.image1Alt": "デジタル暗室の作品画像",
+  "playground.tinkering010.records.image2Alt": "デジタル暗室の成果 GIF",
+  "playground.tinkering010.records.image1": "作品画像",
+  "playground.tinkering010.records.image2": "成果 GIF",
   "playground.tinkering": "試み",
 };

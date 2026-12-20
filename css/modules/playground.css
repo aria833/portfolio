@@ -1040,6 +1040,8 @@ PLAYGROUND PAGE
   background: linear-gradient(transparent, rgba(0, 0, 0, 0.5));
   content: "";
 }
+.playground-detail__hero--static { cursor: default; }
+.playground-detail__hero--static::after { display: none; }
 
 .playground-detail__hero img,
 .playground-detail__gallery-item img { width: 100%; height: 100%; object-fit: cover; }
@@ -1141,6 +1143,8 @@ PLAYGROUND PAGE
 .playground-detail__image-grid--1 { grid-template-columns: minmax(0, 1fr); }
 .playground-detail__image-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .playground-detail__image-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.playground-detail__video-wrap { margin-top: 1.25rem; overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: #111; }
+.playground-detail__video { display: block; width: 100%; max-height: min(72vh, 760px); aspect-ratio: 16 / 9; object-fit: contain; background: #111; }
 
 .playground-detail__image-card {
   min-width: 0;

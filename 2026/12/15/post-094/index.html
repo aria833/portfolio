@@ -1,0 +1,909 @@
+<!doctype html>
+<html lang="zh-Hant" data-bs-theme="light">
+  <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- 基本 SEO 資訊 -->
+  <title>JS語法筆記 | 接住非同步結果的 Promise 與 async / await — ARIA&#39;S CARROTLAB</title>
+  
+  <meta
+    name="description"
+    content="在 AJAX 與 同步／非同步 文章中，我們知道 JavaScript 單執行緒的特性，讓它在遇到網路請求或等待任務時，會把工作丟到背景處理，繼續跑其他的程式碼。 但當那些丟到背景的工作做完之後，結果要怎麼交回來？如果一連串好幾個非同步步驟要接力完成，程式碼又該怎麼寫？ 這時候我們會用到 Promise 與 async"
+  />
+  <meta name="author" content="Aria" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- 標準網址 -->
+  <link
+    rel="canonical"
+    href="https://portfolio.aria-carrotlab.com/2026/12/15/post-094/"
+  />
+
+  <!-- Favicon & 裝置圖示 -->
+  <link
+    rel="icon"
+    type="image/png"
+    sizes="64x64"
+    href="/favicon.png?v=2"
+  />
+  <link rel="apple-touch-icon" href="/images/logo.webp" />
+
+  <!-- Open Graph (FB, Line, Discord 等社群分享卡片) -->
+  <meta
+    property="og:type"
+    content="article"
+  />
+  <meta
+    property="og:title"
+    content="JS語法筆記 | 接住非同步結果的 Promise 與 async / await — ARIA&#39;S CARROTLAB"
+  />
+  <meta
+    property="og:description"
+    content="在 AJAX 與 同步／非同步 文章中，我們知道 JavaScript 單執行緒的特性，讓它在遇到網路請求或等待任務時，會把工作丟到背景處理，繼續跑其他的程式碼。 但當那些丟到背景的工作做完之後，結果要怎麼交回來？如果一連串好幾個非同步步驟要接力完成，程式碼又該怎麼寫？ 這時候我們會用到 Promise 與 async"
+  />
+  <meta property="og:url" content="https://portfolio.aria-carrotlab.com/2026/12/15/post-094/" />
+  <meta property="og:site_name" content="ARIA&#39;S CARROTLAB" />
+  <meta
+    property="og:image"
+    content="https://portfolio.aria-carrotlab.com/images/og-image.webp"
+  />
+  <meta property="og:locale" content="zh_TW" />
+
+  <!-- Twitter Card (X 社群分享) -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta
+    name="twitter:title"
+    content="JS語法筆記 | 接住非同步結果的 Promise 與 async / await — ARIA&#39;S CARROTLAB"
+  />
+  <meta
+    name="twitter:description"
+    content="在 AJAX 與 同步／非同步 文章中，我們知道 JavaScript 單執行緒的特性，讓它在遇到網路請求或等待任務時，會把工作丟到背景處理，繼續跑其他的程式碼。 但當那些丟到背景的工作做完之後，結果要怎麼交回來？如果一連串好幾個非同步步驟要接力完成，程式碼又該怎麼寫？ 這時候我們會用到 Promise 與 async"
+  />
+  <meta
+    name="twitter:image"
+    content="https://portfolio.aria-carrotlab.com/images/og-image.webp"
+  />
+
+  <!-- GEO / AI 搜尋最佳化：Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Aria",
+      "jobTitle": "Product Designer",
+      "url": "https://portfolio.aria-carrotlab.com",
+      "knowsAbout": ["Product Design", "JavaScript", "UI/UX Design"],
+      "description": "記錄在程式、UI/UX、產品設計與 AI 領域的學習筆記，整理所學並持續累積自己的知識。"
+    }
+  </script>
+
+  
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BlogPosting","headline":"JS語法筆記 | 接住非同步結果的 Promise 與 async / await","description":"在 AJAX 與 同步／非同步 文章中，我們知道 JavaScript 單執行緒的特性，讓它在遇到網路請求或等待任務時，會把工作丟到背景處理，繼續跑其他的程式碼。 但當那些丟到背景的工作做完之後，結果要怎麼交回來？如果一連串好幾個非同步步驟要接力完成，程式碼又該怎麼寫？ 這時候我們會用到 Promise 與 async","datePublished":"2026-12-15T18:47:34+08:00","dateModified":"2026-12-14T19:08:07+08:00","author":{"@type":"Person","name":"Aria"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://portfolio.aria-carrotlab.com/2026/12/15/post-094/"},"image":"https://portfolio.aria-carrotlab.com/images/og-image.webp"}
+  </script>
+  
+
+  <!-- 外部資源載入 (CSS / Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/base.css?v=4f9035271f"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/pages.css?v=40d8b09012"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/motion-responsive.css?v=a57391ffd0"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/blog.css?v=f2653b820e"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/project-details.css?v=63bbdf71d9"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/project-bloom.css?v=0a9c0882ac"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/tasktimer.css?v=f9f0830ede"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/project-carrotlab.css?v=cbcb7df662"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/playground.css?v=8364618283"
+  />
+  
+
+  <!-- Google tag (gtag.js) -->
+  <script
+    async
+    src="https://www.googletagmanager.com/gtag/js?id=G-SZD9X7XMWG"
+  ></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag("js", new Date());
+    gtag("config", "G-SZD9X7XMWG");
+  </script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+  <body class="d-flex flex-column min-vh-100">
+    <header class="site-header sticky-top">
+  <nav class="navbar navbar-expand-lg py-3">
+    <div class="container">
+      <!-- icon -->
+      <a class="navbar-brand brand-mark" href="/">
+        <img src="/images/logo.webp" alt="logo" />
+        <span>Aria's CarrotLab</span>
+      </a>
+      <!-- 小燈牌 -->
+      <div class="lab-status mb-0 d-none d-lg-block">
+        <span class="lab-status__light"></span>
+        <span class="lab-status__text">LAB STATUS:</span>
+        <span class="lab-status__value">OPEN</span>
+      </div>
+
+      <!-- 導覽列 -->
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#siteNav"
+        aria-controls="siteNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="siteNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="home"
+              href="/"
+              data-i18n="nav.home"
+              >首頁</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="notes"
+              href="/blog/"
+              data-i18n="nav.notes"
+              >學習筆記</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="projects"
+              href="/projects/"
+              data-i18n="nav.projects"
+              >作品</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="playground"
+              href="/playground/"
+              data-i18n="nav.playground"
+              >小小嘗試</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="about"
+              href="/about/"
+              data-i18n="nav.about"
+              >關於</a
+            >
+          </li>
+          <li
+            class="nav-item language-switch-item d-flex gap-2 ms-lg-2 mt-3 mt-lg-0 me-lg-5"
+          >
+            <!-- 桌面版語系選單 -->
+            <div class="dropdown d-none d-lg-block">
+              <button
+                class="icon-button"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                aria-label="Choose language"
+                data-i18n-aria-label="language.choose"
+              >
+                <i class="bi bi-translate" aria-hidden="true"></i>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                  <button class="dropdown-item" type="button" data-lang="zh-TW">
+                    繁體中文
+                  </button>
+                </li>
+                <li>
+                  <button class="dropdown-item" type="button" data-lang="en">
+                    English
+                  </button>
+                </li>
+                <li>
+                  <button class="dropdown-item" type="button" data-lang="ja">
+                    日本語
+                  </button>
+                </li>
+              </ul>
+            </div>
+            <!-- 手機版語系選擇器 -->
+            <div class="mobile-choice d-lg-none" id="mobileLanguageChoice">
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-language-step="-1"
+                aria-label="上一個語言"
+                data-i18n-aria-label="language.previous"
+              >
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                class="mobile-choice__current"
+                id="mobileLanguageCurrent"
+                aria-live="polite"
+              >
+                繁體中文
+              </button>
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-language-step="+1"
+                aria-label="下一個語言"
+                data-i18n-aria-label="language.next"
+              >
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </li>
+
+          <li class="nav-item theme-switch-item">
+            <!-- 桌面版：貓掌燈 -->
+            <div class="lamp-switch d-none d-lg-flex">
+              <button
+                class="lamp-switch__button"
+                id="themeToggle"
+                type="button"
+                aria-label="Toggle color theme"
+                aria-pressed="false"
+                data-i18n-aria-label="theme.toggle"
+                title="拉下燈繩切換主題"
+                data-i18n-title="theme.lamp.tooltip"
+              >
+                <svg
+  class="lamp-switch__svg"
+  viewBox="0 0 80 140"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  focusable="false"
+>
+  <circle class="lamp-glow" cx="40" cy="34" r="43" />
+  <line class="lamp-switch__cord-top" x1="40" y1="0" x2="40" y2="12" />
+  <path
+    class="lamp-switch__shade"
+    d="M22 12 L58 12 L68 35 Q69 40 63 40 L17 40 Q11 40 12 35 Z"
+  />
+  <ellipse class="lamp-switch__rim" cx="40" cy="40" rx="23" ry="5" />
+  <g class="chain-container" id="pullChainGroup">
+    <line class="lamp-switch__chain" x1="40" y1="42" x2="40" y2="85" />
+    <circle class="lamp-switch__connector" cx="40" cy="87" r="3" />
+    <g class="cat-paw">
+      <path
+        class="cat-paw__arm"
+        d="
+          M27 136
+          L27 116
+          C27 105 31 98 36 95
+          C38 94 42 94 44 95
+          C49 98 53 105 53 116
+          L53 136
+          Z
+        "
+      />
+
+      <!-- 肉球 -->
+      <ellipse class="cat-paw__pad" cx="40" cy="112" rx="8" ry="6" />
+      <!-- 貓掌指頭 -->
+      <ellipse class="cat-paw__toe" cx="30" cy="104" rx="3.5" ry="4.5" />
+      <ellipse class="cat-paw__toe" cx="36.5" cy="101" rx="3.5" ry="4.5" />
+      <ellipse class="cat-paw__toe" cx="43.5" cy="101" rx="3.5" ry="4.5" />
+      <ellipse class="cat-paw__toe" cx="50" cy="104" rx="3.5" ry="4.5" />
+    </g>
+  </g>
+</svg>
+
+                <span class="visually-hidden" data-i18n="theme.toggle">
+                  切換深色與淺色模式
+                </span>
+              </button>
+            </div>
+            <!-- 手機版：主題選擇器 -->
+            <div class="mobile-choice d-lg-none" id="mobileThemeChoice">
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-theme-step="-1"
+                aria-label="Previous theme"
+                data-i18n-aria-label="theme.previous"
+              >
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                class="mobile-choice__current"
+                id="mobileThemeCurrent"
+                aria-live="polite"
+              >
+                淺色模式
+              </button>
+
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-theme-step="1"
+                aria-label="Next theme"
+                data-i18n-aria-label="theme.next"
+              >
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+
+    <main class="flex-grow-1"><article class="container article-container py-5">
+    <a href="/blog/" class="back-link">
+        <i class="bi bi-arrow-left"></i> <span data-i18n="post.back">ALL NOTES</span>
+    </a>
+    <header class="article-header">
+        <p class="eyebrow">LAB NOTES / 2026.12.15</p>
+        <h1>JS語法筆記 | 接住非同步結果的 Promise 與 async / await</h1>
+        
+        <div class="article-tags">
+            
+                <a href="/tags/JavaScript/">JavaScript</a>
+            
+                <a href="/tags/JS%E8%AA%9E%E6%B3%95%E7%AD%86%E8%A8%98/">JS語法筆記</a>
+            
+                <a href="/tags/Promise/">Promise</a>
+            
+                <a href="/tags/async-await/">async / await</a>
+            
+        </div>
+    </header>
+
+    <div class="article-content"><p>在 <a href="https://portfolio.aria-carrotlab.com/2026/11/06/post-055/">AJAX</a> 與 <a href="https://portfolio.aria-carrotlab.com/2026/11/07/post-056/">同步／非同步</a> 文章中，我們知道 JavaScript 單執行緒的特性，讓它在遇到網路請求或等待任務時，會把工作丟到背景處理，繼續跑其他的程式碼。</p>
+<p>但當那些丟到背景的工作做完之後，結果要怎麼交回來？如果一連串好幾個非同步步驟要接力完成，程式碼又該怎麼寫？</p>
+<p>這時候我們會用到 Promise 與 async &#x2F; await 。</p>
+<h2 id="為什麼需要-Promise？"><a href="#為什麼需要-Promise？" class="headerlink" title="為什麼需要 Promise？"></a>為什麼需要 Promise？</h2><p>想像今天我們去手搖飲店點了一杯現煮的茶：</p>
+<p>店員不會叫我們站在櫃檯前面等著（同步阻塞），而是先給了一張號碼牌，讓我們可以去旁邊聊天、滑手機等待（繼續執行後面的程式）。</p>
+<p>而這張「飲料做好時，會給你」的號碼牌，就是 <code>Promise</code>。</p>
+<p>在早期的 <code>Callback（回呼）</code> 寫法中，如果 <strong>「先登入 → 拿使用者資料 → 再查訂單 → 再算優惠」</strong>，一層包一層的巢狀結構很容易變成難以維護的 <strong>「回呼地獄（Callback Hell）」</strong>。</p>
+<p>但 <strong>Promise</strong> 把非同步操作包裝成一個物件，讓我們可以用 <strong>鏈式呼叫（<code>.then()</code>）把後續步驟串起來，同時用 <code>.catch()</code> 集中處理錯誤，結構清楚很多</strong>。</p>
+<h2 id="Promise-的-3-種狀態與基本用法"><a href="#Promise-的-3-種狀態與基本用法" class="headerlink" title="Promise 的 3 種狀態與基本用法"></a>Promise 的 3 種狀態與基本用法</h2><p>Promise 永遠只會處於以下三種狀態之一：</p>
+<ol>
+<li><p><strong>Pending（進行中）</strong>：還在等結果，還沒成功也沒失敗。</p>
+</li>
+<li><p><strong>Fulfilled（已實現／成功）</strong>：事情順利完成，交出回傳值（觸發 <code>.then()</code>）。</p>
+</li>
+<li><p><strong>Rejected（已拒絕／失敗）</strong>：中途出錯或被拒絕，丟出錯誤原因（觸發 <code>.catch()</code>）。</p>
+</li>
+</ol>
+<p>狀態一旦從 <strong>Pending</strong> 變成 <strong>Fulfilled</strong> 或 <strong>Rejected</strong>，就會鎖定下來，不會再變來變去。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line">function fetchMenuData() &#123;</span><br><span class="line">  return new Promise((resolve, reject) =&gt; &#123;</span><br><span class="line">    const isSuccess = true;</span><br><span class="line"></span><br><span class="line">    setTimeout(() =&gt; &#123;</span><br><span class="line">      if (isSuccess) &#123;</span><br><span class="line">        resolve([&#x27;珍珠奶茶&#x27;, &#x27;四季春&#x27;]); // 成功時交出資料</span><br><span class="line">      &#125; else &#123;</span><br><span class="line">        reject(new Error(&#x27;菜單載入失敗&#x27;)); // 失敗時丟出錯誤</span><br><span class="line">      &#125;</span><br><span class="line">    &#125;, 1000);</span><br><span class="line">  &#125;);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">fetchMenuData()</span><br><span class="line">  .then((menu) =&gt; &#123;</span><br><span class="line">    console.log(&#x27;拿到菜單：&#x27;, menu);</span><br><span class="line">  &#125;)</span><br><span class="line">  .catch((error) =&gt; &#123;</span><br><span class="line">    console.error(&#x27;出狀況了：&#x27;, error.message);</span><br><span class="line">  &#125;);</span><br></pre></td></tr></table></figure>
+
+<h2 id="async-await-是什麼？"><a href="#async-await-是什麼？" class="headerlink" title="async &#x2F; await 是什麼？"></a>async &#x2F; await 是什麼？</h2><p><code>.then()</code> 雖然已經比早期巢狀好很多，但當步驟一多，還是得一直寫 <code>.then(...)</code> 串接。</p>
+<p>這時 <code>async / await</code> 登場了，它是建立在 Promise 之上的語法，讓我們用更直覺、像同步程式碼一樣的順序來寫非同步流程。</p>
+<ul>
+<li><p><code>async</code>：加在函式前面，代表這個函式是非同步的，而且它呼叫後一定會回傳一個 <code>Promise</code>。</p>
+</li>
+<li><p><code>await</code>：只能用在 <code>async</code> 函式裡面，意思是 <strong>「在這裡先等這個 Promise 拿到結果，再往下走下一行」</strong>（注意：等的是這個非同步函式內部的流程，不會把整個瀏覽器畫面卡死）。</p>
+</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">async function loadMenu() &#123;</span><br><span class="line">  try &#123;</span><br><span class="line">    const menu = await fetchMenuData(); // 等 Promise 結果出來再往下走</span><br><span class="line">    console.log(&#x27;拿到菜單：&#x27;, menu);</span><br><span class="line">  &#125; catch (error) &#123;</span><br><span class="line">    console.error(&#x27;出狀況了：&#x27;, error.message); // 搭配 try / catch 接住錯誤</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">loadMenu();</span><br></pre></td></tr></table></figure>
+
+<p>對照前面 AJAX 文章提到的 <code>Fetch API</code>，搭配 <code>async / await</code> 寫法：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">async function getUsers() &#123;</span><br><span class="line">  try &#123;</span><br><span class="line">    const response = await fetch(&#x27;https://jsonplaceholder.typicode.com/users&#x27;);</span><br><span class="line">    if (!response.ok) &#123;</span><br><span class="line">      throw new Error(`HTTP 錯誤：$&#123;response.status&#125;`);</span><br><span class="line">    &#125;</span><br><span class="line">    const users = await response.json();</span><br><span class="line">    console.log(users);</span><br><span class="line">  &#125; catch (error) &#123;</span><br><span class="line">    console.error(&#x27;抓取資料失敗：&#x27;, error);</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h2 id="Promise-與-async-await"><a href="#Promise-與-async-await" class="headerlink" title="Promise 與 async &#x2F; await"></a>Promise 與 async &#x2F; await</h2><table>
+<thead>
+<tr>
+<th align="left">比較項目</th>
+<th align="left">Promise（<code>.then()</code> &#x2F; <code>.catch()</code>）</th>
+<th align="left"><code>async / await</code>（搭配 <code>try / catch</code>）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>本質定位</strong></td>
+<td align="left">表示未來結果的物件與鏈式處理機制</td>
+<td align="left">建立在 Promise 上的語法糖，讓寫法更貼近同步直覺</td>
+</tr>
+<tr>
+<td align="left"><strong>閱讀順序</strong></td>
+<td align="left">透過回呼函式串接，多層時需注意縮排與回傳</td>
+<td align="left">由上而下依序閱讀，邏輯流程較直觀</td>
+</tr>
+<tr>
+<td align="left"><strong>錯誤處理</strong></td>
+<td align="left">常用 <code>.catch()</code>（或在 <code>.then</code> 第二個參數接錯誤）</td>
+<td align="left">常用 <code>try { ... } catch (error) { ... }</code> 包起來</td>
+</tr>
+<tr>
+<td align="left"><strong>彼此關係</strong></td>
+<td align="left">底層核心機制</td>
+<td align="left"><code>await</code> 背後等的就是 Promise</td>
+</tr>
+</tbody></table>
+</div>
+
+    
+
+    
+    <section
+        class="related-posts section-pad mb-0"
+        aria-labelledby="related-posts-title"
+    >
+        <div class="container">
+        <!-- 區塊標題 -->
+        <div
+            class="section-heading mb-0 d-flex justify-content-between align-items-end gap-3"
+        >
+            <div>
+            <p class="eyebrow" data-i18n="post.keepExploring">KEEP EXPLORING</p>
+            <h2 id="related-posts-title">
+                <span data-i18n="post.relatedTitle">相關筆記</span><span class="title-dot">.</span>
+            </h2>
+            <p class="muted mt-2" data-i18n="post.relatedCopy">
+                繼續探索其他有趣的學習紀錄。
+            </p>
+            </div>
+            <span class="related-posts-count" data-i18n="post.relatedLabel">
+            RELATED NOTES
+            </span>
+        </div>
+
+        <!-- 相關文章卡片 -->
+        <div class="related-posts-track row g-4 mt-2">
+            
+            <div class="related-posts-slide col-12 col-md-6 ">
+                <article class="post-card h-100">
+                <a
+                    class="post-card-main-link"
+                    href="/2026/12/18/post-097/"
+                    aria-label="閱讀文章：JS 語法筆記 | 排隊等待執行的函式：Call Stack"
+                ></a>
+                <div class="post-card-inner">
+                    <!-- 文章編號與日期 -->
+                    <div class="post-card-top">
+                    <span class="post-index">
+                        097
+                    </span>
+                    <time
+                        class="post-date"
+                        datetime="2026-12-18T14:27:43.000Z"
+                    >
+                        2026.12.18
+                    </time>
+                    </div>
+                    <!-- 文章標題、摘要與標籤 -->
+                    <div class="post-card-body">
+                    <h3 class="post-card-title">
+                        <a
+                        class="post-card-title-link"
+                        href="/2026/12/18/post-097/"
+                        >
+                        JS 語法筆記 | 排隊等待執行的函式：Call Stack
+                        </a>
+                    </h3>
+                    <p class="post-card-excerpt">
+                        
+                        前面聊 同步與非同步 時，我們知道 JavaScript 一次只能專心做一件事。那當 A 函式裡面叫 B 函式、B 函式裡面又叫 C 函式時，程式是怎…
+                    </p>
+                    <!-- 文章標籤 -->
+                    
+                        <div class="post-card-tags">
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/JavaScript/"
+                            >
+                            JavaScript
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/JS%E8%AA%9E%E6%B3%95%E7%AD%86%E8%A8%98/"
+                            >
+                            JS語法筆記
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/Call-Stack/"
+                            >
+                            Call Stack
+                            </a>
+                        
+                        </div>
+                    
+                    </div>
+                    <!-- 閱讀文章 -->
+                    <div class="post-card-bottom">
+                    <a
+                        class="post-card-read-link"
+                        href="/2026/12/18/post-097/"
+                    >
+                        <span data-i18n="post.readNote">READ</span>
+                        <i class="bi-carrot-arrow"></i>
+                    </a>
+                    </div>
+                </div>
+                </article>
+            </div>
+            
+            <div class="related-posts-slide col-12 col-md-6 ">
+                <article class="post-card h-100">
+                <a
+                    class="post-card-main-link"
+                    href="/2026/12/17/post-096/"
+                    aria-label="閱讀文章：JS語法筆記 | 合併陣列的 concat()"
+                ></a>
+                <div class="post-card-inner">
+                    <!-- 文章編號與日期 -->
+                    <div class="post-card-top">
+                    <span class="post-index">
+                        096
+                    </span>
+                    <time
+                        class="post-date"
+                        datetime="2026-12-17T13:52:54.000Z"
+                    >
+                        2026.12.17
+                    </time>
+                    </div>
+                    <!-- 文章標題、摘要與標籤 -->
+                    <div class="post-card-body">
+                    <h3 class="post-card-title">
+                        <a
+                        class="post-card-title-link"
+                        href="/2026/12/17/post-096/"
+                        >
+                        JS語法筆記 | 合併陣列的 concat()
+                        </a>
+                    </h3>
+                    <p class="post-card-excerpt">
+                        
+                        在處理資料或是清單時，有時候會遇到「手邊有兩組資料，想把它們接成同一份」的情境。這時候，可以使用陣列內建的 concat 方法。 用一句白話來說：co…
+                    </p>
+                    <!-- 文章標籤 -->
+                    
+                        <div class="post-card-tags">
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/JavaScript/"
+                            >
+                            JavaScript
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/JS%E8%AA%9E%E6%B3%95%E7%AD%86%E8%A8%98/"
+                            >
+                            JS語法筆記
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/concat/"
+                            >
+                            concat()
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/%E5%B1%95%E9%96%8B%E9%81%8B%E7%AE%97%E5%AD%90/"
+                            >
+                            展開運算子
+                            </a>
+                        
+                        </div>
+                    
+                    </div>
+                    <!-- 閱讀文章 -->
+                    <div class="post-card-bottom">
+                    <a
+                        class="post-card-read-link"
+                        href="/2026/12/17/post-096/"
+                    >
+                        <span data-i18n="post.readNote">READ</span>
+                        <i class="bi-carrot-arrow"></i>
+                    </a>
+                    </div>
+                </div>
+                </article>
+            </div>
+            
+            <div class="related-posts-slide col-12 col-md-6 ">
+                <article class="post-card h-100">
+                <a
+                    class="post-card-main-link"
+                    href="/2026/12/14/post-093/"
+                    aria-label="閱讀文章：JS語法筆記 | 具名匯出與預設匯出：一個檔案怎麼把工具交給別人用？"
+                ></a>
+                <div class="post-card-inner">
+                    <!-- 文章編號與日期 -->
+                    <div class="post-card-top">
+                    <span class="post-index">
+                        093
+                    </span>
+                    <time
+                        class="post-date"
+                        datetime="2026-12-14T09:13:24.000Z"
+                    >
+                        2026.12.14
+                    </time>
+                    </div>
+                    <!-- 文章標題、摘要與標籤 -->
+                    <div class="post-card-body">
+                    <h3 class="post-card-title">
+                        <a
+                        class="post-card-title-link"
+                        href="/2026/12/14/post-093/"
+                        >
+                        JS語法筆記 | 具名匯出與預設匯出：一個檔案怎麼把工具交給別人用？
+                        </a>
+                    </h3>
+                    <p class="post-card-excerpt">
+                        
+                        上一篇 介紹了 ES Module，我們知道每個模組檔案就像一間有獨立空間的「小隔間」，透過 export（匯出）與 import（匯入）互相傳遞工具…
+                    </p>
+                    <!-- 文章標籤 -->
+                    
+                        <div class="post-card-tags">
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/JavaScript/"
+                            >
+                            JavaScript
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/JS%E8%AA%9E%E6%B3%95%E7%AD%86%E8%A8%98/"
+                            >
+                            JS語法筆記
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/%E5%85%B7%E5%90%8D%E5%8C%AF%E5%87%BA/"
+                            >
+                            具名匯出
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/%E9%A0%90%E8%A8%AD%E5%8C%AF%E5%87%BA/"
+                            >
+                            預設匯出
+                            </a>
+                        
+                        </div>
+                    
+                    </div>
+                    <!-- 閱讀文章 -->
+                    <div class="post-card-bottom">
+                    <a
+                        class="post-card-read-link"
+                        href="/2026/12/14/post-093/"
+                    >
+                        <span data-i18n="post.readNote">READ</span>
+                        <i class="bi-carrot-arrow"></i>
+                    </a>
+                    </div>
+                </div>
+                </article>
+            </div>
+            
+            <div class="related-posts-slide col-12 col-md-6 ">
+                <article class="post-card h-100">
+                <a
+                    class="post-card-main-link"
+                    href="/2026/12/13/post-092/"
+                    aria-label="閱讀文章：JS語法筆記 | 用 ES Module 把程式碼分門別類收納"
+                ></a>
+                <div class="post-card-inner">
+                    <!-- 文章編號與日期 -->
+                    <div class="post-card-top">
+                    <span class="post-index">
+                        092
+                    </span>
+                    <time
+                        class="post-date"
+                        datetime="2026-12-13T09:02:38.000Z"
+                    >
+                        2026.12.13
+                    </time>
+                    </div>
+                    <!-- 文章標題、摘要與標籤 -->
+                    <div class="post-card-body">
+                    <h3 class="post-card-title">
+                        <a
+                        class="post-card-title-link"
+                        href="/2026/12/13/post-092/"
+                        >
+                        JS語法筆記 | 用 ES Module 把程式碼分門別類收納
+                        </a>
+                    </h3>
+                    <p class="post-card-excerpt">
+                        
+                        當程式規模開始變大，如果把所有變數跟函式全擠在同一個檔案裡，很容易改 A 處卻不小心蓋掉 B 處的變數，或是載入順序一有錯誤，整頁就會當掉。 ES M…
+                    </p>
+                    <!-- 文章標籤 -->
+                    
+                        <div class="post-card-tags">
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/JavaScript/"
+                            >
+                            JavaScript
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/JS%E8%AA%9E%E6%B3%95%E7%AD%86%E8%A8%98/"
+                            >
+                            JS語法筆記
+                            </a>
+                        
+                            <a
+                            class="post-card-tag"
+                            href="/tags/ES-Module/"
+                            >
+                            ES Module
+                            </a>
+                        
+                        </div>
+                    
+                    </div>
+                    <!-- 閱讀文章 -->
+                    <div class="post-card-bottom">
+                    <a
+                        class="post-card-read-link"
+                        href="/2026/12/13/post-092/"
+                    >
+                        <span data-i18n="post.readNote">READ</span>
+                        <i class="bi-carrot-arrow"></i>
+                    </a>
+                    </div>
+                </div>
+                </article>
+            </div>
+            
+        </div>
+        </div>
+    </section>
+    
+
+    <div class="article-end">
+        <a href="/blog/" class="text-link"><span data-i18n="latest.all">所有筆記</span>
+        <i class="bi-carrot-arrow"></i>
+        </a>
+    </div>
+</article>
+</main>
+
+    <footer class="site-footer mt-5">
+  <div
+    class="container py-4 d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3"
+  >
+    <!-- 品牌與標語 -->
+    <div>
+      <a class="brand-mark text-decoration-none" href="/">
+        <img src="/images/logo.webp" alt="logo" />
+        <span>Aria's CarrotLab</span>
+      </a>
+      <p class="small muted mb-0 mt-2" data-i18n="footer.note">
+        保持好奇，持續探索。
+      </p>
+    </div>
+
+    <!-- 聯絡方式、隱私權政策與版權 -->
+    <div class="footer-info">
+      <div class="footer-links">
+        <a href="mailto:aria.carrotlab@gmail.com" class="footer-contact me-2">
+          <i class="bi bi-envelope me-1"></i>
+          <span data-i18n="footer.contact" class="small">聯絡我</span>
+        </a>
+
+        <a
+          class="footer-policy-link small text-decoration-none"
+          href="/privacy-policy/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span data-i18n="footer.privacy" class="small">隱私權政策</span>
+        </a>
+      </div>
+      <span class="footer-copyright small muted">
+        Copyright © 2026 Aria's CarrotLab
+      </span>
+    </div>
+  </div>
+</footer>
+<!--axios JS-->
+<script src="https://cdn.jsdelivr.net/npm/axios@1.20.0/dist/axios.min.js"></script>
+
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- 語系字典：先載入 -->
+    <script src="/js/i18n/zh-TW.js?v=bb2bc5c7e7"></script>
+
+    <script src="/js/i18n/en.js?v=5998112ba5"></script>
+
+    <script src="/js/i18n/ja.js?v=be905eecb5"></script>
+
+    <!-- Markdown formatting for selected translated content -->
+    <script src="/js/vendor/marked.umd.js?v=d7931d1cd7"></script>
+
+    <!-- 語系切換管理 -->
+    <script src="/js/i18n.js?v=6447392934"></script>
+
+    <!-- 網站其他互動 -->
+    <script src="/js/main.js?v=3d1cb791a3"></script>
+
+  </body>
+</html>

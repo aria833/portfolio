@@ -1032,5 +1032,101 @@ Sound and interaction continuously transform the scene:
   "playground.restart": "RESTART",
   "playground.fullscreen": "FULLSCREEN",
   "playground.viewCode": "VIEW CODE",
+  "playground.tinkering008.title": "A Birthday Motion Poster for My Cat",
+  "playground.tinkering008.label": "TouchDesigner Process Record",
+  "playground.tinkering008.description":
+    "A birthday moment turned into a moving poster, bringing the cat, cake, and typography together in one small celebration.",
+  "playground.tinkering008.note":
+    "A live audiovisual experiment connecting p5.js with Open Audio Visualizer (OAV), microphone input, and MIDI.",
+
+  "playground.tinkering008.section.inspiration": "MOOD BOARD",
+  "playground.tinkering008.section.process": "PROCESS",
+  "playground.tinkering008.section.settings": "SETUP",
+  "playground.tinkering008.section.result": "RESULT",
+  "playground.tinkering009.title": "Dance Till Dawn",
+  "playground.tinkering009.label": "Audio Reactive Visual Record",
+  "playground.tinkering009.description":
+    "Driven by vibrant drum beats that set the visual rhythm, capturing the vitality of African folk music through imagery.",
+  "playground.tinkering009.note":
+    "A live audiovisual experiment connecting p5.js with Open Audio Visualizer (OAV), microphone input, and MIDI.",
+
+  "playground.tinkering009.section.inspiration": "INSPIRATION",
+  "playground.tinkering009.section.visuals": "VISUALS",
+  "playground.tinkering009.section.result": "RESULT",
+  "playground.tinkering009.section.touchdesigner": "SETUP",
+  "playground.tinkering009.section.improvement": "WHAT COULD BE BETTER",
+  "playground.tinkering010.title": "Digital Darkroom",
+  "playground.tinkering010.label": "TouchDesigner Process Record",
+  "playground.tinkering010.description":
+    "Hand gestures reveal an image in four stages, from darkness and outlines to color particles and a finished image.",
+  "playground.tinkering010.note":
+    "A live audiovisual experiment connecting p5.js with Open Audio Visualizer (OAV), microphone input, and MIDI.",
+
+  "playground.tinkering010.section.inspiration": "INSPIRATION",
+  "playground.tinkering010.section.stages": "VISUAL STAGES",
+  "playground.tinkering010.section.improvement": "What Could Be Better",
+  "playground.tinkering010.section.records": "RESULT",
+  "playground.tinkering008.inspiration":
+    "Themed around a cat's birthday and an animated poster, capturing her expressions through video, paired with a cake with flickering candles and text.",
+  "playground.tinkering008.process": `1. **Live capture became prerecorded video:** I first planned to use Video Device In, but my cat refused to perform, so I switched to recorded footage.
+2. **Poster size and layer order:** I set a 960 × 1280 layout with text, cat, and cake layers.
+3. **Color and compositing:** I matched the text color to the cake and adjusted the animated candle flames' position.
+4. **Particle effects removed:** Noise caused the computer to lag, so I left out the planned glitter.
+5. **MP4 export:** Fit TOP and Null TOP prepare the output for Movie File Out TOP.`,
+  "playground.tinkering008.settings":
+    "TouchDesigner node and poster layout screenshots.",
+  "playground.tinkering008.result": "Cat birthday motion poster preview.",
+  "playground.tinkering009.inspiration":
+    "The first idea was to connect three stages with water: opening mist, falling raindrops, then clear skies and rainbow particles. Audio tests made the drums feel out of place with water, so I shifted to rhythmic African music and warmer, more energetic imagery.",
+  "playground.tinkering009.visuals":
+    "Three visual stages that evolve with the music.",
+  "playground.tinkering009.result": "Dance Till Dawn motion result preview.",
+  "playground.tinkering009.touchdesigner":
+    "TouchDesigner views of the audio analysis, beat response, and visual compositing.",
+  "playground.tinkering009.improvement":
+    "The beat currently animates square outlines. I would like to add details inspired by traditional African geometric patterns, linking the visual motifs more closely to the drum rhythm.",
+  "playground.tinkering010.inspiration":
+    "This work recreates an image slowly appearing in a traditional darkroom. Hand tracking acts as the developing switch: raising a hand and opening the palm advances the image from darkness through outlines and particles to color, like lowering photographic paper into developer.",
+  "playground.tinkering010.stages": `1. **Darkroom standby:** A black screen shows detected hand landmarks; opening the palm advances the scene.
+2. **First outlines:** Raw Camera → Bloom → Mono → Edge turns the image into softly glowing monochrome line art.
+3. **Gathering color:** Raw Camera → Pixelate → Pointillize → Convolve breaks the image into outlined color particles.
+4. **Developed image:** The camera image, monochrome lines, and Convolve layers combine into a painterly color portrait.`,
+  "playground.tinkering010.improvement":
+    "The four stages currently switch directly. Softer gradients or brief overlaps could evoke photographic paper slowly immersed in developer.",
+  "playground.tinkering010.records":
+    "A still image and motion preview from Digital Darkroom.",
+  "playground.tinkering008.inspiration.image1Alt":
+    "Cat birthday poster mood board",
+  "playground.tinkering008.inspiration.image1": "Mood board image",
+  "playground.tinkering008.settings.image1Alt": "Cat poster setup screen one",
+  "playground.tinkering008.settings.image2Alt": "Cat poster setup screen two",
+  "playground.tinkering008.settings.image3Alt": "Cat poster setup screen three",
+  "playground.tinkering008.settings.image1": "TouchDesigner setup 01",
+  "playground.tinkering008.settings.image2": "TouchDesigner setup 02",
+  "playground.tinkering008.settings.image3": "TouchDesigner setup 03",
+  "playground.tinkering008.result.image1Alt": "Birthday motion poster result",
+  "playground.tinkering008.result.image1": "Result GIF",
+  "playground.tinkering009.visuals.image1Alt": "Dance Till Dawn visual one",
+  "playground.tinkering009.visuals.image2Alt": "Dance Till Dawn visual two",
+  "playground.tinkering009.visuals.image3Alt": "Dance Till Dawn visual three",
+  "playground.tinkering009.visuals.image1": "Visual stage 01",
+  "playground.tinkering009.visuals.image2": "Visual stage 02",
+  "playground.tinkering009.visuals.image3": "Visual stage 03",
+  "playground.tinkering009.result.image1Alt": "Dance Till Dawn result",
+  "playground.tinkering009.result.image1": "Result GIF",
+  "playground.tinkering009.touchdesigner.image1Alt": "TouchDesigner screen one",
+  "playground.tinkering009.touchdesigner.image2Alt": "TouchDesigner screen two",
+  "playground.tinkering009.touchdesigner.image3Alt":
+    "TouchDesigner screen three",
+  "playground.tinkering009.touchdesigner.image4Alt":
+    "TouchDesigner screen four",
+  "playground.tinkering009.touchdesigner.image1": "TouchDesigner screen 01",
+  "playground.tinkering009.touchdesigner.image2": "TouchDesigner screen 02",
+  "playground.tinkering009.touchdesigner.image3": "TouchDesigner screen 03",
+  "playground.tinkering009.touchdesigner.image4": "TouchDesigner screen 04",
+  "playground.tinkering010.records.image1Alt": "Digital Darkroom still",
+  "playground.tinkering010.records.image2Alt": "Digital Darkroom result",
+  "playground.tinkering010.records.image1": "Project still",
+  "playground.tinkering010.records.image2": "Result GIF",
   "playground.tinkering": "TINKERING",
 };

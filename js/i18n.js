@@ -23,6 +23,8 @@
 
   // 取得已載入的翻譯字典
   const dictionaries = window.CarrotLabDictionaries || {};
+  const getTranslation = (language, key) =>
+    dictionaries[language]?.[key] ?? dictionaries[DEFAULT_LANGUAGE]?.[key];
 
   /**
    * 取得目前使用的語言
@@ -155,7 +157,7 @@
 
     document.querySelectorAll("[data-i18n]").forEach((element) => {
       const key = element.dataset.i18n;
-      const translation = dictionary[key];
+      const translation = getTranslation(lang, key);
 
       if (translation === undefined) {
         return;
@@ -177,7 +179,7 @@
     // 翻譯無障礙標籤等 HTML 屬性（例如 aria-label）
     document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
       const key = element.dataset.i18nAriaLabel;
-      const translation = dictionary[key];
+      const translation = getTranslation(lang, key);
 
       if (translation !== undefined) {
         element.setAttribute("aria-label", translation);
@@ -186,7 +188,7 @@
 
     document.querySelectorAll("[data-i18n-title]").forEach((element) => {
       const key = element.dataset.i18nTitle;
-      const translation = dictionary[key];
+      const translation = getTranslation(lang, key);
 
       if (translation !== undefined) {
         element.setAttribute("title", translation);
@@ -195,7 +197,7 @@
 
     document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
       const key = element.dataset.i18nAlt;
-      const translation = dictionary[key];
+      const translation = getTranslation(lang, key);
 
       if (translation !== undefined) {
         element.setAttribute("alt", translation);
@@ -204,7 +206,7 @@
     // 翻譯 Placeholder
     document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
       const key = element.dataset.i18nPlaceholder;
-      const translation = dictionary[key];
+      const translation = getTranslation(lang, key);
 
       if (translation !== undefined) {
         element.setAttribute("placeholder", translation);
