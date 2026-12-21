@@ -1128,5 +1128,43 @@ Sound and interaction continuously transform the scene:
   "playground.tinkering010.records.image2Alt": "Digital Darkroom result",
   "playground.tinkering010.records.image1": "Project still",
   "playground.tinkering010.records.image2": "Result GIF",
+
+  "playground.tinkering011.title": "Deep-Sea Christmas Party",
+  "playground.tinkering011.label": "Interactive Audio-Visual Work",
+  "playground.tinkering011.description":
+    "An interactive audio-visual piece blending a deep-sea club with a Christmas snow globe. It opens in dim twilight and gradually brightens with rhythm, drum hits, and music—turning bass into expanding ripples, melodies into summoned creatures and glowing pearls on a seaweed tree, and milestones into flurries of snow.",
+  "playground.tinkering011.note":
+    "Extended practice and piece from Wu Che-Yu's Panorama of New Media Art course.",
+  "playground.tinkering011.coreConceptTitle": "CONCEPT",
+  "playground.tinkering011.coreConcept": `A real-time generative stage layering a **deep-sea club** and a **winter snow globe**. Starting in low light, the ocean floor breathes quietly in faint silhouettes until music, drums, and sound lift the beams and glow layer by layer—like stepping inside a snow globe that warms up with the party.
+
+At the center stands a Christmas tree wrapped in spiral seaweed and warm gold ribbon, crowned with a 3D starfish and strung with glowing pearls. Around it sit layered ribbon kelp, sea anemones, gift-box reefs, and candy-cane garden eels.
+
+The scene unfolds in response to sound and interaction:
+
+- **Dim-light envelope & beat warmth**: Audio energy and kick, snare, and hi-hat pulses raise the target illumination, brightening the vertical gradient, three-layer depth beams, and corals before slowly settling back when quiet.
+- **Tree, pearls & snow milestones**: Melodies and MIDI pitches light up pearls and summon sea creatures; every 5 creatures adds a Santa hat, and every 15 triggers a snowfall burst.
+- **Garden eel rhythm translation**: More than seabed decor, candy-cane garden eels alternate releasing Christmas word letters and musical notes (♪, ♫, ♩, ♬) on drum hits, letting rhythm drift upward with the current.`,
+  "playground.tinkering011.inspiration":
+    "Building on aquarium lighting studies and neon club energy from Deep-Sea Club, this piece brings warm gold pearls, a seaweed Christmas tree, and gift-box reefs into the same dark room. Rather than an animated card, it focuses on lighting designers and musicians waking the ocean together.",
+  "playground.tinkering011.inspiration.image1Alt":
+    "Visual inspiration and palette for Deep-Sea Christmas Party",
+  "playground.tinkering011.inspiration.image1":
+    "Reference image from Pinterest",
+  "playground.tinkering011.technique": `Built with **p5.js**, the **Web Audio API**, **Web MIDI**, and lazy-loaded **OpenAudioVisual (\`oav-p5.js\` )** to unify lighting envelopes, scheduling, and visual caches in one loop:
+
+- **Progressive light envelope (\`stageLight\`)**: Combines mic level, built-in music energy, and drum impulses via asymmetric \`lerp\` smoothing across the background gradient, depth beams, corals, and pearls.
+- **Cached sprites & ecosystem caps**: Pre-caches glow and beam textures instead of per-frame blur filters, using creature caps and fade-outs to keep particles, snow, and fish smooth over long sessions.
+- **148 BPM scheduling & MIDI**: Includes a built-in \`Jingle Bells\` melody and drum sequencer alongside external MIDI keyboard input.`,
+  "playground.tinkering011.guide":
+    "Jingle Bells plays by default on entry and can be stopped anytime via the top-right button or [M]. Connect a MIDI keyboard to play festive tracks, summon creatures and ripples, and craft your own underwater Christmas party. Use [C] to reset, [P] to save a snapshot, and reach every 15 creatures to trigger snowfall.",
+
+  "playground.tinkering011.records":
+    "Live capture of Deep-Sea Christmas Party interactions and lighting shifts.",
+  "playground.tinkering011.videoCaption":
+    "Jingle Bells playback, MIDI summoning, and snowfall milestone recording",
+
+  "playground.detail.recordsTitle": "RESULT",
+
   "playground.tinkering": "TINKERING",
 };

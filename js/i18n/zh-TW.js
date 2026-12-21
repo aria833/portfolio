@@ -949,5 +949,40 @@ window.CarrotLabDictionaries["zh-TW"] = {
   "playground.tinkering010.improvement": `目前四個顯影階段以直接切換為主。若要更貼合「將相紙浸入顯影液」的概念，可以在場景轉換間加入細膩的過渡，例如透過漸層變化，或讓前後兩個階段的影像短暫部分重疊，模擬顯影液漫過紙面、影像一層層緩慢浮現。`,
   "playground.tinkering010.section.records": "RESULT",
   "playground.tinkering010.records": "數位顯影室的作品畫面與動態成果。",
+
+  "playground.tinkering011.title": "深海聖誕派對",
+  "playground.tinkering011.label": "互動音景作品",
+  "playground.tinkering011.description":
+    "把深海夜店跟聖誕水晶球結合在一起的互動音景作品。開場先處於暗燈微光，隨著節奏、鼓點與音樂慢慢亮起來，低音會化開成波紋，旋律會召喚生物、點亮海草聖誕樹上的珍珠，並在生物累積到一定數量時掀起雪花。",
+  "playground.tinkering011.note":
+    "吳哲宇老師《新媒體藝術全景》課程延伸練習與作品。",
+  "playground.tinkering011.coreConceptTitle": "CONCEPT",
+  "playground.tinkering011.coreConcept": `一座把**深海夜店**與**冬日水晶球**疊在一起的即時生成舞台。從暗燈開始，讓整座海底在微弱輪廓裡先安靜呼吸；等到音樂、鼓點與聲音進來，光束與發光度才一層層被推亮，像走進一顆會跟著派對升溫的水晶球。
+
+海床中央立著由螺旋海草與暖金絲帶纏繞出的聖誕樹，樹頂頂著立體海星、樹身掛著發光珍珠；周圍則鋪滿前後景交錯的飄帶海草、海葵珊瑚、禮物盒礁石，以及拐杖糖花園鰻。
+
+整個場域會隨著聲音與操作慢慢長出層次：
+
+- **暗燈包絡與節奏升溫**：聲音能量、大鼓／小鼓／踩鈸脈衝會推升全場燈光目標，讓背景漸層、三層景深光束與珊瑚亮度逐步變亮；安靜下來時又會緩慢暗回底值。
+- **聖誕樹、珍珠與雪花彩蛋**：旋律與 MIDI 音高會點亮對應的珍珠並召喚海洋生物；累計每 5 隻會替生物戴上聖誕帽，每 15 隻則觸發雪花。
+- **花園鰻的節奏轉譯**：拐杖糖花園鰻不只是底景裝飾，敲鼓時會交替吐出聖誕單詞字母與音符（♪、♫、♩、♬），讓節奏變成能順著水流往上飄的文字與記號。`,
+  "playground.tinkering011.inspiration":
+    "延續深海夜店對水族箱光影與霓虹律動的觀察，再把冬日節慶的暖金珍珠、海草聖誕樹與禮物盒礁石放進同一個暗室裡。比起單純做一張會動的賀卡，更想呈現「燈光師與樂手一起把深海點亮」的過程：先聽見鼓與旋律，再看見整座生態慢慢醒過來。",
+  "playground.tinkering011.inspiration.image1Alt":
+    "深海聖誕夜店視覺靈感與色彩設定",
+  "playground.tinkering011.inspiration.image1": "圖片參考自 Pinterest",
+  "playground.tinkering011.technique": `本作品基於 **p5.js**、**Web Audio API**、**Web MIDI** 與延遲載入的 **OpenAudioVisual（\`oav-p5.js\`）** 開發，把燈光包絡、排程與視覺快取收斂在同一套主迴圈裡：
+
+- **漸進式燈光包絡（\`stageLight\`）**：結合麥克風音量、內建音樂能量與鼓聲脈衝計算目標亮度，透過非對稱 \`lerp\` 緩慢升亮與回落，並同步串接背景漸層、遠／中／近景光束、珊瑚與珍珠發光。
+- **快取貼圖與生態上限**：預先快取柔光與漸層光束貼圖取代逐顆濾鏡模糊，並以場上生物上限與淡出機制控管粒子、雪花與魚群密度，維持長時間互動的流暢度。
+- **148 BPM 排程、MIDI 與模擬測試**：內建 \`Jingle Bells\` 旋律與鼓組排程，同時支援外部 MIDI 鍵盤輸入與。`,
+  "playground.tinkering011.guide":
+    "進入畫面後預設會播放 Jingle Bells 聖誕音樂，也能透過右上角按鈕或 [M] 隨時停止；接上 MIDI 鍵盤就能自由彈奏其他應景的聖誕曲目，召喚生物與波紋，打造專屬於的海底聖誕派對。另外也能用 [C] 重置場景、[P] 存圖，每累計 15 隻生物會觸發灑雪花。",
+
+  "playground.tinkering011.records": "深海聖誕夜店的實際互動錄影與燈光變化。",
+  "playground.tinkering011.videoCaption":
+    "Jingle Bells 播放、MIDI 召喚與雪暴里程碑實錄",
+
   "playground.tinkering": "個小小嘗試",
+  "playground.detail.recordsTitle": "RESULT",
 };

@@ -1030,5 +1030,42 @@ window.CarrotLabDictionaries["ja"] = {
   "playground.tinkering010.records.image2Alt": "デジタル暗室の成果 GIF",
   "playground.tinkering010.records.image1": "作品画像",
   "playground.tinkering010.records.image2": "成果 GIF",
-  "playground.tinkering": "試み",
+
+  "playground.tinkering011.title": "深海クリスマスパーティー",
+  "playground.tinkering011.label": "インタラクティブ音景作品",
+  "playground.tinkering011.description":
+    "深海クラブとクリスマススノードームを重ね合わせたインタラクティブ音景作品。最初は薄暗い灯りから始まり、リズムやドラム、音楽に合わせて少しずつ明るくなり、低音は波紋に、メロディは生き物の召喚や海草ツリーの真珠の点灯に、一定数の到達で雪の演出へと広がります。",
+  "playground.tinkering011.note":
+    "ウー・ジョーユー（呉哲宇）先生『ニューメディアアート全景』講座の発展演習・作品。",
+  "playground.tinkering011.coreConceptTitle": "CONCEPT",
+  "playground.tinkering011.coreConcept": `**深海クラブ**と**冬のスノードーム**を重ねたリアルタイム生成ステージ。暗がりからスタートし、淡い輪郭の中で海底が静かに息づいたあと、音楽やドラム、音の到来とともに光線や発光が段階的に立ち上がり、パーティーの熱気で温まるスノードームの中へ入り込むような感覚を生みます。
+
+中央には螺旋状の海草と温かい金色のリボンをまとったクリスマスツリーが立ち、頂点には立体的なヒトデ、枝には光る真珠が並びます。周囲には前後で交差するリボン海草、イソギンチャク、ギフトボックスの岩礁、キャンディケイン模様のチンアナゴが広がります。
+
+音と操作に応じて、空間のレイヤーが育っていきます。
+
+- **暗転エンベロープとビートの昇温**：音量エネルギーやキック／スネア／ハイハットのパルスが目標輝度を引き上げ、背景グラデーションや3層の光線、サンゴを照らし、静かになるとゆっくり元の下限へ戻ります。
+- **ツリー・真珠・雪のイースターエッグ**：メロディや MIDI 音高に応じて真珠が光り生き物を召喚。5体ごとにサンタ帽がつき、15体ごとに雪が舞い上がります。
+- **チンアナゴのリズム翻訳**：単なる背景ではなく、ドラムに合わせてクリスマスの単語の文字や音符（♪、♫、♩、♬）を交互に放ち、水流に乗って上へ昇る記号へと変えます。`,
+  "playground.tinkering011.inspiration":
+    "深海クラブで探った水槽の光とネオンの躍動を引き継ぎつつ、温かい金の真珠や海草ツリー、ギフトボックスの岩礁を同じ暗室へ迎えました。動くカードではなく、照明と演奏が重なって深海を目覚めさせていく過程を描いています。",
+  "playground.tinkering011.inspiration.image1Alt":
+    "深海クリスマスパーティーのビジュアル着想と配色設定",
+  "playground.tinkering011.inspiration.image1": "Pinterest の参考イメージ",
+  "playground.tinkering011.technique": `**p5.js**、**Web Audio API**、**Web MIDI**、遅延読み込みの **OpenAudioVisual（\`oav-p5.js\`）** を基盤に、光のエンベロープ・シーケンス・描画キャッシュをひとつのループへ統合しています。
+
+- **段階的な光エンベロープ（\`stageLight\`）**：マイク入力や内蔵楽曲のエネルギー、ドラムの鼓動から目標輝度を算出し、非対称 \`lerp\` で背景グラデーション、光線、サンゴ、真珠の発光を滑らかに昇降させます。
+- **キャッシュと生態上限**：フレームごとのぼかし処理を避けてグローや光線テクスチャを事前キャッシュし、召喚数上限とフェードアウトで粒子や雪、魚群の密度を保ちます。
+- **148 BPM シーケンスと MIDI**：内蔵の \`Jingle Bells\` メロディ＆ドラム譜面に加え、外部 MIDI キーボード入力にも対応しています。`,
+  "playground.tinkering011.guide":
+    "再生時はデフォルトで Jingle Bells が流れ、右上のボタンまたは [M] でいつでも停止できます。MIDI キーボードをつなげば別のクリスマス曲も演奏でき、生き物や波紋を呼び出して自分だけの海中クリスマスパーティーを作れます。[C] でリセット、[P] で保存、15体ごとに雪が降ります。",
+
+  "playground.tinkering011.records":
+    "深海クリスマスパーティーの実機インタラクションと光の移り変わり。",
+  "playground.tinkering011.videoCaption":
+    "Jingle Bells 再生、MIDI 召喚、降雪マイルストーンの録画",
+
+  "playground.detail.recordsTitle": "RESULT",
+
+  "playground.tinkering": "TINKERING",
 };
