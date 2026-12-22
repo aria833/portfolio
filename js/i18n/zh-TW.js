@@ -969,7 +969,7 @@ window.CarrotLabDictionaries["zh-TW"] = {
   "playground.tinkering011.inspiration":
     "延續深海夜店對水族箱光影與霓虹律動的觀察，再把冬日節慶的暖金珍珠、海草聖誕樹與禮物盒礁石放進同一個暗室裡。比起單純做一張會動的賀卡，更想呈現「燈光師與樂手一起把深海點亮」的過程：先聽見鼓與旋律，再看見整座生態慢慢醒過來。",
   "playground.tinkering011.inspiration.image1Alt":
-    "深海聖誕夜店視覺靈感與色彩設定",
+    "深海聖誕派對視覺靈感與色彩設定",
   "playground.tinkering011.inspiration.image1": "圖片參考自 Pinterest",
   "playground.tinkering011.technique": `本作品基於 **p5.js**、**Web Audio API**、**Web MIDI** 與延遲載入的 **OpenAudioVisual（\`oav-p5.js\`）** 開發，把燈光包絡、排程與視覺快取收斂在同一套主迴圈裡：
 
@@ -979,7 +979,7 @@ window.CarrotLabDictionaries["zh-TW"] = {
   "playground.tinkering011.guide":
     "進入畫面後預設會播放 Jingle Bells 聖誕音樂，也能透過右上角按鈕或 [M] 隨時停止；接上 MIDI 鍵盤就能自由彈奏其他應景的聖誕曲目，召喚生物與波紋，打造專屬於的海底聖誕派對。另外也能用 [C] 重置場景、[P] 存圖，每累計 15 隻生物會觸發灑雪花。",
 
-  "playground.tinkering011.records": "深海聖誕夜店的實際互動錄影與燈光變化。",
+  "playground.tinkering011.records": "深海聖誕派對的實際互動錄影與燈光變化。",
   "playground.tinkering011.videoCaption":
     "Jingle Bells 播放、MIDI 召喚與雪暴里程碑實錄",
 
