@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="zh-Hant" data-bs-theme="light">
+  <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- 基本 SEO 資訊 -->
+  <title>語法糖 | 讓程式碼更簡潔好讀的貼心寫法 — ARIA&#39;S CARROTLAB</title>
+  
+  <meta
+    name="description"
+    content="在看 JavaScript 或 Vue 文件時，常會看到某個寫法被稱為「某某功能的語法糖」– 例如 Vue 裡的 &amp;lt;script setup&amp;gt;、: 與 @，或是 JavaScript 裡的箭頭函式、class 與展開運算子（…）。 語法糖（Syntactic Sugar）是指程式語言或框架為了讓開發者寫起來"
+  />
+  <meta name="author" content="Aria" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- 標準網址 -->
+  <link
+    rel="canonical"
+    href="https://portfolio.aria-carrotlab.com/2026/12/26/post-105/"
+  />
+
+  <!-- Favicon & 裝置圖示 -->
+  <link
+    rel="icon"
+    type="image/png"
+    sizes="64x64"
+    href="/favicon.png?v=2"
+  />
+  <link rel="apple-touch-icon" href="/images/logo.webp" />
+
+  <!-- Open Graph (FB, Line, Discord 等社群分享卡片) -->
+  <meta
+    property="og:type"
+    content="article"
+  />
+  <meta
+    property="og:title"
+    content="語法糖 | 讓程式碼更簡潔好讀的貼心寫法 — ARIA&#39;S CARROTLAB"
+  />
+  <meta
+    property="og:description"
+    content="在看 JavaScript 或 Vue 文件時，常會看到某個寫法被稱為「某某功能的語法糖」– 例如 Vue 裡的 &amp;lt;script setup&amp;gt;、: 與 @，或是 JavaScript 裡的箭頭函式、class 與展開運算子（…）。 語法糖（Syntactic Sugar）是指程式語言或框架為了讓開發者寫起來"
+  />
+  <meta property="og:url" content="https://portfolio.aria-carrotlab.com/2026/12/26/post-105/" />
+  <meta property="og:site_name" content="ARIA&#39;S CARROTLAB" />
+  <meta
+    property="og:image"
+    content="https://portfolio.aria-carrotlab.com/images/og-image.webp"
+  />
+  <meta property="og:locale" content="zh_TW" />
+
+  <!-- Twitter Card (X 社群分享) -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta
+    name="twitter:title"
+    content="語法糖 | 讓程式碼更簡潔好讀的貼心寫法 — ARIA&#39;S CARROTLAB"
+  />
+  <meta
+    name="twitter:description"
+    content="在看 JavaScript 或 Vue 文件時，常會看到某個寫法被稱為「某某功能的語法糖」– 例如 Vue 裡的 &amp;lt;script setup&amp;gt;、: 與 @，或是 JavaScript 裡的箭頭函式、class 與展開運算子（…）。 語法糖（Syntactic Sugar）是指程式語言或框架為了讓開發者寫起來"
+  />
+  <meta
+    name="twitter:image"
+    content="https://portfolio.aria-carrotlab.com/images/og-image.webp"
+  />
+
+  <!-- GEO / AI 搜尋最佳化：Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Aria",
+      "jobTitle": "Product Designer",
+      "url": "https://portfolio.aria-carrotlab.com",
+      "knowsAbout": ["Product Design", "JavaScript", "UI/UX Design"],
+      "description": "記錄在程式、UI/UX、產品設計與 AI 領域的學習筆記，整理所學並持續累積自己的知識。"
+    }
+  </script>
+
+  
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BlogPosting","headline":"語法糖 | 讓程式碼更簡潔好讀的貼心寫法","description":"在看 JavaScript 或 Vue 文件時，常會看到某個寫法被稱為「某某功能的語法糖」– 例如 Vue 裡的 &lt;script setup&gt;、: 與 @，或是 JavaScript 裡的箭頭函式、class 與展開運算子（…）。 語法糖（Syntactic Sugar）是指程式語言或框架為了讓開發者寫起來","datePublished":"2026-12-26T23:36:27+08:00","dateModified":"2026-12-26T00:12:25+08:00","author":{"@type":"Person","name":"Aria"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://portfolio.aria-carrotlab.com/2026/12/26/post-105/"},"image":"https://portfolio.aria-carrotlab.com/images/og-image.webp"}
+  </script>
+  
+
+  <!-- 外部資源載入 (CSS / Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/base.css?v=4f9035271f"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/pages.css?v=40d8b09012"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/motion-responsive.css?v=a57391ffd0"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/blog.css?v=f2653b820e"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/project-details.css?v=63bbdf71d9"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/project-bloom.css?v=0a9c0882ac"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/tasktimer.css?v=f9f0830ede"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/project-carrotlab.css?v=cbcb7df662"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/css/modules/playground.css?v=8364618283"
+  />
+  
+
+  <!-- Google tag (gtag.js) -->
+  <script
+    async
+    src="https://www.googletagmanager.com/gtag/js?id=G-SZD9X7XMWG"
+  ></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag("js", new Date());
+    gtag("config", "G-SZD9X7XMWG");
+  </script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+  <body class="d-flex flex-column min-vh-100">
+    <header class="site-header sticky-top">
+  <nav class="navbar navbar-expand-lg py-3">
+    <div class="container">
+      <!-- icon -->
+      <a class="navbar-brand brand-mark" href="/">
+        <img src="/images/logo.webp" alt="logo" />
+        <span>Aria's CarrotLab</span>
+      </a>
+      <!-- 小燈牌 -->
+      <div class="lab-status mb-0 d-none d-lg-block">
+        <span class="lab-status__light"></span>
+        <span class="lab-status__text">LAB STATUS:</span>
+        <span class="lab-status__value">OPEN</span>
+      </div>
+
+      <!-- 導覽列 -->
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#siteNav"
+        aria-controls="siteNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="siteNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="home"
+              href="/"
+              data-i18n="nav.home"
+              >首頁</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="notes"
+              href="/blog/"
+              data-i18n="nav.notes"
+              >學習筆記</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="projects"
+              href="/projects/"
+              data-i18n="nav.projects"
+              >作品</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="playground"
+              href="/playground/"
+              data-i18n="nav.playground"
+              >小小嘗試</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-nav="about"
+              href="/about/"
+              data-i18n="nav.about"
+              >關於</a
+            >
+          </li>
+          <li
+            class="nav-item language-switch-item d-flex gap-2 ms-lg-2 mt-3 mt-lg-0 me-lg-5"
+          >
+            <!-- 桌面版語系選單 -->
+            <div class="dropdown d-none d-lg-block">
+              <button
+                class="icon-button"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                aria-label="Choose language"
+                data-i18n-aria-label="language.choose"
+              >
+                <i class="bi bi-translate" aria-hidden="true"></i>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                  <button class="dropdown-item" type="button" data-lang="zh-TW">
+                    繁體中文
+                  </button>
+                </li>
+                <li>
+                  <button class="dropdown-item" type="button" data-lang="en">
+                    English
+                  </button>
+                </li>
+                <li>
+                  <button class="dropdown-item" type="button" data-lang="ja">
+                    日本語
+                  </button>
+                </li>
+              </ul>
+            </div>
+            <!-- 手機版語系選擇器 -->
+            <div class="mobile-choice d-lg-none" id="mobileLanguageChoice">
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-language-step="-1"
+                aria-label="上一個語言"
+                data-i18n-aria-label="language.previous"
+              >
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                class="mobile-choice__current"
+                id="mobileLanguageCurrent"
+                aria-live="polite"
+              >
+                繁體中文
+              </button>
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-language-step="+1"
+                aria-label="下一個語言"
+                data-i18n-aria-label="language.next"
+              >
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </li>
+
+          <li class="nav-item theme-switch-item">
+            <!-- 桌面版：貓掌燈 -->
+            <div class="lamp-switch d-none d-lg-flex">
+              <button
+                class="lamp-switch__button"
+                id="themeToggle"
+                type="button"
+                aria-label="Toggle color theme"
+                aria-pressed="false"
+                data-i18n-aria-label="theme.toggle"
+                title="拉下燈繩切換主題"
+                data-i18n-title="theme.lamp.tooltip"
+              >
+                <svg
+  class="lamp-switch__svg"
+  viewBox="0 0 80 140"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  focusable="false"
+>
+  <circle class="lamp-glow" cx="40" cy="34" r="43" />
+  <line class="lamp-switch__cord-top" x1="40" y1="0" x2="40" y2="12" />
+  <path
+    class="lamp-switch__shade"
+    d="M22 12 L58 12 L68 35 Q69 40 63 40 L17 40 Q11 40 12 35 Z"
+  />
+  <ellipse class="lamp-switch__rim" cx="40" cy="40" rx="23" ry="5" />
+  <g class="chain-container" id="pullChainGroup">
+    <line class="lamp-switch__chain" x1="40" y1="42" x2="40" y2="85" />
+    <circle class="lamp-switch__connector" cx="40" cy="87" r="3" />
+    <g class="cat-paw">
+      <path
+        class="cat-paw__arm"
+        d="
+          M27 136
+          L27 116
+          C27 105 31 98 36 95
+          C38 94 42 94 44 95
+          C49 98 53 105 53 116
+          L53 136
+          Z
+        "
+      />
+
+      <!-- 肉球 -->
+      <ellipse class="cat-paw__pad" cx="40" cy="112" rx="8" ry="6" />
+      <!-- 貓掌指頭 -->
+      <ellipse class="cat-paw__toe" cx="30" cy="104" rx="3.5" ry="4.5" />
+      <ellipse class="cat-paw__toe" cx="36.5" cy="101" rx="3.5" ry="4.5" />
+      <ellipse class="cat-paw__toe" cx="43.5" cy="101" rx="3.5" ry="4.5" />
+      <ellipse class="cat-paw__toe" cx="50" cy="104" rx="3.5" ry="4.5" />
+    </g>
+  </g>
+</svg>
+
+                <span class="visually-hidden" data-i18n="theme.toggle">
+                  切換深色與淺色模式
+                </span>
+              </button>
+            </div>
+            <!-- 手機版：主題選擇器 -->
+            <div class="mobile-choice d-lg-none" id="mobileThemeChoice">
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-theme-step="-1"
+                aria-label="Previous theme"
+                data-i18n-aria-label="theme.previous"
+              >
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                class="mobile-choice__current"
+                id="mobileThemeCurrent"
+                aria-live="polite"
+              >
+                淺色模式
+              </button>
+
+              <button
+                class="mobile-choice__arrow"
+                type="button"
+                data-theme-step="1"
+                aria-label="Next theme"
+                data-i18n-aria-label="theme.next"
+              >
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+
+    <main class="flex-grow-1"><article class="container article-container py-5">
+    <a href="/blog/" class="back-link">
+        <i class="bi bi-arrow-left"></i> <span data-i18n="post.back">ALL NOTES</span>
+    </a>
+    <header class="article-header">
+        <p class="eyebrow">LAB NOTES / 2026.12.26</p>
+        <h1>語法糖 | 讓程式碼更簡潔好讀的貼心寫法</h1>
+        
+        <div class="article-tags">
+            
+                <a href="/tags/%E8%AA%9E%E6%B3%95%E7%B3%96/">語法糖</a>
+            
+                <a href="/tags/%E7%A8%8B%E5%BC%8F%E8%A8%AD%E8%A8%88/">程式設計</a>
+            
+        </div>
+    </header>
+
+    <div class="article-content"><p>在看 JavaScript 或 Vue 文件時，常會看到某個寫法被稱為「某某功能的語法糖」– 例如 Vue 裡的 <code>&lt;script setup&gt;</code>、<code>:</code> 與 <code>@</code>，或是 JavaScript 裡的箭頭函式、class 與展開運算子（…）。</p>
+<p>語法糖（Syntactic Sugar）是指程式語言或框架為了讓開發者寫起來更簡潔、閱讀更直覺而提供的「精簡語法」，它的底層運作原理與原本的完整寫法完全相同，並沒有新增額外的功能。</p>
+<h2 id="為什麼叫「語法糖」？"><a href="#為什麼叫「語法糖」？" class="headerlink" title="為什麼叫「語法糖」？"></a>為什麼叫「語法糖」？</h2><p>這個名詞最早由電腦科學家 Peter Landin 在 1964 年提出。</p>
+<p>在程式底層邏輯中，許多功能原本就需要寫出較多樣板程式碼（Boilerplate Code）才能運作；加上一層「糖衣」之後，語法變得更短、更貼近人類閱讀習慣，寫程式的體驗也跟著變順手——但它並不會讓程式跑得更快，也不會替語言增加原本辦不到的新能力，在編譯或執行階段仍會還原成原本的底層寫法。</p>
+<h2 id="前端常見的語法糖例子"><a href="#前端常見的語法糖例子" class="headerlink" title="前端常見的語法糖例子"></a>前端常見的語法糖例子</h2><h3 id="1-Vue-模板裡的縮寫：-與"><a href="#1-Vue-模板裡的縮寫：-與" class="headerlink" title="1. Vue 模板裡的縮寫：: 與 @"></a>1. Vue 模板裡的縮寫：<code>:</code> 與 <code>@</code></h3><p>在 Vue 模板中，完整的屬性綁定與事件監聽分別是 <code>v-bind:</code> 與 <code>v-on:</code>；為了減少重複輸入，Vue 提供了 <code>:</code> 與 <code>@</code> 作為語法糖：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">&lt;!-- 完整寫法 --&gt;</span><br><span class="line">&lt;button v-bind:disabled=&quot;isDisabled&quot; v-on:click=&quot;handleSubmit&quot;&gt;送出&lt;/button&gt;</span><br><span class="line"></span><br><span class="line">&lt;!-- 語法糖縮寫（編譯結果完全相同） --&gt;</span><br><span class="line">&lt;button :disabled=&quot;isDisabled&quot; @click=&quot;handleSubmit&quot;&gt;送出&lt;/button&gt;</span><br></pre></td></tr></table></figure>
+
+<h3 id="2-Vue-3-的"><a href="#2-Vue-3-的" class="headerlink" title="2. Vue 3 的 &lt;script setup&gt;"></a>2. Vue 3 的 <code>&lt;script setup&gt;</code></h3><p>在標準 Composition API 寫法中，開發者需要手動撰寫 <code>export default { setup() { ... return { ... } } }</code>，把每個要在模板使用的變數與函式逐一列在 return 裡。<code>&lt;script setup&gt;</code> 則是編譯階段的語法糖，讓頂層宣告的變數自動暴露給 <code>&lt;template&gt;</code> 使用。</p>
+<h3 id="JavaScript-的-class-與陣列取值"><a href="#JavaScript-的-class-與陣列取值" class="headerlink" title="JavaScript 的 class 與陣列取值"></a>JavaScript 的 class 與陣列取值</h3><p>JavaScript 裡的 class 語法，底層依然是基於原型鏈（Prototype）運作；另外像 <code>arr.at(-1)</code>（取得陣列最後一項），本質上也是 <code>arr[arr.length - 1]</code> 的語法糖，讓意圖一眼就能看懂。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">const items = [&#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;];</span><br><span class="line"></span><br><span class="line">// 傳統寫法</span><br><span class="line">const last1 = items[items.length - 1];</span><br><span class="line"></span><br><span class="line">// 語法糖寫法</span><br><span class="line">const last2 = items.at(-1);</span><br></pre></td></tr></table></figure>
+</div>
+
+    
+
+    
+
+    <div class="article-end">
+        <a href="/blog/" class="text-link"><span data-i18n="latest.all">所有筆記</span>
+        <i class="bi-carrot-arrow"></i>
+        </a>
+    </div>
+</article>
+</main>
+
+    <footer class="site-footer mt-5">
+  <div
+    class="container py-4 d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3"
+  >
+    <!-- 品牌與標語 -->
+    <div>
+      <a class="brand-mark text-decoration-none" href="/">
+        <img src="/images/logo.webp" alt="logo" />
+        <span>Aria's CarrotLab</span>
+      </a>
+      <p class="small muted mb-0 mt-2" data-i18n="footer.note">
+        保持好奇，持續探索。
+      </p>
+    </div>
+
+    <!-- 聯絡方式、隱私權政策與版權 -->
+    <div class="footer-info">
+      <div class="footer-links">
+        <a href="mailto:aria.carrotlab@gmail.com" class="footer-contact me-2">
+          <i class="bi bi-envelope me-1"></i>
+          <span data-i18n="footer.contact" class="small">聯絡我</span>
+        </a>
+
+        <a
+          class="footer-policy-link small text-decoration-none"
+          href="/privacy-policy/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span data-i18n="footer.privacy" class="small">隱私權政策</span>
+        </a>
+      </div>
+      <span class="footer-copyright small muted">
+        Copyright © 2026 Aria's CarrotLab
+      </span>
+    </div>
+  </div>
+</footer>
+<!--axios JS-->
+<script src="https://cdn.jsdelivr.net/npm/axios@1.20.0/dist/axios.min.js"></script>
+
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- 語系字典：先載入 -->
+    <script src="/js/i18n/zh-TW.js?v=bbf02cc854"></script>
+
+    <script src="/js/i18n/en.js?v=c2ae544873"></script>
+
+    <script src="/js/i18n/ja.js?v=3811a70f10"></script>
+
+    <!-- Markdown formatting for selected translated content -->
+    <script src="/js/vendor/marked.umd.js?v=d7931d1cd7"></script>
+
+    <!-- 語系切換管理 -->
+    <script src="/js/i18n.js?v=6447392934"></script>
+
+    <!-- 網站其他互動 -->
+    <script src="/js/main.js?v=3d1cb791a3"></script>
+
+  </body>
+</html>
